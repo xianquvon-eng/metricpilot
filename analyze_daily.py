@@ -34,9 +34,8 @@ WEEKDAY_NAMES = ["周日", "周一", "周二", "周三", "周四", "周五", "�
 # ----------------------------------------------------------------------
 def load_daily(con: duckdb.DuckDBPyConnection, country: str | None) -> pl.DataFrame:
     """取出某个市场的日度指标序列。country=None 表示全站大盘。"""
-    where = "WHERE country = ?" if country else ""
-    params = [country] if country else []
-    df = con.execute(f"""
+    where = f"WHERE country = '{country}'" if country else ""
+    df = con.sql(f"""
         SELECT
             date_key,
             ANY_VALUE(day_of_week)  AS day_of_week,
@@ -51,7 +50,7 @@ def load_daily(con: duckdb.DuckDBPyConnection, country: str | None) -> pl.DataFr
         {where}
         GROUP BY date_key
         ORDER BY date_key
-    """, params).pl()
+    """).pl()
 
     df = df.with_columns([
         (pl.col("revenue") / pl.col("orders")).alias("avg_order_value"),
@@ -71,9 +70,16 @@ def add_baseline(df: pl.DataFrame, metric: str, non_trading_dow: list[int]) -> p
         导致"正常"被高估、真实异常被系统性掩盖。
 
     ⚠️ 关键顺序：**必须先剔除非营业日，再算基线**。
-        若先聚合后过滤，周六会以 revenue=0 的形式进入基线池，
-        把同组的中位数整体拉低（本项目实测：周三基线被从约 45k 拉低到 24.8k），
-        结果是所有正常交易日的 Z 分数被系统性抬高 —— 典型的假警报来源。
+        若把缺失日补 0 后再算（"先聚合后过滤"），0 会进入基线池，实测两种后果：
+        ① 按星期分组时：周六组中位数 = 0、MAD = 0，Z = 0/0，53 个周六全部进入
+           NaN 语义区（Polars 中 NaN>3 为 True → 全部误报；NumPy 中全部漏报）；
+        ② 若基线不分组（全局一个池）：53 个 0 同时把中位数拉低（24,839 → 21,010）
+           并把 σ 撑大（12,338 → 16,573，实测）。净效果是**双向扭曲**：
+           普通日的 Z 轻微抬高（0.56 → 0.65，假警报略增），
+           大尖峰的 Z 反被压缩（2011-09-20：6.63 → 5.17，漏报风险）。
+        补 0 的污染不是单向抬高，而是"小异动更易误报、大异动更易漏报"。
+        （注：2026-10-22 复核发现旧注释"周三基线 45k→24.8k"与"Z 被系统性抬高"
+          均无法复现，已按实测更正。）
     """
     traded = df.filter(~pl.col("day_of_week").is_in(non_trading_dow))
 

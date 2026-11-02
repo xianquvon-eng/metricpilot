@@ -10,3 +10,6 @@ wheels/
 .venv
 data/
 .DS_Store
+
+# 实验备份
+*.bak

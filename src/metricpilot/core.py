@@ -71,7 +71,7 @@ PLAYBOOK: dict[str, str] = {
 # ----------------------------------------------------------------------
 def load_mart(con) -> pl.DataFrame:
     """从 DuckDB 读出日 × 国家指标层（唯一依赖 mart 的入口，换数据源时重写这里）。"""
-    return con.execute("""
+    return con.sql("""
         SELECT date_key, day_of_week, country,
                orders, buyers, units_sold, units_returned,
                revenue, revenue_gross
