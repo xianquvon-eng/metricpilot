@@ -1,0 +1,14 @@
+# MetricPilot 看板主题（本地运行）
+[theme]
+base = "light"
+primaryColor = "#26456E"
+backgroundColor = "#F7F6F2"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C2430"
+font = "sans serif"
+
+[server]
+headless = false
+
+[client]
+toolbarMode = "minimal"

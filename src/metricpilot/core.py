@@ -231,6 +231,12 @@ def add_rolling_baseline(long: pl.DataFrame, cfg: dict) -> pl.DataFrame:
     bl = cfg["monitoring"]["baseline"]
     window_days = int(bl["window_days"])
     min_periods = int(bl["min_periods"])
+
+    # 行号 _i 必须与当前帧对齐：调用方可能先过滤（如看板只取单实体），
+    # 直接沿用 to_long() 时的原始行号会越界。这里显式重建，保证索引安全。
+    if "_i" in long.columns:
+        long = long.drop("_i")
+    long = long.with_row_index("_i")
     # 最小相对波动下限（最小可检测效应）：sigma 至少为基线的 5%。
     # 为什么需要：小样本市场 ±1 个客户就能让 MAD≈0、Z=5+，统计显著但业务上毫无意义。
     # 风控同构：客群样本 < N 时，比率指标的置信区间宽到任何波动都"显著"，必须设下限。

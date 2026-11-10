@@ -259,6 +259,8 @@ def ratio_split(
     num_t, den_t = float(row[num][0]), float(row[den][0])
     b_num = weekday_baseline(ent, num, date, cfg)
     b_den = weekday_baseline(ent, den, date, cfg)
+    if num_t <= 0 or b_num <= 0 or b_den <= 0 or den_t <= 0:
+        raise ValueError("分子/分母基线为 0，无法做对数拆分（小样本实体常见）")
 
     log_num = float(np.log(num_t / b_num))
     log_den = float(np.log(den_t / b_den))

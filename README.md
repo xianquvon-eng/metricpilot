@@ -1,6 +1,6 @@
-# MetricPilot
+# MetricPilotX
 
-**指标健康度与异动归因智能体** —— 数据运营方向个人项目
+**指标健康度与异动归因智能体（MetricPilotX）** —— 看板与内核项目
 
 > 输入一批核心指标 → 自动判断哪些异动是真的、哪些只是噪声 → 对真异动拆到维度给出贡献度 → 生成"哪个维度拖了多少、下一步查什么"的日报。
 
@@ -31,9 +31,12 @@ uv run analyze_attribution.py
 
 # 7. 跑注入异动评估（事实层注入已知异动，测检测召回率与归因 top-1 命中率）
 uv run inject_eval.py
+
+# 8. 打开策略监控看板（四页：总览 / 告警中心 / 归因下钻 / 注入评估）
+uv run streamlit run app.py
 ```
 
-产出在 `reports/`：W1 两张 SVG 图 + 异动清单；W2 告警明细 CSV + 监控摘要 + 策略监控日报样例；W3 归因演示 + 注入评估报告。
+产出在 `reports/`：W1 两张 SVG 图 + 异动清单；W2 告警明细 CSV + 监控摘要 + 策略监控日报样例；W3 归因演示 + 注入评估报告；W4 看板 `app.py`（本地运行，离线验证版）。
 
 ---
 
@@ -48,6 +51,7 @@ metricpilot/
 ├── analyze_country.py       W2：多实体并发监控 + 告警分级 + 日报样例
 ├── analyze_attribution.py   W3：维度归因演示（份额分解 + 量率拆分 + 下钻）
 ├── inject_eval.py           W3：注入异动评估（召回率 + 归因 top-1 命中率）
+├── app.py                   W4：Streamlit 策略监控看板（四页）
 ├── src/metricpilot/core.py         ★ 监控内核（数据无关）
 ├── src/metricpilot/attribution.py  ★ 归因内核（份额分解 + 比率拆分 + 维表 SQL）
 ├── check_env.py             环境自检
@@ -120,7 +124,7 @@ mart_daily_country (1,716 行, 日×国家)  ← 指标层
 - [ ] **W4** Shapley 值归因（处理维度相关性）+ 与朴素加性分解对比
 - [ ] **W5** 变点检测：区分噪声 / 渐变 / 突变（评估已显示渐变是软肋，见 03_injection_eval.md）
 - [ ] **W6** 智能体层：自然语言问答（LLM + DuckDB 工具调用）
-- [ ] **W7** Streamlit 看板（日报自动生成已由 W2 的 digest 覆盖）
+- [x] **W7** Streamlit 看板：总览 / 告警中心 / 归因下钻 / 注入评估 四页（`uv run streamlit run app.py`）
 - [ ] **W8** 演示视频 + 技术博客
 
 ---
