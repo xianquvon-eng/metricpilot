@@ -23,6 +23,16 @@ data/
 .~*
 # 个人文献
 文献/
+/docs/文献1_MTAD_中文简缩.md
+
+# 求职与个人过程材料
+/简历包装.md
+/未命名文件夹/W1.docx
+/docs/DEMO_SCRIPT.md
+/docs/PLAN_4W.md
+/docs/W3周记_归因与注入评估.docx
+/reports/week2_notes.md
+/reports/week3_notes.md
 
 # LaTeX 编译中间文件
 docs/metricpilotx_report.aux

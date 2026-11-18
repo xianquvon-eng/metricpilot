@@ -63,12 +63,12 @@ metricpilot/
 ├── src/metricpilot/core.py         ★ 监控内核（数据无关）
 ├── src/metricpilot/attribution.py  ★ 归因内核（份额分解 + 比率拆分 + 维表 SQL）
 ├── check_env.py             环境自检
-├── docs/PLAN_4W.md          四周推进计划（风控视角）
+├── docs/SYSTEM_WORKFLOW.md  系统运行流程与架构
 ├── data/
 │   ├── raw/                 原始数据（不进版本库）
 │   ├── metricpilot.duckdb   DuckDB 单文件仓库
 │   └── metricpilot_eval.duckdb  注入评估库（inject_eval.py 生成，可删）
-└── reports/                 图表与发现报告（可截图进面试材料）
+└── reports/                 监控图表与评估报告
 ```
 
 ---
@@ -91,7 +91,7 @@ mart_daily_country (1,716 行, 日×国家)  ← 指标层
 
 ---
 
-## 方法论（面试重点）
+## 监控与归因方法
 
 | 环节 | 做法 | 为什么 |
 |---|---|---|
