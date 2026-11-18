@@ -1,0 +1,27 @@
+{
+  "files": {
+    "configs/confirmation/cta_daily_boardings.yml": "da40f2f8d7ec06289a7cda2ae7fb2e54576022316c318ef26bcc76e67aa9e0b6",
+    "configs/confirmation/s8_protocol.json": "f77c44397cb61a6f9d30643c3023d59cfe877340f938d3ca9c7512b93ef78423",
+    "configs/cross_dataset/eia930_daily_demand.yml": "c47e676cbc9a4e637a2d7a19da86b50952aa641fcbbf202dbeb3879bd0431331",
+    "configs/cross_dataset/protocol.json": "e3d8641f8b43630afe4bfe8aa4f0b6d70812f5f980129450290bee4aea5693b4",
+    "configs/cross_dataset/usgs_daily_discharge.yml": "43cacdc0ef67015d70f9774bcf0c90b1a4b9ed2f9faa7970735d7371fc332056",
+    "configs/experiments/s8_eight_history_alerts.yml": "580ca77053b59e222699a2737da6247f10ec82bb75c5f3e1266fb7126e846bb9",
+    "configs/s0_protocol.json": "8f6e531440d217ff9f564500fd2f0018a99e307068ac43af0d2e436a11dd7a0a",
+    "data/processed/cross_dataset/eia930_daily_demand.csv": "4fe1ccc446f958ab35279d5b52b3ec8ed0b30ce36d614d5ff4231f44ccc8a4c9",
+    "data/processed/cross_dataset/usgs_daily_discharge.csv": "e2bc5f01473574aadef57bb1f7416145c619fc53de9ee8e91ca37dae8bf42e8d",
+    "data/raw/cross_dataset/01463500.csv": "ba8569c9ed7f2a3f0765ee06813b4a743d1b6f2e6a773ede2ea21bddf166189d",
+    "data/raw/cross_dataset/01646500.csv": "e86c51bcb02653b5002f6767fac4330853a81ae645a243d4da14ea4269988043",
+    "data/raw/cross_dataset/02037500.csv": "4467f40f5670f725a32155858e1d1bd050876c82b8f59c3d9e8f25fec20d8d29",
+    "data/raw/cross_dataset/2023_Jan_Jun.csv": "a0e14e9c07ab4cc1de3e384c7be890b0c61d9de3fe04ad3ae5ec739f1f35ec1b",
+    "data/raw/cross_dataset/2023_Jul_Dec.csv": "c719fc1b513eec8982ce209b6e3173fc64b2d0d243f83d3bf0d8d1adf6222de2",
+    "data/raw/cross_dataset/2024_Jan_Jun.csv": "26768c495c3ba987e29d79df2e40d4e741f9dbcff086f53c12ff774465756a10",
+    "data/raw/cross_dataset/2024_Jul_Dec.csv": "a602a8e577cfdd2fa3083413eaa4dd8ba7f0d2b26a2986f8f6d22917465ea49f",
+    "docs/S8_CONFIRMATION_FREEZE.json": "9066df5d7fd6df1dfd96895148111437bf590324559853181a70f50caed79c21",
+    "pyproject.toml": "e1bced52f3d720ee8b1ea21d74e2c21cd4332b6973eadd363006244ecc6340b0",
+    "tools/prepare_cross_dataset.py": "0fed66247784cfc96a95c13414e01b3e9f6c622d2fd73ad469247747ff2a5d94",
+    "tools/validate_cross_dataset.py": "52d880165e27060aa982d0cfa109730016dec9c7b46415dee49ffa1a80046b21",
+    "uv.lock": "61fea749cfa79081fe53c1f2208559a2e4014aa986087a7ea625a814dc9aae96"
+  },
+  "package_source_sha256": "4cf5c51bc415d711ed38a82729fbd8e0b7ca189dcf9d6ca03166e06479263780",
+  "version": "cross-dataset-v1"
+}

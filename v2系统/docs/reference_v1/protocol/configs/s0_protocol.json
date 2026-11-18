@@ -1,0 +1,212 @@
+{
+  "protocol_version": "s0-v1.0",
+  "registered_on": "2026-11-13",
+  "status": "preregistered_engineering_targets_before_v2_implementation",
+  "scope": "Daily regularly sampled additive metrics and ratios with components; no production SLA claim",
+  "rationale": "Targets are engineering choices made before v2 results, not measured accuracy. Large pulses and persistent shifts are release gates; slow trends are a separately reported research boundary.",
+  "dataset_registry": "configs/datasets/registry.json",
+  "time": {
+    "frequency": "1D",
+    "interval_boundaries": "inclusive dates in dataset business timezone",
+    "historical_window": "[t-56D,t)",
+    "minimum_weekday_history": 8,
+    "static_data_available_at": "next local day boundary, explicit simulation assumption",
+    "score_before_update": true,
+    "revision_selection": "latest available revision at as_of before logical-key validation",
+    "daily_timestamp": "local business-date label at day start; interval covers that full local day"
+  },
+  "matching": {
+    "scope_keys": [
+      "dataset_id",
+      "entity_id",
+      "metric_id",
+      "direction"
+    ],
+    "grace_calendar_days": 0,
+    "candidate": "truth.start <= notification.evidence_business_date <= truth.end; first_notification_at <= available_at(truth.end)+grace",
+    "algorithm": "maximum-cardinality one-to-one bipartite matching",
+    "tie_break": [
+      "minimum_total_first_notification_delay",
+      "truth_id",
+      "prediction_id"
+    ],
+    "duplicate_notifications": "no extra TP; unmatched notifications are FP only on completely labeled data",
+    "undefined_metric": "null_with_reason",
+    "partial_real_labels": "unmatched notifications remain unadjudicated, not automatic FP",
+    "delay_outputs": [
+      "elapsed_time_from_truth_start",
+      "additional_delay_from_first_available_evaluation"
+    ]
+  },
+  "synthetic": {
+    "generator_version": "to_be_implemented_in_S2_against_this_protocol",
+    "development_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "confirmation_seeds": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010
+    ],
+    "dataset_ids": [
+      "synthetic_daily"
+    ],
+    "entity_ids": [
+      "market_a",
+      "market_b"
+    ],
+    "metric_ids": [
+      "volume",
+      "avg_ticket"
+    ],
+    "days_per_series": 560,
+    "split_day_offsets_inclusive": {
+      "fit": [
+        0,
+        111
+      ],
+      "calibration": [
+        112,
+        223
+      ],
+      "development": [
+        224,
+        335
+      ],
+      "confirmation": [
+        336,
+        559
+      ]
+    },
+    "normal_profiles": [
+      "constant",
+      "weekly_seasonal"
+    ],
+    "relative_noise_sigma": [
+      0.02,
+      0.05
+    ],
+    "generation_constraints": [
+      "positive component baselines and positive ratio denominators",
+      "ratio values always recomputed from generated numerator and denominator",
+      "keep noiseless controls separate from noise-bearing controls",
+      "one event per series per scenario; scenario name joins the series identity",
+      "confirmation event begins at offset 392, after 56 confirmation days",
+      "normal controls use separate no-injection runs of the same generating conditions",
+      "truth and event amplitude fields are never passed to detection or policy code"
+    ],
+    "gated_events": {
+      "pulse": {
+        "relative_effects": [
+          -0.5,
+          0.5,
+          1.0
+        ],
+        "duration_days": 1
+      },
+      "step": {
+        "relative_effects": [
+          -0.5,
+          -0.3,
+          0.3,
+          0.5
+        ],
+        "duration_days": 7
+      }
+    },
+    "exploratory_events": {
+      "trend": {
+        "daily_growth_rates": [
+          -0.1,
+          -0.05,
+          0.05,
+          0.1
+        ],
+        "duration_days": 14,
+        "delta_formula": "baseline*((1+g)**(k+1)-1)",
+        "gate": "report recall and delay; no first-release minimum recall target"
+      }
+    }
+  },
+  "gates": {
+    "correctness": {
+      "all_required_invariants_must_pass": true,
+      "numerical_rtol": 1e-09,
+      "numerical_atol": 1e-09,
+      "required_invariants": [
+        "future_prefix_invariance",
+        "available_at_visibility",
+        "batch_replay_equivalence",
+        "dataset_and_entity_isolation",
+        "zero_missing_partial_calendar_separation",
+        "ratio_aggregation",
+        "additive_conservation",
+        "ratio_split_identity",
+        "truth_trajectory",
+        "one_to_one_event_matching",
+        "deterministic_replay"
+      ]
+    },
+    "synthetic_complete_labels": {
+      "minimum_truth_events_per_gated_family_and_direction": 40,
+      "minimum_postwarmup_normal_control_observations": 10000,
+      "event_recall_min_per_gated_family_and_direction": 0.9,
+      "event_notification_precision_min": 0.8,
+      "normal_control_notifications_max_per_1000_scorable_observations": 1.0,
+      "duplicate_first_notifications_per_incident_max": 0,
+      "noiseless_no_event_control_notifications_max": 0,
+      "scorable_coverage_min_after_warmup_on_quality_eligible_days": 0.95,
+      "pulse_first_available_evaluation_recall_min": 0.9,
+      "step_recall_within_2_days_after_first_availability_min": 0.9
+    },
+    "real_data_replay": {
+      "independent_collection_origins_required": 3,
+      "all_registered_origins_must_replay": true,
+      "scorable_coverage_min_after_warmup_on_quality_eligible_days": 0.8,
+      "background_first_notifications_max_per_100_scorable_series_days": 5.0,
+      "background_limit_applies": "each dataset; also report per metric and entity",
+      "precision_and_recall_without_complete_labels": "not_evaluable",
+      "workload_limit_is_not_a_false_positive_rate": true,
+      "end_to_end_coverage_and_exclusion_counts_must_be_reported": true,
+      "v1_retail_tail": "retrospective_only_due_to_prior_use",
+      "unseen_origins_reserved_for_confirmation": [
+        "uci_bike_sharing",
+        "uci_seoul_bike"
+      ]
+    },
+    "attribution": {
+      "conservation_and_ratio_identities": "must_pass_with_declared_tolerance",
+      "minimum_supported_dimension_injection_events": 40,
+      "top1_hit_rate_min_on_supported_dimension_injections": 0.8,
+      "unsupported_cases": "report capability and coverage; never fabricate dimensions"
+    },
+    "cost": {
+      "benchmark_observations": 100000,
+      "single_process_wall_seconds_max": 60,
+      "single_process_peak_rss_mib_max": 1024,
+      "repetitions": 3,
+      "aggregation": "maximum observed wall time and peak RSS",
+      "environment": "record CPU, OS, Python and dependency versions; measure core replay including result serialization, excluding data download",
+      "benchmark_series": 100,
+      "benchmark_days_per_series": 1000
+    }
+  },
+  "failure_policy": "Report failure or insufficient evidence; revise only on development data under a new protocol version and reserve new independent confirmation evidence.",
+  "production_validation": "Not claimed: complete real-world anomaly labels and operator capacity agreement are not available."
+}

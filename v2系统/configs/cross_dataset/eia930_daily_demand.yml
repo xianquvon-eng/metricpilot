@@ -1,0 +1,28 @@
+schema_version: 1
+dataset:
+  dataset_id: eia930_daily_demand
+  source: data/processed/cross_dataset/eia930_daily_demand.csv
+  input_type: aggregated_csv
+  timezone: UTC
+  frequency: 1D
+  availability: recorded
+  entities: [CISO, ERCO, NYIS, PJM]
+  field_mapping:
+    timestamp: date
+    entity_id: entity
+    available_at: available_at
+    demand_energy: value
+csv_format:
+  layout: wide
+metrics:
+- metric_id: demand_energy
+  kind: additive
+  unit: MWh
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+baseline:
+  window_days: 98
+  min_history: 8
+output_directory: reports/cross_dataset/eia930_daily_demand

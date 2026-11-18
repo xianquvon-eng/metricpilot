@@ -276,6 +276,21 @@ monitoring:
     entity_limits:                 # 长尾层信噪比结构性偏低：最高只到观察
       "海外长尾（并层）": P2
 
+  # ---- 文献增强（2026-11）：漂移检测与慢性告警 ----
+  # 漂移检测：对稳健 Z 做双侧 CUSUM（参照 BARO 的变点思路与多实体 CPD 的 CUSUM 用法），
+  # 捕捉"单日不显著、多日同向累积"的缓慢偏移——注入评估中 trend 召回仅 25% 即此盲区。
+  # 作为附加检测输出（02_drift_alerts.csv），不并入 P0/P1/P2 的既有口径。
+  drift:
+    enabled: true
+    k: 0.5          # 参考值：容忍 0.5σ 的死区
+    h: 5.0          # 决策界：累计偏移超过 5σ 触发"漂移告警"
+  # 慢性告警：同一序列在窗口内反复报警时打标（参照 Dynamic-X-Y 的告警抑制思路），
+  # 只加标注列 chronic，不改变 alert 级别——是否降级由人决定。
+  chronic:
+    enabled: true
+    window_days: 30
+    max_alerts: 6   # 30 天内第 6 次起标记为慢性
+
   multiple_testing:
     method: fdr_bh                 # Benjamini-Hochberg 控制错误发现率
     alpha: 0.05

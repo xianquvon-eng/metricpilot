@@ -1,0 +1,55 @@
+{
+  "uci_bike_sharing": {
+    "archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+    "attribution": "Fanaee-T, H. (2013). Bike Sharing [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894",
+    "daily_csv_sha256": "ceb04540cc60e2061a46bf2000cf4310e66718d5ff4f221f80592ed154f18133",
+    "daily_end": "2012-12-31",
+    "daily_path": "data/processed/uci_bike_sharing_daily.csv",
+    "daily_rows": 731,
+    "daily_start": "2011-01-01",
+    "doi": "10.24432/C5W894",
+    "download_url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+    "encoding": "utf-8",
+    "files": [
+      "uci_275.zip",
+      "day.csv"
+    ],
+    "input_rows": 731,
+    "license": "CC-BY-4.0",
+    "quality_counts": {},
+    "raw_csv_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+    "source_url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset"
+  },
+  "uci_online_retail": {
+    "input_rows": 541909,
+    "origin_role": "retrospective comparison; historical labels incomplete",
+    "source_sha256": "c35975c40d0e1e105090fbb11188a409393055f873841bd012915475fc84e69f",
+    "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail"
+  },
+  "uci_seoul_bike": {
+    "archive_sha256": "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4",
+    "attribution": "Seoul Bike Sharing Demand [Dataset]. (2020). UCI Machine Learning Repository. https://doi.org/10.24432/C5F62R",
+    "daily_csv_sha256": "a878d10b53fb0ea00da60542f30f3419f8ec99a62d35f762a3547af65f4ecac5",
+    "daily_end": "2018-11-30",
+    "daily_path": "data/processed/uci_seoul_bike_daily.csv",
+    "daily_rows": 365,
+    "daily_start": "2017-12-01",
+    "doi": "10.24432/C5F62R",
+    "download_url": "https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip",
+    "encoding": "cp1252",
+    "files": [
+      "uci_560.zip",
+      "SeoulBikeData.csv"
+    ],
+    "input_rows": 8760,
+    "license": "CC-BY-4.0",
+    "quality_counts": {
+      "mixed_functioning_day": 1,
+      "non_trading": 12,
+      "observed": 352,
+      "partial": 1
+    },
+    "raw_csv_sha256": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60",
+    "source_url": "https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand"
+  }
+}

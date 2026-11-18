@@ -1,0 +1,64 @@
+flowchart LR
+    USER["用户上传业务数据<br/>第一阶段支持 CSV 与 Excel"]
+
+    subgraph INGEST["01 · 数据接入与统一口径"]
+        direction TB
+        MAP["字段映射<br/>时间 / 实体 / 指标 / 维度"]
+        QUALITY{"数据是否可分析？<br/>检查时间、重复、缺失与完整性"}
+        FIX["返回质量报告<br/>修正映射或数据后重新提交"]
+        SEMANTIC["确认指标语义<br/>聚合方式、单位、分子分母、营业日历"]
+        SERIES["统一时间序列<br/>timestamp / entity / metric / value<br/>保留质量标记及可选维度"]
+        MAP --> QUALITY
+        QUALITY -->|需要修正| FIX
+        FIX --> MAP
+        QUALITY -->|可以分析| SEMANTIC
+        SEMANTIC --> SERIES
+    end
+
+    subgraph ENGINE["02 · 历史适配与异常检测"]
+        direction TB
+        PROFILE["分析历史特征<br/>频率 / 周期 / 趋势<br/>稀疏度 / 历史长度"]
+        ROUTE["选择候选检测方案<br/>保留默认方案与人工覆盖入口"]
+        ROBUST["稳健基线检测<br/>日历匹配中位数 + MAD"]
+        OTHER["扩展检测器<br/>趋势预测 / 稀疏序列 / 多变量关系"]
+        CALIBRATE["使用历史前缀适配与校准<br/>固定版本后处理后续时间点"]
+        SCORE["统一检测结果结构<br/>异常分数 / 基线 / 偏差 / 有效性"]
+        POLICY["告警策略<br/>业务量级、方向、阈值与级别<br/>有效 p 值条件下使用多重检验校正"]
+        DRIFT["持续偏移观察<br/>CUSUM 附加通道"]
+        PROFILE --> ROUTE
+        ROUTE --> ROBUST
+        ROUTE --> OTHER
+        ROBUST --> CALIBRATE
+        OTHER --> CALIBRATE
+        CALIBRATE --> SCORE
+        SCORE --> POLICY
+        SCORE --> DRIFT
+    end
+
+    subgraph EXPLAIN["03 · 告警组织与解释"]
+        direction TB
+        EVENTS["整理待查事件与观察项<br/>控制重复通知，保留原始告警"]
+        DIMCHECK{"是否具备归因所需信息？<br/>维度覆盖与指标可加性检查"}
+        ATTR["维度分解与明细下钻<br/>比率指标单独拆分子分母"]
+        BASIC["基础异常解释<br/>实际值、基线、方向、持续时间"]
+        VIEW["Web App 展示与导出<br/>总览 / 告警 / 归因 / 评估"]
+        REVIEW["业务复核<br/>确认是否可行动、补充原因与标签"]
+        EVENTS --> DIMCHECK
+        DIMCHECK -->|满足条件| ATTR
+        DIMCHECK -->|信息不足| BASIC
+        ATTR --> VIEW
+        BASIC --> VIEW
+        VIEW --> REVIEW
+    end
+
+    USER --> INGEST
+    INGEST -->|统一序列与业务配置| ENGINE
+    ENGINE -->|告警与漂移观察结果| EXPLAIN
+    EXPLAIN -.->|复核标签进入离线评估，审核后发布新版本| ENGINE
+
+    classDef reusable fill:#ecfdf5,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef planned fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px
+    classDef human fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-width:1.5px
+    class ROBUST,DRIFT,ATTR,BASIC,VIEW reusable
+    class USER,MAP,QUALITY,FIX,SERIES,PROFILE,ROUTE,OTHER,CALIBRATE,SCORE,POLICY,EVENTS,DIMCHECK planned
+    class SEMANTIC,REVIEW human

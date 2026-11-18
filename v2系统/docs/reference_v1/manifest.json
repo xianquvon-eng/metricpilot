@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "reference_id": "metricpilot-v1-s0-2026-11-13",
+  "created_at_utc": "2026-11-13T09:04:11.257806+00:00",
+  "scope": "Selected v1 kernel, data preparation, callers, config, lock and reports; not the UI or a full repository backup",
+  "git": {
+    "head": "7c09110f720c0301af7dace4e12c9ba18e2fad25",
+    "branch": "main",
+    "shallow": false,
+    "selected_worktree_status": "M analyze_attribution.py\n M analyze_country.py\n M inject_eval.py\n M metrics.yml\n M reports/02_alerts.csv\n M reports/03_injection_eval.md\n M src/metricpilot/attribution.py\n M src/metricpilot/core.py\n?? reports/02_drift_alerts.csv"
+  },
+  "freeze_environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "role": "stdlib snapshot tool, not v2 engine runtime"
+  },
+  "data_policy": "Imported data stays in v2/data/raw; database raw views may retain v1 paths and must not be used as v2 adapters",
+  "artifacts": [
+    {
+      "size_bytes": 57,
+      "sha256": "a829e7c1feb6afddf4981c8f6ac5bc603a224bc6b5709ed16c539edf6591d2b8",
+      "source_mtime_ns": 1790586035820711842,
+      "category": "source",
+      "origin_path": "src/metricpilot/__init__.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/src/metricpilot/__init__.py",
+      "git_head_sha256": "a829e7c1feb6afddf4981c8f6ac5bc603a224bc6b5709ed16c539edf6591d2b8",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 20848,
+      "sha256": "533821fb3e4d83cc07b79fb3f0f75dc29c6dcbbca048c67f31e2b832293df5a6",
+      "source_mtime_ns": 1794366713195230618,
+      "category": "source",
+      "origin_path": "src/metricpilot/core.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/src/metricpilot/core.py",
+      "git_head_sha256": "2d7923968463e3b94673c524ded1f0b620d6938edd97d317cdb2a967f4c6ceb8",
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 15214,
+      "sha256": "9055ab80155ee89bfd4d2a0171b25e6194e246de74e0e916ee489920929dec59",
+      "source_mtime_ns": 1794366576817090161,
+      "category": "source",
+      "origin_path": "src/metricpilot/attribution.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/src/metricpilot/attribution.py",
+      "git_head_sha256": "2bdf86ea15c168f6de78e59c5b9c022c17fb758583e7b4aababcf436486e858e",
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 4318,
+      "sha256": "92b91d96018ef616749dd7cbdabaa3456a6510f238a36480e9941876628c30b6",
+      "source_mtime_ns": 1790587408447401846,
+      "category": "source",
+      "origin_path": "prepare_data.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/prepare_data.py",
+      "git_head_sha256": "92b91d96018ef616749dd7cbdabaa3456a6510f238a36480e9941876628c30b6",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 10177,
+      "sha256": "f4d827e046a7069559c5678c69abb8c1b358027bf2fb77695a97b0c4a36d6a4b",
+      "source_mtime_ns": 1790587509052433651,
+      "category": "source",
+      "origin_path": "init_warehouse.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/init_warehouse.py",
+      "git_head_sha256": "f4d827e046a7069559c5678c69abb8c1b358027bf2fb77695a97b0c4a36d6a4b",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 15466,
+      "sha256": "5e06d78b8ef9db8267d4f8924d2ea1cbd115c43fffaee494af6454a8a0799a1c",
+      "source_mtime_ns": 1793584285599591107,
+      "category": "source",
+      "origin_path": "analyze_daily.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/analyze_daily.py",
+      "git_head_sha256": "5e06d78b8ef9db8267d4f8924d2ea1cbd115c43fffaee494af6454a8a0799a1c",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 14168,
+      "sha256": "5243d5a930871caf2ee37a2383250b90f3e2faefc39a901610476a5d33d260fb",
+      "source_mtime_ns": 1794366490993302862,
+      "category": "source",
+      "origin_path": "analyze_country.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/analyze_country.py",
+      "git_head_sha256": "71176d52ce4cf3f3ad062462fb78b9a23d6e0b653b878266e8adb650013ca27a",
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 11411,
+      "sha256": "47621fd04855d44975676d2e74e74b6056ba031aebfbd2b20e1a39779c99bf1b",
+      "source_mtime_ns": 1794366490996871829,
+      "category": "source",
+      "origin_path": "analyze_attribution.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/analyze_attribution.py",
+      "git_head_sha256": "90151fffdefb085471e1b1c48132affd90d251f353d45aece9daef9ec748bd69",
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 12433,
+      "sha256": "e1d463b5c6351b1697de4ae9f8a1e8ac607ed12b9f31b794fc23bbf556591878",
+      "source_mtime_ns": 1794366576817979444,
+      "category": "source",
+      "origin_path": "inject_eval.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/inject_eval.py",
+      "git_head_sha256": "2c4b6698c143363732af69431e1abfa5dc33c1fa6e70e74c6202cd9775ff60ab",
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 2834,
+      "sha256": "7d8b79cd519265f6f48fcedf5a289f551cc76d45325d3ceec84e8743ab7d13ee",
+      "source_mtime_ns": 1790586562344940590,
+      "category": "source",
+      "origin_path": "check_env.py",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/check_env.py",
+      "git_head_sha256": "7d8b79cd519265f6f48fcedf5a289f551cc76d45325d3ceec84e8743ab7d13ee",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 13317,
+      "sha256": "828b19f2bbbdd348fd4d08f09073609b9519496f0caba2a98068c51d9b2071ef",
+      "source_mtime_ns": 1794366469458863093,
+      "category": "source",
+      "origin_path": "metrics.yml",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/metrics.yml",
+      "git_head_sha256": "f32f8de159471badf165a34c3ae5f43133303f6f71aa1de69be87c7c08b56c67",
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 639,
+      "sha256": "079a327643b81c0244fffc2bf89ca531f6fd9347c44041d993e286c366606e84",
+      "source_mtime_ns": 1792483637464703039,
+      "category": "source",
+      "origin_path": "pyproject.toml",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/pyproject.toml",
+      "git_head_sha256": "079a327643b81c0244fffc2bf89ca531f6fd9347c44041d993e286c366606e84",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 331850,
+      "sha256": "24056e475cba6e2e06ddef427b067e7f3a1225a0ca0ddeb10139dcce9ac7f828",
+      "source_mtime_ns": 1792552467606938810,
+      "category": "source",
+      "origin_path": "uv.lock",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/source/uv.lock",
+      "git_head_sha256": "24056e475cba6e2e06ddef427b067e7f3a1225a0ca0ddeb10139dcce9ac7f828",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 1326,
+      "sha256": "ae78f742148ed79c0f9358bf46925678cbab9c79c14ad942a3db57a290dca3b7",
+      "source_mtime_ns": 1793584429409582015,
+      "category": "reports",
+      "origin_path": "reports/01_top_anomalies.md",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/01_top_anomalies.md",
+      "git_head_sha256": "ae78f742148ed79c0f9358bf46925678cbab9c79c14ad942a3db57a290dca3b7",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 28595,
+      "sha256": "313766f0c833f092a22084b9f05cda11f52a3630992c6ea1f45d933ff9415768",
+      "source_mtime_ns": 1793584429403444724,
+      "category": "reports",
+      "origin_path": "reports/01_baseline_revenue.svg",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/01_baseline_revenue.svg",
+      "git_head_sha256": "313766f0c833f092a22084b9f05cda11f52a3630992c6ea1f45d933ff9415768",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 6469,
+      "sha256": "63e6b114bfa9bbcb9fb0795e5da99565674c273f622f718ff0837bb64c484d96",
+      "source_mtime_ns": 1793584429404919266,
+      "category": "reports",
+      "origin_path": "reports/01_anomaly_distribution.svg",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/01_anomaly_distribution.svg",
+      "git_head_sha256": "63e6b114bfa9bbcb9fb0795e5da99565674c273f622f718ff0837bb64c484d96",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 74184,
+      "sha256": "a693e05b25b369f7cde2f3474b302ba4dbca89c236b8204a904787ffa0401ff2",
+      "source_mtime_ns": 1794558466785917426,
+      "category": "reports",
+      "origin_path": "reports/02_alerts.csv",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/02_alerts.csv",
+      "git_head_sha256": "3584ad3fd88ebd8bb2fba42b1ff8cffe067cefc2df264855de2b17e24367dbdf",
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 4348,
+      "sha256": "5ad182d75d1b68c97f728f47d9c267a8603346b59c150ffc0f0d3a7bd25148bd",
+      "source_mtime_ns": 1794366713853935886,
+      "category": "reports",
+      "origin_path": "reports/02_drift_alerts.csv",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/02_drift_alerts.csv",
+      "git_head_sha256": null,
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 3555,
+      "sha256": "1480755ee891e1be1a7f425a774fa2e1a9175d9cdcbd6e14fe582ce261522165",
+      "source_mtime_ns": 1794366713863016803,
+      "category": "reports",
+      "origin_path": "reports/02_monitoring_summary.md",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/02_monitoring_summary.md",
+      "git_head_sha256": "1480755ee891e1be1a7f425a774fa2e1a9175d9cdcbd6e14fe582ce261522165",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 2205,
+      "sha256": "77fa63916c8ffc658bba99f20803f7010e9bba6b9074eb667c587d1dd79feaa1",
+      "source_mtime_ns": 1794366713864473414,
+      "category": "reports",
+      "origin_path": "reports/02_daily_digest.md",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/02_daily_digest.md",
+      "git_head_sha256": "77fa63916c8ffc658bba99f20803f7010e9bba6b9074eb667c587d1dd79feaa1",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 2205,
+      "sha256": "77fa63916c8ffc658bba99f20803f7010e9bba6b9074eb667c587d1dd79feaa1",
+      "source_mtime_ns": 1792982378444508488,
+      "category": "reports",
+      "origin_path": "reports/02_daily_digest_0920.md",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/02_daily_digest_0920.md",
+      "git_head_sha256": "77fa63916c8ffc658bba99f20803f7010e9bba6b9074eb667c587d1dd79feaa1",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 5882,
+      "sha256": "7b34e7bac29f58be454a7a1033a3d07efbaef3f9d5181db750dbb749b0d48711",
+      "source_mtime_ns": 1793589242264304426,
+      "category": "reports",
+      "origin_path": "reports/03_attribution_demo.md",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/03_attribution_demo.md",
+      "git_head_sha256": "7b34e7bac29f58be454a7a1033a3d07efbaef3f9d5181db750dbb749b0d48711",
+      "differs_from_head": false
+    },
+    {
+      "size_bytes": 2144,
+      "sha256": "ca7e0cb6bb23f42012350cc5ce2de84742f0edec44613acdd0bb03c0b932940e",
+      "source_mtime_ns": 1794366714968825455,
+      "category": "reports",
+      "origin_path": "reports/03_injection_eval.md",
+      "origin_scope": "v1",
+      "snapshot_path": "docs/reference_v1/reports/reports/03_injection_eval.md",
+      "git_head_sha256": "f01eef3b4bacd84ddf56a0ee6a1f58a66ba306e0e7c412a88bddf32b0ab9c3d4",
+      "differs_from_head": true
+    },
+    {
+      "size_bytes": 7205,
+      "sha256": "8f6e531440d217ff9f564500fd2f0018a99e307068ac43af0d2e436a11dd7a0a",
+      "source_mtime_ns": 1794560478000969686,
+      "category": "protocol",
+      "origin_path": "configs/s0_protocol.json",
+      "origin_scope": "v2",
+      "snapshot_path": "docs/reference_v1/protocol/configs/s0_protocol.json"
+    },
+    {
+      "size_bytes": 8908,
+      "sha256": "f44bceae23d25825dd5f23606ffc33a5586c5e13c6c06d6e09e719815a978afd",
+      "source_mtime_ns": 1794560616034490536,
+      "category": "protocol",
+      "origin_path": "configs/datasets/registry.json",
+      "origin_scope": "v2",
+      "snapshot_path": "docs/reference_v1/protocol/configs/datasets/registry.json"
+    },
+    {
+      "size_bytes": 4032,
+      "sha256": "4a2a3acd651c7081d739bfa2a13ddbfffb537780dccb6b4b676e325293d77deb",
+      "source_mtime_ns": 1794560541548162653,
+      "category": "protocol",
+      "origin_path": "docs/V2_SCOPE.md",
+      "origin_scope": "v2",
+      "snapshot_path": "docs/reference_v1/protocol/docs/V2_SCOPE.md"
+    },
+    {
+      "size_bytes": 6343,
+      "sha256": "4523a9f51a04c82c51737f1d6d60677d79909a7ef0688324e24e280e1ecd1342",
+      "source_mtime_ns": 1794560541548783545,
+      "category": "protocol",
+      "origin_path": "docs/EVALUATION_PROTOCOL.md",
+      "origin_scope": "v2",
+      "snapshot_path": "docs/reference_v1/protocol/docs/EVALUATION_PROTOCOL.md"
+    },
+    {
+      "size_bytes": 6889,
+      "sha256": "0f09d5bc520b231296344fd1692115c6ca585be892bd59f28a9e30ae6f62d66d",
+      "source_mtime_ns": 1794560477916877193,
+      "category": "protocol",
+      "origin_path": "docs/S0_COMPARISON.md",
+      "origin_scope": "v2",
+      "snapshot_path": "docs/reference_v1/protocol/docs/S0_COMPARISON.md"
+    },
+    {
+      "size_bytes": 5932,
+      "sha256": "7f9d87f3691e73b0577fb2e3deaa077ec266178e8cac331f66d8b2ebad6cb02a",
+      "source_mtime_ns": 1794560616034049149,
+      "category": "protocol",
+      "origin_path": "docs/S0_DATA_AUDIT.json",
+      "origin_scope": "v2",
+      "snapshot_path": "docs/reference_v1/protocol/docs/S0_DATA_AUDIT.json"
+    },
+    {
+      "size_bytes": 11433,
+      "sha256": "7ddb4e300590c8e68fc432b6ced141fe0c3c61e974f9072aacb945103fb423a8",
+      "source_mtime_ns": 1794560641724429596,
+      "category": "protocol",
+      "origin_path": "tools/freeze_reference.py",
+      "origin_scope": "v2",
+      "snapshot_path": "docs/reference_v1/protocol/tools/freeze_reference.py"
+    },
+    {
+      "size_bytes": 7371,
+      "sha256": "e931922f52bc5dd4b12f0fa2be5f8b5317196454a7894e7dc4708bff583e9b27",
+      "source_mtime_ns": 1794560641724864524,
+      "category": "protocol",
+      "origin_path": "tests/test_freeze_reference.py",
+      "origin_scope": "v2",
+      "snapshot_path": "docs/reference_v1/protocol/tests/test_freeze_reference.py"
+    },
+    {
+      "size_bytes": 48039726,
+      "sha256": "c35975c40d0e1e105090fbb11188a409393055f873841bd012915475fc84e69f",
+      "source_mtime_ns": 1790587485816779769,
+      "category": "data",
+      "origin_path": "data/raw/online_retail.csv",
+      "origin_scope": "v1",
+      "snapshot_path": "data/raw/reference_v1/data/raw/online_retail.csv"
+    },
+    {
+      "size_bytes": 23715478,
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+      "source_mtime_ns": 1790587475133109495,
+      "category": "data",
+      "origin_path": "data/raw/online_retail.zip",
+      "origin_scope": "v1",
+      "snapshot_path": "data/raw/reference_v1/data/raw/online_retail.zip"
+    },
+    {
+      "size_bytes": 13643776,
+      "sha256": "a1bb8674b1b3639dbfd5cf57d13787fb58d2e5035f78e8a07edb7bd972bb6cba",
+      "source_mtime_ns": 1793589242263261236,
+      "category": "data",
+      "origin_path": "data/metricpilot.duckdb",
+      "origin_scope": "v1",
+      "snapshot_path": "data/raw/reference_v1/data/metricpilot.duckdb"
+    },
+    {
+      "size_bytes": 13905920,
+      "sha256": "820ef1327f1fabe104d7dfeb9e26973dba3791f4d9ca95b7ba2d0d742fbd06d8",
+      "source_mtime_ns": 1793756680484340012,
+      "category": "data",
+      "origin_path": "data/metricpilot_eval.duckdb",
+      "origin_scope": "v1",
+      "snapshot_path": "data/raw/reference_v1/data/metricpilot_eval.duckdb"
+    }
+  ]
+}

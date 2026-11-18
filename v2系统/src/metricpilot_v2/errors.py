@@ -1,0 +1,30 @@
+"""Stable, inspectable errors shared by configuration and data contracts."""
+
+from enum import StrEnum
+
+
+class ErrorCode(StrEnum):
+    INVALID_CONFIG = "INVALID_CONFIG"
+    INVALID_OBSERVATION = "INVALID_OBSERVATION"
+    INVALID_RESULT = "INVALID_RESULT"
+    DUPLICATE_KEY = "DUPLICATE_KEY"
+    INVALID_DENOMINATOR = "INVALID_DENOMINATOR"
+    INVALID_TIME = "INVALID_TIME"
+    INVALID_VALUE = "INVALID_VALUE"
+    PATH_OUTSIDE_PROJECT = "PATH_OUTSIDE_PROJECT"
+    UNSUPPORTED_METRIC = "UNSUPPORTED_METRIC"
+    UNSUPPORTED_FREQUENCY = "UNSUPPORTED_FREQUENCY"
+    INSUFFICIENT_HISTORY = "INSUFFICIENT_HISTORY"
+    INSUFFICIENT_CALIBRATION = "INSUFFICIENT_CALIBRATION"
+    INSUFFICIENT_ATTRIBUTION_EVIDENCE = "INSUFFICIENT_ATTRIBUTION_EVIDENCE"
+    OUTSIDE_CALIBRATION_USE = "OUTSIDE_CALIBRATION_USE"
+    INVALID_QUALITY = "INVALID_QUALITY"
+    DEGENERATE_SCALE = "DEGENERATE_SCALE"
+
+
+class ContractError(ValueError):
+    def __init__(self, code: ErrorCode, key: str, reason: str):
+        self.code = code
+        self.key = key
+        self.reason = reason
+        super().__init__(f"{code.value} [{key}]: {reason}")

@@ -1,0 +1,2752 @@
+{
+  "benchmarks": [
+    {
+      "coverage": {
+        "counts": {
+          "classified": 100000,
+          "eligible": 100000,
+          "points": 100000,
+          "quality:observed": 100000,
+          "scored": 100000
+        },
+        "first_notifications_per_100_scorable_series_days": 0.0,
+        "scorable_coverage_all_days": 1.0,
+        "scorable_coverage_on_quality_eligible": 1.0
+      },
+      "environment": {
+        "machine": "arm64",
+        "packages": {
+          "PyYAML": "6.0.3",
+          "metricpilot-v2": "0.1.0",
+          "pyarrow": "26.0.1"
+        },
+        "platform": "macOS-26.5-arm64-arm-64bit",
+        "processor": "arm",
+        "python": "3.12.14"
+      },
+      "evaluation_observations": 100000,
+      "input_observations": 116800,
+      "peak_rss_mib": 294.75,
+      "serialized_bytes": 3737930,
+      "wall_seconds": 7.901410500053316
+    },
+    {
+      "coverage": {
+        "counts": {
+          "classified": 100000,
+          "eligible": 100000,
+          "points": 100000,
+          "quality:observed": 100000,
+          "scored": 100000
+        },
+        "first_notifications_per_100_scorable_series_days": 0.0,
+        "scorable_coverage_all_days": 1.0,
+        "scorable_coverage_on_quality_eligible": 1.0
+      },
+      "environment": {
+        "machine": "arm64",
+        "packages": {
+          "PyYAML": "6.0.3",
+          "metricpilot-v2": "0.1.0",
+          "pyarrow": "26.0.1"
+        },
+        "platform": "macOS-26.5-arm64-arm-64bit",
+        "processor": "arm",
+        "python": "3.12.14"
+      },
+      "evaluation_observations": 100000,
+      "input_observations": 116800,
+      "peak_rss_mib": 291.78125,
+      "serialized_bytes": 3737930,
+      "wall_seconds": 7.804741000058129
+    },
+    {
+      "coverage": {
+        "counts": {
+          "classified": 100000,
+          "eligible": 100000,
+          "points": 100000,
+          "quality:observed": 100000,
+          "scored": 100000
+        },
+        "first_notifications_per_100_scorable_series_days": 0.0,
+        "scorable_coverage_all_days": 1.0,
+        "scorable_coverage_on_quality_eligible": 1.0
+      },
+      "environment": {
+        "machine": "arm64",
+        "packages": {
+          "PyYAML": "6.0.3",
+          "metricpilot-v2": "0.1.0",
+          "pyarrow": "26.0.1"
+        },
+        "platform": "macOS-26.5-arm64-arm-64bit",
+        "processor": "arm",
+        "python": "3.12.14"
+      },
+      "evaluation_observations": 100000,
+      "input_observations": 116800,
+      "peak_rss_mib": 292.84375,
+      "serialized_bytes": 3737930,
+      "wall_seconds": 7.764693790930323
+    }
+  ],
+  "freeze_sha256": "9066df5d7fd6df1dfd96895148111437bf590324559853181a70f50caed79c21",
+  "gate_reports": {
+    "complete": {
+      "checks": [
+        {
+          "actual": 1,
+          "gate": "correctness_test_suite",
+          "status": "pass",
+          "target": 1
+        },
+        {
+          "actual": 1,
+          "gate": "all_preregistered_confirmation_seeds",
+          "status": "pass",
+          "target": 1
+        },
+        {
+          "actual": 240,
+          "gate": "synthetic/pulse/down/sample_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/pulse/down/event_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/pulse/down/timely_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 480,
+          "gate": "synthetic/pulse/up/sample_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 0.9708333333333333,
+          "gate": "synthetic/pulse/up/event_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 0.9708333333333333,
+          "gate": "synthetic/pulse/up/timely_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 480,
+          "gate": "synthetic/step/down/sample_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/step/down/event_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/step/down/timely_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 480,
+          "gate": "synthetic/step/up/sample_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/step/up/event_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/step/up/timely_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 0.9345195729537367,
+          "gate": "synthetic/event_notification_precision",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/scorable_coverage",
+          "status": "pass",
+          "target": 0.95
+        },
+        {
+          "actual": 35840,
+          "gate": "synthetic/noisy_normal_sample_count",
+          "status": "pass",
+          "target": 10000
+        },
+        {
+          "actual": 0.44642857142857145,
+          "gate": "synthetic/noisy_normal_first_reports_per_1000",
+          "status": "pass",
+          "target": 1.0
+        },
+        {
+          "actual": 0,
+          "gate": "synthetic/noiseless_first_reports",
+          "status": "pass",
+          "target": 0
+        },
+        {
+          "actual": 0,
+          "gate": "synthetic/duplicate_first_notifications",
+          "status": "pass",
+          "target": 0
+        },
+        {
+          "actual": 4,
+          "gate": "real/independent_origins",
+          "status": "pass",
+          "target": 3
+        },
+        {
+          "actual": 1,
+          "gate": "real/preregistered_sources_and_splits",
+          "status": "pass",
+          "target": 1
+        },
+        {
+          "actual": 1.0,
+          "gate": "real/cta_daily_boardings/scorable_coverage",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.1612021857923498,
+          "gate": "real/cta_daily_boardings/first_reports_per_100_scorable_days",
+          "status": "pass",
+          "target": 5.0
+        },
+        {
+          "actual": 1.0,
+          "gate": "real/mta_daily_ridership/scorable_coverage",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.092896174863388,
+          "gate": "real/mta_daily_ridership/first_reports_per_100_scorable_days",
+          "status": "pass",
+          "target": 5.0
+        },
+        {
+          "actual": 1.0,
+          "gate": "real/walmart_m5_california/scorable_coverage",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.4344262295081966,
+          "gate": "real/walmart_m5_california/first_reports_per_100_scorable_days",
+          "status": "pass",
+          "target": 5.0
+        },
+        {
+          "actual": 0.9413333333333334,
+          "gate": "real/uci_online_retail/scorable_coverage",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 0.687980574666127,
+          "gate": "real/uci_online_retail/first_reports_per_100_scorable_days",
+          "status": "pass",
+          "target": 5.0
+        },
+        {
+          "actual": 832,
+          "gate": "attribution/supported_event_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 1.0,
+          "gate": "attribution/top1_hit_rate",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.0,
+          "gate": "attribution/additive_conservation",
+          "status": "pass",
+          "target": 1.0
+        },
+        {
+          "actual": 3,
+          "gate": "cost/benchmark_repetitions",
+          "status": "pass",
+          "target": 3
+        },
+        {
+          "actual": 7.901410500053316,
+          "gate": "cost/maximum_wall_seconds",
+          "status": "pass",
+          "target": 60
+        },
+        {
+          "actual": 294.75,
+          "gate": "cost/maximum_rss_mib",
+          "status": "pass",
+          "target": 1024
+        }
+      ],
+      "failed_or_insufficient": [],
+      "passed": 36,
+      "status": "release_gates_passed",
+      "total": 36
+    },
+    "missing": {
+      "checks": [
+        {
+          "actual": 1,
+          "gate": "correctness_test_suite",
+          "status": "pass",
+          "target": 1
+        },
+        {
+          "actual": 1,
+          "gate": "all_preregistered_confirmation_seeds",
+          "status": "pass",
+          "target": 1
+        },
+        {
+          "actual": 240,
+          "gate": "synthetic/pulse/down/sample_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 0.975,
+          "gate": "synthetic/pulse/down/event_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 0.975,
+          "gate": "synthetic/pulse/down/timely_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 480,
+          "gate": "synthetic/pulse/up/sample_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 0.9708333333333333,
+          "gate": "synthetic/pulse/up/event_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 0.9708333333333333,
+          "gate": "synthetic/pulse/up/timely_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 480,
+          "gate": "synthetic/step/down/sample_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/step/down/event_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/step/down/timely_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 480,
+          "gate": "synthetic/step/up/sample_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/step/up/event_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/step/up/timely_recall",
+          "status": "pass",
+          "target": 0.9
+        },
+        {
+          "actual": 0.9290780141843972,
+          "gate": "synthetic/event_notification_precision",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.0,
+          "gate": "synthetic/scorable_coverage",
+          "status": "pass",
+          "target": 0.95
+        },
+        {
+          "actual": 35360,
+          "gate": "synthetic/noisy_normal_sample_count",
+          "status": "pass",
+          "target": 10000
+        },
+        {
+          "actual": 0.45248868778280543,
+          "gate": "synthetic/noisy_normal_first_reports_per_1000",
+          "status": "pass",
+          "target": 1.0
+        },
+        {
+          "actual": 0,
+          "gate": "synthetic/noiseless_first_reports",
+          "status": "pass",
+          "target": 0
+        },
+        {
+          "actual": 0,
+          "gate": "synthetic/duplicate_first_notifications",
+          "status": "pass",
+          "target": 0
+        },
+        {
+          "actual": 4,
+          "gate": "real/independent_origins",
+          "status": "pass",
+          "target": 3
+        },
+        {
+          "actual": 1,
+          "gate": "real/preregistered_sources_and_splits",
+          "status": "pass",
+          "target": 1
+        },
+        {
+          "actual": 1.0,
+          "gate": "real/cta_daily_boardings/scorable_coverage",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.1612021857923498,
+          "gate": "real/cta_daily_boardings/first_reports_per_100_scorable_days",
+          "status": "pass",
+          "target": 5.0
+        },
+        {
+          "actual": 1.0,
+          "gate": "real/mta_daily_ridership/scorable_coverage",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.092896174863388,
+          "gate": "real/mta_daily_ridership/first_reports_per_100_scorable_days",
+          "status": "pass",
+          "target": 5.0
+        },
+        {
+          "actual": 1.0,
+          "gate": "real/walmart_m5_california/scorable_coverage",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.4344262295081966,
+          "gate": "real/walmart_m5_california/first_reports_per_100_scorable_days",
+          "status": "pass",
+          "target": 5.0
+        },
+        {
+          "actual": 0.9413333333333334,
+          "gate": "real/uci_online_retail/scorable_coverage",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 0.687980574666127,
+          "gate": "real/uci_online_retail/first_reports_per_100_scorable_days",
+          "status": "pass",
+          "target": 5.0
+        },
+        {
+          "actual": 830,
+          "gate": "attribution/supported_event_count",
+          "status": "pass",
+          "target": 40
+        },
+        {
+          "actual": 1.0,
+          "gate": "attribution/top1_hit_rate",
+          "status": "pass",
+          "target": 0.8
+        },
+        {
+          "actual": 1.0,
+          "gate": "attribution/additive_conservation",
+          "status": "pass",
+          "target": 1.0
+        },
+        {
+          "actual": 3,
+          "gate": "cost/benchmark_repetitions",
+          "status": "pass",
+          "target": 3
+        },
+        {
+          "actual": 7.901410500053316,
+          "gate": "cost/maximum_wall_seconds",
+          "status": "pass",
+          "target": 60
+        },
+        {
+          "actual": 294.75,
+          "gate": "cost/maximum_rss_mib",
+          "status": "pass",
+          "target": 1024
+        }
+      ],
+      "failed_or_insufficient": [],
+      "passed": 36,
+      "status": "release_gates_passed",
+      "total": 36
+    }
+  },
+  "real": [
+    {
+      "comparison": {
+        "incident_policy": {
+          "by_series": [
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 5,
+                "points": 366,
+                "quality:observed": 366,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 1.366120218579235,
+              "kind": "additive",
+              "scope": [
+                "cta_daily_boardings",
+                "chicago",
+                "bus_boardings"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 7,
+                "points": 366,
+                "quality:observed": 366,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 1.9125683060109289,
+              "kind": "additive",
+              "scope": [
+                "cta_daily_boardings",
+                "chicago",
+                "rail_boardings"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 1,
+                "points": 366,
+                "quality:observed": 366,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 0.273224043715847,
+              "kind": "ratio",
+              "scope": [
+                "cta_daily_boardings",
+                "chicago",
+                "rail_share"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 4,
+                "points": 366,
+                "quality:observed": 366,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 1.092896174863388,
+              "kind": "additive",
+              "scope": [
+                "cta_daily_boardings",
+                "chicago",
+                "total_boardings"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            }
+          ],
+          "coverage": {
+            "counts": {
+              "classified": 1464,
+              "eligible": 1464,
+              "first_notifications": 17,
+              "points": 1464,
+              "quality:observed": 1464,
+              "scored": 1464
+            },
+            "first_notifications_per_100_scorable_series_days": 1.1612021857923498,
+            "scorable_coverage_all_days": 1.0,
+            "scorable_coverage_on_quality_eligible": 1.0
+          },
+          "event_metrics": {
+            "by_kind_direction": [],
+            "duplicate_rate": {
+              "reason": null,
+              "value": 0.0
+            },
+            "fn": null,
+            "fp": null,
+            "matching": {
+              "duplicate_prediction_ids": [],
+              "matches": [],
+              "missed_truth_ids": [],
+              "unmatched_prediction_ids": [
+                "first-report:1012efbb6caf953d0efea3dd2571b29a2d0373abe3d133d06800dd7dc33a7c4f",
+                "first-report:1269baf8e610006a0a87a4ea019da5b028a8e64c1866800277dc0cb278ee42f4",
+                "first-report:15009185909d11e5252f78daaf1db067fa1b7284f82f38ed05f06f69ca239116",
+                "first-report:2874cc32813a31fbfb7552456d8484720e6e08ae1d7008223900eca35531a2b6",
+                "first-report:3f07e0d112be222d93eba1e67502253d2fde07e99d3c7fa64da66e6162c7feaa",
+                "first-report:5952cc934addb8e08f75987288b6dd96163fc5901ce161a10c5aafb8205bf073",
+                "first-report:5b2eecc1e6efe3b254327f36df6b14db61119944a873f9dfded44b8a47502625",
+                "first-report:6ce44691a9a4b158fe65addbb3bb61c06e090648e0aefbd8241d71569235b814",
+                "first-report:76b92ad262c44152a34ade459b69c920c6ef28f40dc3a1ec916c940f76b84b1e",
+                "first-report:77b206fb79ff79eb570dabacb9077e4cb4cb50f7ad50a15a9677e516a1456018",
+                "first-report:c67834f6631a0b97fe3085ba3cdb422f39ca055a82b115a1f4f6a2d9f1fc9423",
+                "first-report:e2172ed178b2289cce9af5a29d9f9b6548a9e2f2776f99f880c6214bead798d2",
+                "first-report:e6f9f0c89303fcd9bcce245775bb94901319a5a2790fc3af891f056a394ee598",
+                "first-report:e83d59940abfa0b742b1b0db10404b8ed90bcd36a42d593f779e0464254d946c",
+                "first-report:ed82eb82819f7162615b67f950a44ec7720e931cc1778b035c61005f5219ef44",
+                "first-report:f6e0cbb712a81d730060f3ce46478e3a2534738862b51fb3f8e506526fefd1bc",
+                "first-report:fd10146dd2ee03c1c0ae53eb9088efdc69d2783ec9e166b6ae21a987b96d3df5"
+              ]
+            },
+            "notification_count": 17,
+            "precision": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "reason": "no_labels",
+            "recall": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "status": "not_evaluable",
+            "tp": null,
+            "unadjudicated_prediction_ids": [
+              "first-report:1012efbb6caf953d0efea3dd2571b29a2d0373abe3d133d06800dd7dc33a7c4f",
+              "first-report:1269baf8e610006a0a87a4ea019da5b028a8e64c1866800277dc0cb278ee42f4",
+              "first-report:15009185909d11e5252f78daaf1db067fa1b7284f82f38ed05f06f69ca239116",
+              "first-report:2874cc32813a31fbfb7552456d8484720e6e08ae1d7008223900eca35531a2b6",
+              "first-report:3f07e0d112be222d93eba1e67502253d2fde07e99d3c7fa64da66e6162c7feaa",
+              "first-report:5952cc934addb8e08f75987288b6dd96163fc5901ce161a10c5aafb8205bf073",
+              "first-report:5b2eecc1e6efe3b254327f36df6b14db61119944a873f9dfded44b8a47502625",
+              "first-report:6ce44691a9a4b158fe65addbb3bb61c06e090648e0aefbd8241d71569235b814",
+              "first-report:76b92ad262c44152a34ade459b69c920c6ef28f40dc3a1ec916c940f76b84b1e",
+              "first-report:77b206fb79ff79eb570dabacb9077e4cb4cb50f7ad50a15a9677e516a1456018",
+              "first-report:c67834f6631a0b97fe3085ba3cdb422f39ca055a82b115a1f4f6a2d9f1fc9423",
+              "first-report:e2172ed178b2289cce9af5a29d9f9b6548a9e2f2776f99f880c6214bead798d2",
+              "first-report:e6f9f0c89303fcd9bcce245775bb94901319a5a2790fc3af891f056a394ee598",
+              "first-report:e83d59940abfa0b742b1b0db10404b8ed90bcd36a42d593f779e0464254d946c",
+              "first-report:ed82eb82819f7162615b67f950a44ec7720e931cc1778b035c61005f5219ef44",
+              "first-report:f6e0cbb712a81d730060f3ce46478e3a2534738862b51fb3f8e506526fefd1bc",
+              "first-report:fd10146dd2ee03c1c0ae53eb9088efdc69d2783ec9e166b6ae21a987b96d3df5"
+            ]
+          },
+          "point_metrics": {
+            "excluded_quality": {},
+            "fn": null,
+            "fp": null,
+            "labeled_points": 0,
+            "precision": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "quality_eligible_points": 0,
+            "reason": "no_labels",
+            "recall": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "scorable_coverage": {
+              "reason": "no_quality_eligible_labeled_points",
+              "value": null
+            },
+            "scored_points": 0,
+            "status": "not_evaluable",
+            "tp": null,
+            "unadjudicated_predictions": 0,
+            "unscorable_miss_reasons": {},
+            "unscorable_reasons": {}
+          }
+        }
+      },
+      "dataset": "cta_daily_boardings",
+      "input_sha256": "ad0bc7deec8412d853cbc79078085c13062567e00f6c9a5ff1569219a932fa67",
+      "plan": {
+        "as_of": "2024-09-01T05:00:00+00:00",
+        "calibration_end": "2023-09-01",
+        "calibration_start": "2023-05-01",
+        "evaluation_end": "2024-08-31",
+        "evaluation_start": "2023-09-01",
+        "fit_start": "2023-01-01",
+        "split": "confirmation"
+      },
+      "run_path": "reports/s8_confirmation/cta/80aa07ec72b34475a6a82ccb07076b1c",
+      "split": "confirmation"
+    },
+    {
+      "comparison": {
+        "incident_policy": {
+          "by_series": [
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 4,
+                "points": 366,
+                "quality:observed": 366,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 1.092896174863388,
+              "kind": "additive",
+              "scope": [
+                "mta_daily_ridership",
+                "new_york",
+                "bus_ridership"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 4,
+                "points": 366,
+                "quality:observed": 366,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 1.092896174863388,
+              "kind": "additive",
+              "scope": [
+                "mta_daily_ridership",
+                "new_york",
+                "subway_ridership"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            }
+          ],
+          "coverage": {
+            "counts": {
+              "classified": 732,
+              "eligible": 732,
+              "first_notifications": 8,
+              "points": 732,
+              "quality:observed": 732,
+              "scored": 732
+            },
+            "first_notifications_per_100_scorable_series_days": 1.092896174863388,
+            "scorable_coverage_all_days": 1.0,
+            "scorable_coverage_on_quality_eligible": 1.0
+          },
+          "event_metrics": {
+            "by_kind_direction": [],
+            "duplicate_rate": {
+              "reason": null,
+              "value": 0.0
+            },
+            "fn": null,
+            "fp": null,
+            "matching": {
+              "duplicate_prediction_ids": [],
+              "matches": [],
+              "missed_truth_ids": [],
+              "unmatched_prediction_ids": [
+                "first-report:192f83a377ffc25ef90acf2504d331b7686f50b39fd81254e85093f895f25bb7",
+                "first-report:2eae21a0ffe775c9d6bceb4e94a9e048c7b09dcbf0d3bf15c171daef981d508a",
+                "first-report:4f32251facaa18f71f6f28c9e4d7869a46a8d2af05acfc186a8649627006f462",
+                "first-report:601a62cc2ba96a9b00ef08b9fdb9ce3df8a3d9804a5a7aa6a31bcf60e22da521",
+                "first-report:a48db0337e31a7206bd00bc2b8266821a2c7b6956fec48f21dced0acbfe01504",
+                "first-report:b418b7576b6a00d993a4e28009a26113780f460b223bcd1ec42d0426af0a682d",
+                "first-report:dacc8344855ff1def1c2ae940891fccf2f1d5cb0583401a5076a3d84dd60ff4c",
+                "first-report:f5dbaca10ce746dc71644e3822fa77eb78a79bca9c9bdf12af9d2158640f12b6"
+              ]
+            },
+            "notification_count": 8,
+            "precision": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "reason": "no_labels",
+            "recall": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "status": "not_evaluable",
+            "tp": null,
+            "unadjudicated_prediction_ids": [
+              "first-report:192f83a377ffc25ef90acf2504d331b7686f50b39fd81254e85093f895f25bb7",
+              "first-report:2eae21a0ffe775c9d6bceb4e94a9e048c7b09dcbf0d3bf15c171daef981d508a",
+              "first-report:4f32251facaa18f71f6f28c9e4d7869a46a8d2af05acfc186a8649627006f462",
+              "first-report:601a62cc2ba96a9b00ef08b9fdb9ce3df8a3d9804a5a7aa6a31bcf60e22da521",
+              "first-report:a48db0337e31a7206bd00bc2b8266821a2c7b6956fec48f21dced0acbfe01504",
+              "first-report:b418b7576b6a00d993a4e28009a26113780f460b223bcd1ec42d0426af0a682d",
+              "first-report:dacc8344855ff1def1c2ae940891fccf2f1d5cb0583401a5076a3d84dd60ff4c",
+              "first-report:f5dbaca10ce746dc71644e3822fa77eb78a79bca9c9bdf12af9d2158640f12b6"
+            ]
+          },
+          "point_metrics": {
+            "excluded_quality": {},
+            "fn": null,
+            "fp": null,
+            "labeled_points": 0,
+            "precision": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "quality_eligible_points": 0,
+            "reason": "no_labels",
+            "recall": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "scorable_coverage": {
+              "reason": "no_quality_eligible_labeled_points",
+              "value": null
+            },
+            "scored_points": 0,
+            "status": "not_evaluable",
+            "tp": null,
+            "unadjudicated_predictions": 0,
+            "unscorable_miss_reasons": {},
+            "unscorable_reasons": {}
+          }
+        }
+      },
+      "dataset": "mta_daily_ridership",
+      "input_sha256": "5b4437c7e29760581a5ec6e8f8cdcde34323f5b2331158833ff7d6d98403e240",
+      "plan": {
+        "as_of": "2024-09-01T04:00:00+00:00",
+        "calibration_end": "2023-09-01",
+        "calibration_start": "2023-05-01",
+        "evaluation_end": "2024-08-31",
+        "evaluation_start": "2023-09-01",
+        "fit_start": "2023-01-01",
+        "split": "confirmation"
+      },
+      "run_path": "reports/s8_confirmation/mta/c83522f7af884cfcbfe671f211ba27ed",
+      "split": "confirmation"
+    },
+    {
+      "comparison": {
+        "incident_policy": {
+          "by_series": [
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 3,
+                "points": 366,
+                "quality:observed": 365,
+                "quality:true_zero": 1,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 0.819672131147541,
+              "kind": "additive",
+              "scope": [
+                "walmart_m5_california",
+                "CA_1",
+                "sales_units"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 8,
+                "points": 366,
+                "quality:observed": 366,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 2.185792349726776,
+              "kind": "additive",
+              "scope": [
+                "walmart_m5_california",
+                "CA_2",
+                "sales_units"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 7,
+                "points": 366,
+                "quality:observed": 366,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 1.9125683060109289,
+              "kind": "additive",
+              "scope": [
+                "walmart_m5_california",
+                "CA_3",
+                "sales_units"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 366,
+                "eligible": 366,
+                "first_notifications": 3,
+                "points": 366,
+                "quality:observed": 365,
+                "quality:true_zero": 1,
+                "scored": 366
+              },
+              "first_notifications_per_100_scorable_series_days": 0.819672131147541,
+              "kind": "additive",
+              "scope": [
+                "walmart_m5_california",
+                "CA_4",
+                "sales_units"
+              ],
+              "scorable_coverage_all_days": 1.0,
+              "scorable_coverage_on_quality_eligible": 1.0
+            }
+          ],
+          "coverage": {
+            "counts": {
+              "classified": 1464,
+              "eligible": 1464,
+              "first_notifications": 21,
+              "points": 1464,
+              "quality:observed": 1462,
+              "quality:true_zero": 2,
+              "scored": 1464
+            },
+            "first_notifications_per_100_scorable_series_days": 1.4344262295081966,
+            "scorable_coverage_all_days": 1.0,
+            "scorable_coverage_on_quality_eligible": 1.0
+          },
+          "event_metrics": {
+            "by_kind_direction": [],
+            "duplicate_rate": {
+              "reason": null,
+              "value": 0.0
+            },
+            "fn": null,
+            "fp": null,
+            "matching": {
+              "duplicate_prediction_ids": [],
+              "matches": [],
+              "missed_truth_ids": [],
+              "unmatched_prediction_ids": [
+                "first-report:0841f97aab7afac861e36a2ca7b30e17d0c5b1545a06b5d25d950eb9ac39952d",
+                "first-report:08568fcfc88e76becc3ae4b996bc5815ba63261f893a9807638e35a7ff438a50",
+                "first-report:1315b7d3474cb9bb8665a41d3161f8da9894d119b1695a99ccf980331eec93a1",
+                "first-report:1baf2cd680e2196bb451ec391873dd8715181f6f785ecc018119e0184344b738",
+                "first-report:219bd6645467d8d8ce9b74663771261a85ee0373b3a48f480ff131c614395f3c",
+                "first-report:250b8575442cae452d76bd718700645376c84f2ae49729b68a5bb006b808cfbb",
+                "first-report:469ac4cf1bbcf334a57de9d0c7248a2b845760b35a5a49bc6743a1275d504dfa",
+                "first-report:6f62ab83d4e51d7af1dde792d262d88fe0e5fca38b2dd912a294f02f4e519076",
+                "first-report:8aeb3e5f712a531a5733befa1c498b6781513d294c27c3b1a4cfb86c6afb85f3",
+                "first-report:8c3e945188e722bd67270ca264c41e7d95ae15d1564259617990e1214c681bfc",
+                "first-report:9d6c8ef3a6ea68080ef8b00f4c25987c5ad72a74a0da667090027ddadf21e2d2",
+                "first-report:b5ae8e5892b832dac195e127ba80a12b4070f184240c6effb947c98d170652d0",
+                "first-report:bb9a613bab1f6888480c6585ff671f30983a741a9b48a94edd0f9c86c1045bb7",
+                "first-report:dbd668e7499dfc8a71dd72142fcf2c1b9b481e7eba980384f7943a7c6c05f8b9",
+                "first-report:e1ff137c8e183a7216fadf1a80a273c95023d389bf07049998db6a1f2a0f36ea",
+                "first-report:e3c245645a994b46c0d7801a0c9e026bbf18eafbf52a95c850b750267fbce603",
+                "first-report:e6aaf48a1ec24ff9144494f741baa5a15192cf18ac8099b52ec2bee4dfec816c",
+                "first-report:ecd2578dbbb488d03a374d8f3e74161c0437d0615fe6ce6f236f76de7f920a8b",
+                "first-report:f910a354021bb13f2a24b0abeaad0dc0fc3dace7b10dc0e3677569605c73dd14",
+                "first-report:fb32e8700c06ffa3bb9b17c655b5bba5c624acf33ea31f50d57c5089b09caa5b",
+                "first-report:fd430e37c0834211d166e5fda6b789cf64fac5dcbe7b240939a50dd4e075b69e"
+              ]
+            },
+            "notification_count": 21,
+            "precision": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "reason": "no_labels",
+            "recall": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "status": "not_evaluable",
+            "tp": null,
+            "unadjudicated_prediction_ids": [
+              "first-report:0841f97aab7afac861e36a2ca7b30e17d0c5b1545a06b5d25d950eb9ac39952d",
+              "first-report:08568fcfc88e76becc3ae4b996bc5815ba63261f893a9807638e35a7ff438a50",
+              "first-report:1315b7d3474cb9bb8665a41d3161f8da9894d119b1695a99ccf980331eec93a1",
+              "first-report:1baf2cd680e2196bb451ec391873dd8715181f6f785ecc018119e0184344b738",
+              "first-report:219bd6645467d8d8ce9b74663771261a85ee0373b3a48f480ff131c614395f3c",
+              "first-report:250b8575442cae452d76bd718700645376c84f2ae49729b68a5bb006b808cfbb",
+              "first-report:469ac4cf1bbcf334a57de9d0c7248a2b845760b35a5a49bc6743a1275d504dfa",
+              "first-report:6f62ab83d4e51d7af1dde792d262d88fe0e5fca38b2dd912a294f02f4e519076",
+              "first-report:8aeb3e5f712a531a5733befa1c498b6781513d294c27c3b1a4cfb86c6afb85f3",
+              "first-report:8c3e945188e722bd67270ca264c41e7d95ae15d1564259617990e1214c681bfc",
+              "first-report:9d6c8ef3a6ea68080ef8b00f4c25987c5ad72a74a0da667090027ddadf21e2d2",
+              "first-report:b5ae8e5892b832dac195e127ba80a12b4070f184240c6effb947c98d170652d0",
+              "first-report:bb9a613bab1f6888480c6585ff671f30983a741a9b48a94edd0f9c86c1045bb7",
+              "first-report:dbd668e7499dfc8a71dd72142fcf2c1b9b481e7eba980384f7943a7c6c05f8b9",
+              "first-report:e1ff137c8e183a7216fadf1a80a273c95023d389bf07049998db6a1f2a0f36ea",
+              "first-report:e3c245645a994b46c0d7801a0c9e026bbf18eafbf52a95c850b750267fbce603",
+              "first-report:e6aaf48a1ec24ff9144494f741baa5a15192cf18ac8099b52ec2bee4dfec816c",
+              "first-report:ecd2578dbbb488d03a374d8f3e74161c0437d0615fe6ce6f236f76de7f920a8b",
+              "first-report:f910a354021bb13f2a24b0abeaad0dc0fc3dace7b10dc0e3677569605c73dd14",
+              "first-report:fb32e8700c06ffa3bb9b17c655b5bba5c624acf33ea31f50d57c5089b09caa5b",
+              "first-report:fd430e37c0834211d166e5fda6b789cf64fac5dcbe7b240939a50dd4e075b69e"
+            ]
+          },
+          "point_metrics": {
+            "excluded_quality": {},
+            "fn": null,
+            "fp": null,
+            "labeled_points": 0,
+            "precision": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "quality_eligible_points": 0,
+            "reason": "no_labels",
+            "recall": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "scorable_coverage": {
+              "reason": "no_quality_eligible_labeled_points",
+              "value": null
+            },
+            "scored_points": 0,
+            "status": "not_evaluable",
+            "tp": null,
+            "unadjudicated_predictions": 0,
+            "unscorable_miss_reasons": {},
+            "unscorable_reasons": {}
+          }
+        }
+      },
+      "dataset": "walmart_m5_california",
+      "input_sha256": "de719cd206c75c6203d72ce1e0c4acbbe6da2723e8d51c709053a0a756eaaa4b",
+      "plan": {
+        "as_of": "2016-05-01T07:00:00+00:00",
+        "calibration_end": "2015-05-01",
+        "calibration_start": "2015-01-01",
+        "evaluation_end": "2016-04-30",
+        "evaluation_start": "2015-05-01",
+        "fit_start": "2014-09-01",
+        "split": "confirmation"
+      },
+      "run_path": "reports/s8_confirmation/walmart/c80bb6df6eda44fb95839d0584cabf9f",
+      "split": "confirmation"
+    },
+    {
+      "comparison": {
+        "incident_policy": {
+          "by_series": [
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 62,
+                "points": 99,
+                "quality:missing": 23,
+                "quality:non_trading": 14,
+                "quality:observed": 57,
+                "quality:true_zero": 5,
+                "scored": 53,
+                "unscored:INSUFFICIENT_HISTORY": 9,
+                "unscored:INVALID_QUALITY": 37
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "EIRE",
+                "avg_ticket_ratio"
+              ],
+              "scorable_coverage_all_days": 0.5353535353535354,
+              "scorable_coverage_on_quality_eligible": 0.8548387096774194
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 62,
+                "points": 99,
+                "quality:missing": 23,
+                "quality:non_trading": 14,
+                "quality:observed": 62,
+                "scored": 53,
+                "unscored:INSUFFICIENT_HISTORY": 9,
+                "unscored:INVALID_QUALITY": 37
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "EIRE",
+                "orders_distinct_invoice"
+              ],
+              "scorable_coverage_all_days": 0.5353535353535354,
+              "scorable_coverage_on_quality_eligible": 0.8548387096774194
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 62,
+                "points": 99,
+                "quality:missing": 23,
+                "quality:non_trading": 14,
+                "quality:observed": 57,
+                "quality:true_zero": 5,
+                "scored": 53,
+                "unscored:INSUFFICIENT_HISTORY": 9,
+                "unscored:INVALID_QUALITY": 37
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "EIRE",
+                "positive_quantity_revenue_gbp"
+              ],
+              "scorable_coverage_all_days": 0.5353535353535354,
+              "scorable_coverage_on_quality_eligible": 0.8548387096774194
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 62,
+                "points": 99,
+                "quality:missing": 23,
+                "quality:non_trading": 14,
+                "quality:observed": 23,
+                "quality:true_zero": 39,
+                "scored": 53,
+                "unscored:INSUFFICIENT_HISTORY": 9,
+                "unscored:INVALID_QUALITY": 37
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "EIRE",
+                "return_rate_ratio"
+              ],
+              "scorable_coverage_all_days": 0.5353535353535354,
+              "scorable_coverage_on_quality_eligible": 0.8548387096774194
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 62,
+                "points": 99,
+                "quality:missing": 23,
+                "quality:non_trading": 14,
+                "quality:observed": 61,
+                "quality:true_zero": 1,
+                "scored": 53,
+                "unscored:INSUFFICIENT_HISTORY": 9,
+                "unscored:INVALID_QUALITY": 37
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "EIRE",
+                "unique_known_customers"
+              ],
+              "scorable_coverage_all_days": 0.5353535353535354,
+              "scorable_coverage_on_quality_eligible": 0.8548387096774194
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 62,
+                "points": 99,
+                "quality:missing": 23,
+                "quality:non_trading": 14,
+                "quality:observed": 23,
+                "quality:true_zero": 39,
+                "scored": 53,
+                "unscored:INSUFFICIENT_HISTORY": 9,
+                "unscored:INVALID_QUALITY": 37
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "EIRE",
+                "units_returned"
+              ],
+              "scorable_coverage_all_days": 0.5353535353535354,
+              "scorable_coverage_on_quality_eligible": 0.8548387096774194
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 62,
+                "points": 99,
+                "quality:missing": 23,
+                "quality:non_trading": 14,
+                "quality:observed": 57,
+                "quality:true_zero": 5,
+                "scored": 53,
+                "unscored:INSUFFICIENT_HISTORY": 9,
+                "unscored:INVALID_QUALITY": 37
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "EIRE",
+                "units_sold"
+              ],
+              "scorable_coverage_all_days": 0.5353535353535354,
+              "scorable_coverage_on_quality_eligible": 0.8548387096774194
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 71,
+                "points": 99,
+                "quality:missing": 14,
+                "quality:non_trading": 14,
+                "quality:observed": 67,
+                "quality:true_zero": 4,
+                "scored": 63,
+                "unscored:INSUFFICIENT_HISTORY": 8,
+                "unscored:INVALID_QUALITY": 28
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "France",
+                "avg_ticket_ratio"
+              ],
+              "scorable_coverage_all_days": 0.6363636363636364,
+              "scorable_coverage_on_quality_eligible": 0.8873239436619719
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 71,
+                "points": 99,
+                "quality:missing": 14,
+                "quality:non_trading": 14,
+                "quality:observed": 71,
+                "scored": 63,
+                "unscored:INSUFFICIENT_HISTORY": 8,
+                "unscored:INVALID_QUALITY": 28
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "France",
+                "orders_distinct_invoice"
+              ],
+              "scorable_coverage_all_days": 0.6363636363636364,
+              "scorable_coverage_on_quality_eligible": 0.8873239436619719
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 71,
+                "points": 99,
+                "quality:missing": 14,
+                "quality:non_trading": 14,
+                "quality:observed": 67,
+                "quality:true_zero": 4,
+                "scored": 63,
+                "unscored:INSUFFICIENT_HISTORY": 8,
+                "unscored:INVALID_QUALITY": 28
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "France",
+                "positive_quantity_revenue_gbp"
+              ],
+              "scorable_coverage_all_days": 0.6363636363636364,
+              "scorable_coverage_on_quality_eligible": 0.8873239436619719
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 71,
+                "points": 99,
+                "quality:missing": 14,
+                "quality:non_trading": 14,
+                "quality:observed": 24,
+                "quality:true_zero": 47,
+                "scored": 63,
+                "unscored:INSUFFICIENT_HISTORY": 8,
+                "unscored:INVALID_QUALITY": 28
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "France",
+                "return_rate_ratio"
+              ],
+              "scorable_coverage_all_days": 0.6363636363636364,
+              "scorable_coverage_on_quality_eligible": 0.8873239436619719
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 71,
+                "points": 99,
+                "quality:missing": 14,
+                "quality:non_trading": 14,
+                "quality:observed": 70,
+                "quality:true_zero": 1,
+                "scored": 63,
+                "unscored:INSUFFICIENT_HISTORY": 8,
+                "unscored:INVALID_QUALITY": 28
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "France",
+                "unique_known_customers"
+              ],
+              "scorable_coverage_all_days": 0.6363636363636364,
+              "scorable_coverage_on_quality_eligible": 0.8873239436619719
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 71,
+                "points": 99,
+                "quality:missing": 14,
+                "quality:non_trading": 14,
+                "quality:observed": 24,
+                "quality:true_zero": 47,
+                "scored": 63,
+                "unscored:INSUFFICIENT_HISTORY": 8,
+                "unscored:INVALID_QUALITY": 28
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "France",
+                "units_returned"
+              ],
+              "scorable_coverage_all_days": 0.6363636363636364,
+              "scorable_coverage_on_quality_eligible": 0.8873239436619719
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 71,
+                "points": 99,
+                "quality:missing": 14,
+                "quality:non_trading": 14,
+                "quality:observed": 67,
+                "quality:true_zero": 4,
+                "scored": 63,
+                "unscored:INSUFFICIENT_HISTORY": 8,
+                "unscored:INVALID_QUALITY": 28
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "France",
+                "units_sold"
+              ],
+              "scorable_coverage_all_days": 0.6363636363636364,
+              "scorable_coverage_on_quality_eligible": 0.8873239436619719
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 72,
+                "points": 99,
+                "quality:missing": 13,
+                "quality:non_trading": 14,
+                "quality:observed": 63,
+                "quality:true_zero": 9,
+                "scored": 67,
+                "unscored:INSUFFICIENT_HISTORY": 5,
+                "unscored:INVALID_QUALITY": 27
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "Germany",
+                "avg_ticket_ratio"
+              ],
+              "scorable_coverage_all_days": 0.6767676767676768,
+              "scorable_coverage_on_quality_eligible": 0.9305555555555556
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 72,
+                "points": 99,
+                "quality:missing": 13,
+                "quality:non_trading": 14,
+                "quality:observed": 72,
+                "scored": 67,
+                "unscored:INSUFFICIENT_HISTORY": 5,
+                "unscored:INVALID_QUALITY": 27
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "Germany",
+                "orders_distinct_invoice"
+              ],
+              "scorable_coverage_all_days": 0.6767676767676768,
+              "scorable_coverage_on_quality_eligible": 0.9305555555555556
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 72,
+                "points": 99,
+                "quality:missing": 13,
+                "quality:non_trading": 14,
+                "quality:observed": 63,
+                "quality:true_zero": 9,
+                "scored": 67,
+                "unscored:INSUFFICIENT_HISTORY": 5,
+                "unscored:INVALID_QUALITY": 27
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "Germany",
+                "positive_quantity_revenue_gbp"
+              ],
+              "scorable_coverage_all_days": 0.6767676767676768,
+              "scorable_coverage_on_quality_eligible": 0.9305555555555556
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 72,
+                "points": 99,
+                "quality:missing": 13,
+                "quality:non_trading": 14,
+                "quality:observed": 39,
+                "quality:true_zero": 33,
+                "scored": 67,
+                "unscored:INSUFFICIENT_HISTORY": 5,
+                "unscored:INVALID_QUALITY": 27
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "Germany",
+                "return_rate_ratio"
+              ],
+              "scorable_coverage_all_days": 0.6767676767676768,
+              "scorable_coverage_on_quality_eligible": 0.9305555555555556
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 72,
+                "points": 99,
+                "quality:missing": 13,
+                "quality:non_trading": 14,
+                "quality:observed": 72,
+                "scored": 67,
+                "unscored:INSUFFICIENT_HISTORY": 5,
+                "unscored:INVALID_QUALITY": 27
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "Germany",
+                "unique_known_customers"
+              ],
+              "scorable_coverage_all_days": 0.6767676767676768,
+              "scorable_coverage_on_quality_eligible": 0.9305555555555556
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 72,
+                "points": 99,
+                "quality:missing": 13,
+                "quality:non_trading": 14,
+                "quality:observed": 39,
+                "quality:true_zero": 33,
+                "scored": 67,
+                "unscored:INSUFFICIENT_HISTORY": 5,
+                "unscored:INVALID_QUALITY": 27
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "Germany",
+                "units_returned"
+              ],
+              "scorable_coverage_all_days": 0.6767676767676768,
+              "scorable_coverage_on_quality_eligible": 0.9305555555555556
+            },
+            {
+              "counts": {
+                "calibration:INSUFFICIENT_CALIBRATION": 99,
+                "classified": 0,
+                "eligible": 72,
+                "points": 99,
+                "quality:missing": 13,
+                "quality:non_trading": 14,
+                "quality:observed": 63,
+                "quality:true_zero": 9,
+                "scored": 67,
+                "unscored:INSUFFICIENT_HISTORY": 5,
+                "unscored:INVALID_QUALITY": 27
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "Germany",
+                "units_sold"
+              ],
+              "scorable_coverage_all_days": 0.6767676767676768,
+              "scorable_coverage_on_quality_eligible": 0.9305555555555556
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 3,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 3.5294117647058822,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "United Kingdom",
+                "avg_ticket_ratio"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 3,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 3.5294117647058822,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "United Kingdom",
+                "orders_distinct_invoice"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 1,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 1.1764705882352942,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "United Kingdom",
+                "positive_quantity_revenue_gbp"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "United Kingdom",
+                "return_rate_ratio"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 2,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 2.3529411764705883,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "United Kingdom",
+                "unique_known_customers"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "United Kingdom",
+                "units_returned"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 1,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 1.1764705882352942,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "United Kingdom",
+                "units_sold"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 1,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 1.1764705882352942,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "all_markets",
+                "avg_ticket_ratio"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 3,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 3.5294117647058822,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "all_markets",
+                "orders_distinct_invoice"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 1,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 1.1764705882352942,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "all_markets",
+                "positive_quantity_revenue_gbp"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "ratio",
+              "scope": [
+                "uci_online_retail",
+                "all_markets",
+                "return_rate_ratio"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "first_notifications": 2,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 2.3529411764705883,
+              "kind": "distinct_count",
+              "scope": [
+                "uci_online_retail",
+                "all_markets",
+                "unique_known_customers"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "all_markets",
+                "units_returned"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            },
+            {
+              "counts": {
+                "classified": 85,
+                "eligible": 85,
+                "points": 99,
+                "quality:non_trading": 14,
+                "quality:observed": 85,
+                "scored": 85,
+                "unscored:INVALID_QUALITY": 14
+              },
+              "first_notifications_per_100_scorable_series_days": 0.0,
+              "kind": "additive",
+              "scope": [
+                "uci_online_retail",
+                "all_markets",
+                "units_sold"
+              ],
+              "scorable_coverage_all_days": 0.8585858585858586,
+              "scorable_coverage_on_quality_eligible": 1.0
+            }
+          ],
+          "coverage": {
+            "counts": {
+              "calibration:INSUFFICIENT_CALIBRATION": 2079,
+              "classified": 1190,
+              "eligible": 2625,
+              "first_notifications": 17,
+              "points": 3465,
+              "quality:missing": 350,
+              "quality:non_trading": 490,
+              "quality:observed": 2331,
+              "quality:true_zero": 294,
+              "scored": 2471,
+              "unscored:INSUFFICIENT_HISTORY": 154,
+              "unscored:INVALID_QUALITY": 840
+            },
+            "first_notifications_per_100_scorable_series_days": 0.687980574666127,
+            "scorable_coverage_all_days": 0.7131313131313132,
+            "scorable_coverage_on_quality_eligible": 0.9413333333333334
+          },
+          "event_metrics": {
+            "by_kind_direction": [],
+            "duplicate_rate": {
+              "reason": null,
+              "value": 0.0
+            },
+            "fn": null,
+            "fp": null,
+            "matching": {
+              "duplicate_prediction_ids": [],
+              "matches": [],
+              "missed_truth_ids": [],
+              "unmatched_prediction_ids": [
+                "first-report:033875a45081a895e9160d0ed278b3277b69fa2a88df33c5a5ba36d4060e0a23",
+                "first-report:12edfac3ec5f9668a5a87289da7a3aa7a49fc61223adb725c3b1243bde8484b8",
+                "first-report:30b2639e2726d4ae0e495f2e216e1fc8813d8c40252d455df8560708ef86431a",
+                "first-report:38c1c34eaafab7fead7006ad6bbf2b2ba4adaa21aa6329358abcebb586d6d97a",
+                "first-report:429e75458dc3e7d2393d672abf316198ef9074d14d48260e904397fe5fcc2713",
+                "first-report:4db46891d83f40d698649da654997daff22c212b9e8d0cbd7984da1966b55971",
+                "first-report:635699ceaf415ea9036d55f4a866791ba43fcae320d475714c8b88bf9be07ea0",
+                "first-report:795eb884f290e65f54ca1530b09d7c260ba7d7a2ec978059a2134dc8228fafa3",
+                "first-report:a011358802aa8fbc2fe570ea3b5829380cf4d9b3a225191a7f5f042d79bf4dc5",
+                "first-report:bfbc3eef853ead540d6e669da5b25b6c160437df8e62b05ec0ad53834088a058",
+                "first-report:c4a63a8ab8fe1a9d444773e86cc00b3b16b25dce908bf4866d4be19b6f4573a2",
+                "first-report:c6742831d744f01714be19f57cbe2c91b178ff43c7f03fc7bba0fc350fe13889",
+                "first-report:d2e41c02c77039a9758ace75c0edfa7a8b0b18039208268db0f60b2680d3d960",
+                "first-report:dc333f5553a6a19593c582a5bbbbc899a6d02fc61dc5f14081b0622b2eb4b3c7",
+                "first-report:dd0c055602cfe9680d7d03151d34c05913fc5dceb183bb27d69a13946b79c28e",
+                "first-report:ed4851f991d1cab96b7740ac01abf1bc952407add39514b33e0558781b13ce3c",
+                "first-report:f22742284a02cab70d9c711aaed97054a0840c183fe89c0dcd713bfb329f15d4"
+              ]
+            },
+            "notification_count": 17,
+            "precision": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "reason": "no_labels",
+            "recall": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "status": "not_evaluable",
+            "tp": null,
+            "unadjudicated_prediction_ids": [
+              "first-report:033875a45081a895e9160d0ed278b3277b69fa2a88df33c5a5ba36d4060e0a23",
+              "first-report:12edfac3ec5f9668a5a87289da7a3aa7a49fc61223adb725c3b1243bde8484b8",
+              "first-report:30b2639e2726d4ae0e495f2e216e1fc8813d8c40252d455df8560708ef86431a",
+              "first-report:38c1c34eaafab7fead7006ad6bbf2b2ba4adaa21aa6329358abcebb586d6d97a",
+              "first-report:429e75458dc3e7d2393d672abf316198ef9074d14d48260e904397fe5fcc2713",
+              "first-report:4db46891d83f40d698649da654997daff22c212b9e8d0cbd7984da1966b55971",
+              "first-report:635699ceaf415ea9036d55f4a866791ba43fcae320d475714c8b88bf9be07ea0",
+              "first-report:795eb884f290e65f54ca1530b09d7c260ba7d7a2ec978059a2134dc8228fafa3",
+              "first-report:a011358802aa8fbc2fe570ea3b5829380cf4d9b3a225191a7f5f042d79bf4dc5",
+              "first-report:bfbc3eef853ead540d6e669da5b25b6c160437df8e62b05ec0ad53834088a058",
+              "first-report:c4a63a8ab8fe1a9d444773e86cc00b3b16b25dce908bf4866d4be19b6f4573a2",
+              "first-report:c6742831d744f01714be19f57cbe2c91b178ff43c7f03fc7bba0fc350fe13889",
+              "first-report:d2e41c02c77039a9758ace75c0edfa7a8b0b18039208268db0f60b2680d3d960",
+              "first-report:dc333f5553a6a19593c582a5bbbbc899a6d02fc61dc5f14081b0622b2eb4b3c7",
+              "first-report:dd0c055602cfe9680d7d03151d34c05913fc5dceb183bb27d69a13946b79c28e",
+              "first-report:ed4851f991d1cab96b7740ac01abf1bc952407add39514b33e0558781b13ce3c",
+              "first-report:f22742284a02cab70d9c711aaed97054a0840c183fe89c0dcd713bfb329f15d4"
+            ]
+          },
+          "point_metrics": {
+            "excluded_quality": {},
+            "fn": null,
+            "fp": null,
+            "labeled_points": 0,
+            "precision": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "quality_eligible_points": 0,
+            "reason": "no_labels",
+            "recall": {
+              "reason": "no_labels",
+              "value": null
+            },
+            "scorable_coverage": {
+              "reason": "no_quality_eligible_labeled_points",
+              "value": null
+            },
+            "scored_points": 0,
+            "status": "not_evaluable",
+            "tp": null,
+            "unadjudicated_predictions": 0,
+            "unscorable_miss_reasons": {},
+            "unscorable_reasons": {}
+          }
+        }
+      },
+      "dataset": "uci_online_retail",
+      "input_sha256": "c35975c40d0e1e105090fbb11188a409393055f873841bd012915475fc84e69f",
+      "plan": {
+        "as_of": "2011-12-09T00:00:00+00:00",
+        "calibration_end": "2011-05-01",
+        "calibration_start": "2011-03-01",
+        "evaluation_end": "2011-12-08",
+        "evaluation_start": "2011-09-01",
+        "fit_start": "2010-12-01",
+        "split": "retrospective_comparison"
+      },
+      "run_path": "reports/retail/1fa5d5b7827b44dbb8f06f4cb0fb38fd",
+      "split": "retrospective_comparison"
+    }
+  ],
+  "status": "release_gates_passed",
+  "synthetic": {
+    "complete": {
+      "attribution": {
+        "attributed": 832,
+        "conserved": 832,
+        "injected": 840,
+        "no_alert": 8,
+        "top1": 832
+      },
+      "cases": 2880,
+      "comparison": {
+        "incident_policy": {
+          "by_kind_direction": {
+            "pulse/down": {
+              "events": 240,
+              "matched": 240,
+              "missed": 0,
+              "notifications": 256,
+              "recall": 1.0,
+              "timely": 240,
+              "timely_recall": 1.0,
+              "unmatched": 16
+            },
+            "pulse/up": {
+              "events": 480,
+              "matched": 466,
+              "missed": 14,
+              "notifications": 494,
+              "recall": 0.9708333333333333,
+              "timely": 466,
+              "timely_recall": 0.9708333333333333,
+              "unmatched": 28
+            },
+            "step/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 516,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 36
+            },
+            "step/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 508,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 28
+            },
+            "trend/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 516,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 36
+            },
+            "trend/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 504,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 24
+            }
+          },
+          "by_metric": {
+            "avg_ticket": {
+              "events": 1320,
+              "matched": 1314,
+              "missed": 6,
+              "notifications": 1414,
+              "unmatched": 100
+            },
+            "volume": {
+              "events": 1320,
+              "matched": 1312,
+              "missed": 8,
+              "notifications": 1396,
+              "unmatched": 84
+            }
+          },
+          "control_by_noise": {
+            "0.0": {
+              "cases": 80,
+              "notifications": 0,
+              "scorable": 17920
+            },
+            "0.02": {
+              "cases": 80,
+              "notifications": 8,
+              "scorable": 17920
+            },
+            "0.05": {
+              "cases": 80,
+              "notifications": 8,
+              "scorable": 17920
+            }
+          },
+          "median_additional_delay_hours": {
+            "pulse/down": 0.0,
+            "pulse/up": 0.0,
+            "step/down": 12.0,
+            "step/up": 24.0,
+            "trend/down": 24.0,
+            "trend/up": 24.0
+          },
+          "totals": {
+            "eligible": 645120,
+            "events": 2640,
+            "matched": 2626,
+            "missed": 14,
+            "notifications": 2810,
+            "scorable": 645120,
+            "unmatched": 184
+          }
+        },
+        "seasonal_mad": {
+          "by_kind_direction": {
+            "pulse/down": {
+              "events": 240,
+              "matched": 240,
+              "missed": 0,
+              "notifications": 874,
+              "recall": 1.0,
+              "timely": 240,
+              "timely_recall": 1.0,
+              "unmatched": 634
+            },
+            "pulse/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 1724,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 1244
+            },
+            "step/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 4618,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 4138
+            },
+            "step/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 4594,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 4114
+            },
+            "trend/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 7664,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 7184
+            },
+            "trend/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 7618,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 7138
+            }
+          },
+          "by_metric": {
+            "avg_ticket": {
+              "events": 1320,
+              "matched": 1320,
+              "missed": 0,
+              "notifications": 14118,
+              "unmatched": 12798
+            },
+            "volume": {
+              "events": 1320,
+              "matched": 1320,
+              "missed": 0,
+              "notifications": 13600,
+              "unmatched": 12280
+            }
+          },
+          "control_by_noise": {
+            "0.0": {
+              "cases": 80,
+              "notifications": 0,
+              "scorable": 17920
+            },
+            "0.02": {
+              "cases": 80,
+              "notifications": 320,
+              "scorable": 17920
+            },
+            "0.05": {
+              "cases": 80,
+              "notifications": 306,
+              "scorable": 17920
+            }
+          },
+          "median_additional_delay_hours": {
+            "pulse/down": 0.0,
+            "pulse/up": 0.0,
+            "step/down": 0.0,
+            "step/up": 0.0,
+            "trend/down": 0.0,
+            "trend/up": 0.0
+          },
+          "totals": {
+            "eligible": 645120,
+            "events": 2640,
+            "matched": 2640,
+            "missed": 0,
+            "notifications": 27718,
+            "scorable": 645120,
+            "unmatched": 25078
+          }
+        },
+        "seasonal_naive": {
+          "by_kind_direction": {
+            "pulse/down": {
+              "events": 240,
+              "matched": 240,
+              "missed": 0,
+              "notifications": 1134,
+              "recall": 1.0,
+              "timely": 240,
+              "timely_recall": 1.0,
+              "unmatched": 894
+            },
+            "pulse/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 2268,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 1788
+            },
+            "step/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 7972,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 7492
+            },
+            "step/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 7822,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 7342
+            },
+            "trend/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 10820,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 10340
+            },
+            "trend/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 10880,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 10400
+            }
+          },
+          "by_metric": {
+            "avg_ticket": {
+              "events": 1320,
+              "matched": 1320,
+              "missed": 0,
+              "notifications": 21428,
+              "unmatched": 20108
+            },
+            "volume": {
+              "events": 1320,
+              "matched": 1320,
+              "missed": 0,
+              "notifications": 20130,
+              "unmatched": 18810
+            }
+          },
+          "control_by_noise": {
+            "0.0": {
+              "cases": 80,
+              "notifications": 0,
+              "scorable": 17920
+            },
+            "0.02": {
+              "cases": 80,
+              "notifications": 320,
+              "scorable": 17920
+            },
+            "0.05": {
+              "cases": 80,
+              "notifications": 342,
+              "scorable": 17920
+            }
+          },
+          "median_additional_delay_hours": {
+            "pulse/down": 0.0,
+            "pulse/up": 0.0,
+            "step/down": 0.0,
+            "step/up": 0.0,
+            "trend/down": 0.0,
+            "trend/up": 0.0
+          },
+          "totals": {
+            "eligible": 645120,
+            "events": 2640,
+            "matched": 2640,
+            "missed": 0,
+            "notifications": 41558,
+            "scorable": 645120,
+            "unmatched": 38918
+          }
+        }
+      },
+      "condition": "complete",
+      "duplicate_first_notifications": 0,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005,
+        3006,
+        3007,
+        3008,
+        3009,
+        3010
+      ],
+      "split": "confirmation"
+    },
+    "missing": {
+      "attribution": {
+        "attributed": 830,
+        "conserved": 830,
+        "injected": 840,
+        "no_alert": 10,
+        "top1": 830
+      },
+      "cases": 2880,
+      "comparison": {
+        "incident_policy": {
+          "by_kind_direction": {
+            "pulse/down": {
+              "events": 240,
+              "matched": 234,
+              "missed": 6,
+              "notifications": 250,
+              "recall": 0.975,
+              "timely": 234,
+              "timely_recall": 0.975,
+              "unmatched": 16
+            },
+            "pulse/up": {
+              "events": 480,
+              "matched": 466,
+              "missed": 14,
+              "notifications": 494,
+              "recall": 0.9708333333333333,
+              "timely": 466,
+              "timely_recall": 0.9708333333333333,
+              "unmatched": 28
+            },
+            "step/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 516,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 36
+            },
+            "step/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 508,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 28
+            },
+            "trend/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 524,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 44
+            },
+            "trend/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 512,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 32
+            }
+          },
+          "by_metric": {
+            "avg_ticket": {
+              "events": 1320,
+              "matched": 1310,
+              "missed": 10,
+              "notifications": 1426,
+              "unmatched": 116
+            },
+            "volume": {
+              "events": 1320,
+              "matched": 1310,
+              "missed": 10,
+              "notifications": 1394,
+              "unmatched": 84
+            }
+          },
+          "control_by_noise": {
+            "0.0": {
+              "cases": 80,
+              "notifications": 0,
+              "scorable": 17680
+            },
+            "0.02": {
+              "cases": 80,
+              "notifications": 8,
+              "scorable": 17680
+            },
+            "0.05": {
+              "cases": 80,
+              "notifications": 8,
+              "scorable": 17680
+            }
+          },
+          "median_additional_delay_hours": {
+            "pulse/down": 0.0,
+            "pulse/up": 0.0,
+            "step/down": 24.0,
+            "step/up": 24.0,
+            "trend/down": 24.0,
+            "trend/up": 24.0
+          },
+          "totals": {
+            "eligible": 636480,
+            "events": 2640,
+            "matched": 2620,
+            "missed": 20,
+            "notifications": 2820,
+            "scorable": 636480,
+            "unmatched": 200
+          }
+        },
+        "seasonal_mad": {
+          "by_kind_direction": {
+            "pulse/down": {
+              "events": 240,
+              "matched": 240,
+              "missed": 0,
+              "notifications": 864,
+              "recall": 1.0,
+              "timely": 240,
+              "timely_recall": 1.0,
+              "unmatched": 624
+            },
+            "pulse/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 1736,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 1256
+            },
+            "step/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 4594,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 4114
+            },
+            "step/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 4604,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 4124
+            },
+            "trend/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 7680,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 7200
+            },
+            "trend/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 7660,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 7180
+            }
+          },
+          "by_metric": {
+            "avg_ticket": {
+              "events": 1320,
+              "matched": 1320,
+              "missed": 0,
+              "notifications": 14032,
+              "unmatched": 12712
+            },
+            "volume": {
+              "events": 1320,
+              "matched": 1320,
+              "missed": 0,
+              "notifications": 13732,
+              "unmatched": 12412
+            }
+          },
+          "control_by_noise": {
+            "0.0": {
+              "cases": 80,
+              "notifications": 0,
+              "scorable": 17680
+            },
+            "0.02": {
+              "cases": 80,
+              "notifications": 328,
+              "scorable": 17680
+            },
+            "0.05": {
+              "cases": 80,
+              "notifications": 298,
+              "scorable": 17680
+            }
+          },
+          "median_additional_delay_hours": {
+            "pulse/down": 0.0,
+            "pulse/up": 0.0,
+            "step/down": 0.0,
+            "step/up": 0.0,
+            "trend/down": 0.0,
+            "trend/up": 0.0
+          },
+          "totals": {
+            "eligible": 636480,
+            "events": 2640,
+            "matched": 2640,
+            "missed": 0,
+            "notifications": 27764,
+            "scorable": 636480,
+            "unmatched": 25124
+          }
+        },
+        "seasonal_naive": {
+          "by_kind_direction": {
+            "pulse/down": {
+              "events": 240,
+              "matched": 240,
+              "missed": 0,
+              "notifications": 1128,
+              "recall": 1.0,
+              "timely": 240,
+              "timely_recall": 1.0,
+              "unmatched": 888
+            },
+            "pulse/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 2256,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 1776
+            },
+            "step/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 7960,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 7480
+            },
+            "step/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 7806,
+              "recall": 1.0,
+              "timely": 480,
+              "timely_recall": 1.0,
+              "unmatched": 7326
+            },
+            "trend/down": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 10810,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 10330
+            },
+            "trend/up": {
+              "events": 480,
+              "matched": 480,
+              "missed": 0,
+              "notifications": 10870,
+              "recall": 1.0,
+              "timely_recall": 0.0,
+              "unmatched": 10390
+            }
+          },
+          "by_metric": {
+            "avg_ticket": {
+              "events": 1320,
+              "matched": 1320,
+              "missed": 0,
+              "notifications": 21470,
+              "unmatched": 20150
+            },
+            "volume": {
+              "events": 1320,
+              "matched": 1320,
+              "missed": 0,
+              "notifications": 20016,
+              "unmatched": 18696
+            }
+          },
+          "control_by_noise": {
+            "0.0": {
+              "cases": 80,
+              "notifications": 0,
+              "scorable": 17440
+            },
+            "0.02": {
+              "cases": 80,
+              "notifications": 320,
+              "scorable": 17440
+            },
+            "0.05": {
+              "cases": 80,
+              "notifications": 336,
+              "scorable": 17440
+            }
+          },
+          "median_additional_delay_hours": {
+            "pulse/down": 0.0,
+            "pulse/up": 0.0,
+            "step/down": 0.0,
+            "step/up": 0.0,
+            "trend/down": 0.0,
+            "trend/up": 0.0
+          },
+          "totals": {
+            "eligible": 636480,
+            "events": 2640,
+            "matched": 2640,
+            "missed": 0,
+            "notifications": 41486,
+            "scorable": 627840,
+            "unmatched": 38846
+          }
+        }
+      },
+      "condition": "missing",
+      "duplicate_first_notifications": 0,
+      "seeds": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005,
+        3006,
+        3007,
+        3008,
+        3009,
+        3010
+      ],
+      "split": "confirmation"
+    }
+  },
+  "tests": "170 passed in 2.10s",
+  "version": "s8-eight-history-confirmation-v1"
+}

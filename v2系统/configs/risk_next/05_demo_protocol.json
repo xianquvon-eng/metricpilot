@@ -1,0 +1,30 @@
+{
+  "version": "journal-close-demo-v1",
+  "data_kind": "synthetic",
+  "review_budget": 2,
+  "high_impact_thresholds": {"CNY": "20000.00"},
+  "rule": {
+    "version": "illustrative-close-rule-v1",
+    "source": "synthetic_demo",
+    "weights": {
+      "period_end_manual": 2,
+      "rare_account_combination": 1,
+      "large_amount_deviation": 2,
+      "approval_exception": 3
+    },
+    "large_amount_deviation": "1.0",
+    "approval_exception_results": ["rejected"]
+  },
+  "training_labels_as_of": "2026-07-10T09:00:00+08:00",
+  "development_labels_as_of": "2026-09-12T09:00:00+08:00",
+  "holdout_starts_at": "2026-12-01T00:00:00+08:00",
+  "training": [
+    {"batch_id": "demo-close-2026-04", "period": "2026-04", "as_of": "2026-05-03T09:00:00+08:00"},
+    {"batch_id": "demo-close-2026-05", "period": "2026-05", "as_of": "2026-06-03T09:00:00+08:00"},
+    {"batch_id": "demo-close-2026-06", "period": "2026-06", "as_of": "2026-07-03T09:00:00+08:00"}
+  ],
+  "development": [
+    {"batch_id": "demo-close-2026-07", "period": "2026-07", "as_of": "2026-08-03T09:00:00+08:00"},
+    {"batch_id": "demo-close-2026-08", "period": "2026-08", "as_of": "2026-09-03T09:00:00+08:00"}
+  ]
+}

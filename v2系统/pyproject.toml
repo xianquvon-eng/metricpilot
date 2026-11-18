@@ -1,0 +1,35 @@
+[project]
+name = "metricpilot-v2"
+version = "0.1.0"
+description = "Configuration-driven daily metric monitoring kernel"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyarrow>=19",
+    "pyyaml>=6.0.3,<7",
+]
+
+[project.optional-dependencies]
+journal-models = [
+    "joblib==1.5.2",
+    "numpy==2.3.5",
+    "scikit-learn==1.7.2",
+    "scipy==1.16.3",
+    "threadpoolctl==3.6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.1.1,<10"]
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "metricpilot_v2"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers --basetemp=.cache/pytest-tmp"
+cache_dir = ".cache/pytest"
+pythonpath = ["."] # Expose v2's test utilities, never v1 or uninstalled src/.

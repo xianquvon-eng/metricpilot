@@ -1,0 +1,505 @@
+{
+  "bundle_sha256": "70597fcaba7de4c93aa5459e831e5bfb4d0b4a01abe2e87fa8c385ccb1038e76",
+  "candidates": {
+    "financial_narrative_0.25": {
+      "annual_quota_total": {
+        "hit": 80,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.5572346516645313,
+          "hit": 49,
+          "known_negative_reviewed": 106,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.3161290322580645,
+          "recall_on_known_positives": 0.7538461538461538,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.286054134387153,
+          "hit": 31,
+          "known_negative_reviewed": 122,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.20261437908496732,
+          "recall_on_known_positives": 0.4626865671641791,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.40788993253415623,
+        "hit": 80,
+        "known_negative_reviewed": 229,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.2588996763754045,
+        "recall_on_known_positives": 0.6060606060606061,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "b5c1c27555488970688e77496f637010107e3721cb647eef87071ebe7dea5274"
+    },
+    "financial_narrative_0.5": {
+      "annual_quota_total": {
+        "hit": 77,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.5471196868748484,
+          "hit": 49,
+          "known_negative_reviewed": 106,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.3161290322580645,
+          "recall_on_known_positives": 0.7538461538461538,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.27474327024491346,
+          "hit": 28,
+          "known_negative_reviewed": 125,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.1830065359477124,
+          "recall_on_known_positives": 0.417910447761194,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.3963901808302192,
+        "hit": 76,
+        "known_negative_reviewed": 233,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.2459546925566343,
+        "recall_on_known_positives": 0.5757575757575758,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "95f17b9dc0a5b4ab6556704a7769525c4df7ddec0e72d686a2c85a7c9505d046"
+    },
+    "financial_narrative_0.75": {
+      "annual_quota_total": {
+        "hit": 71,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.539537222344512,
+          "hit": 45,
+          "known_negative_reviewed": 110,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.2903225806451613,
+          "recall_on_known_positives": 0.6923076923076923,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.26403856971413403,
+          "hit": 26,
+          "known_negative_reviewed": 127,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.16993464052287582,
+          "recall_on_known_positives": 0.3880597014925373,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.38765546300373205,
+        "hit": 72,
+        "known_negative_reviewed": 237,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.23300970873786409,
+        "recall_on_known_positives": 0.5454545454545454,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "3318095b8204c834ca780270b7e0c9f014129c307563e20c90769169fac63ca0"
+    },
+    "financial_narrative_1": {
+      "annual_quota_total": {
+        "hit": 64,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.48276841529614195,
+          "hit": 41,
+          "known_negative_reviewed": 114,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.2645161290322581,
+          "recall_on_known_positives": 0.6307692307692307,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.20492706597182359,
+          "hit": 23,
+          "known_negative_reviewed": 130,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.1503267973856209,
+          "recall_on_known_positives": 0.34328358208955223,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.321720746335756,
+        "hit": 66,
+        "known_negative_reviewed": 243,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.21359223300970873,
+        "recall_on_known_positives": 0.5,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "9700ac7028ebcb6c54e212d21fc4c881b0c88bc6cd52b943d369a0cd3f2239ba"
+    },
+    "frozen_financial": {
+      "annual_quota_total": {
+        "hit": 78,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.5510275986128587,
+          "hit": 48,
+          "known_negative_reviewed": 107,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.3096774193548387,
+          "recall_on_known_positives": 0.7384615384615385,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.27799836698923586,
+          "hit": 30,
+          "known_negative_reviewed": 123,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.19607843137254902,
+          "recall_on_known_positives": 0.44776119402985076,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.4117002600218418,
+        "hit": 78,
+        "known_negative_reviewed": 231,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.2524271844660194,
+        "recall_on_known_positives": 0.5909090909090909,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "62be974d0d6c98c1aff83e9c5c0eeb06b50ecfa28d9c0f7fd31f5435c0983870"
+    },
+    "ratios_narrative_0.25": {
+      "annual_quota_total": {
+        "hit": 63,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.34523894580348896,
+          "hit": 42,
+          "known_negative_reviewed": 113,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.2709677419354839,
+          "recall_on_known_positives": 0.6461538461538462,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.15068534131169217,
+          "hit": 21,
+          "known_negative_reviewed": 132,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.13725490196078433,
+          "recall_on_known_positives": 0.31343283582089554,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.23785564209215582,
+        "hit": 63,
+        "known_negative_reviewed": 246,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.20388349514563106,
+        "recall_on_known_positives": 0.4772727272727273,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "6abd6a238f2b439c4e3dde23d50f7cb8ecb4ddb3ac861c470f9ba79db9028a52"
+    },
+    "ratios_narrative_0.5": {
+      "annual_quota_total": {
+        "hit": 65,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.3445002728230646,
+          "hit": 45,
+          "known_negative_reviewed": 110,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.2903225806451613,
+          "recall_on_known_positives": 0.6923076923076923,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.14853031014832158,
+          "hit": 20,
+          "known_negative_reviewed": 133,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.13071895424836602,
+          "recall_on_known_positives": 0.29850746268656714,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.23782426065641213,
+        "hit": 65,
+        "known_negative_reviewed": 244,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.21035598705501618,
+        "recall_on_known_positives": 0.49242424242424243,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "f4e89f9a75a8f949c0b5f43d69dae54ae484dcfa40208504789632d690afd72e"
+    },
+    "ratios_narrative_0.75": {
+      "annual_quota_total": {
+        "hit": 61,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.3448509608860984,
+          "hit": 41,
+          "known_negative_reviewed": 114,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.2645161290322581,
+          "recall_on_known_positives": 0.6307692307692307,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.149232939946162,
+          "hit": 20,
+          "known_negative_reviewed": 133,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.13071895424836602,
+          "recall_on_known_positives": 0.29850746268656714,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.2394303937695529,
+        "hit": 61,
+        "known_negative_reviewed": 248,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.19741100323624594,
+        "recall_on_known_positives": 0.4621212121212121,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "456353df0c65a8f0e234de82ada7de19ad17ec2a197f8e6dd7b6fdec0e829df4"
+    },
+    "ratios_narrative_1": {
+      "annual_quota_total": {
+        "hit": 49,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.3272661171011094,
+          "hit": 32,
+          "known_negative_reviewed": 123,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.2064516129032258,
+          "recall_on_known_positives": 0.49230769230769234,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.14415750352803464,
+          "hit": 17,
+          "known_negative_reviewed": 136,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.1111111111111111,
+          "recall_on_known_positives": 0.2537313432835821,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.22451548087197254,
+        "hit": 49,
+        "known_negative_reviewed": 260,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.15857605177993528,
+        "recall_on_known_positives": 0.3712121212121212,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "c7f19ca53e8ec05a394661a840761224fb8fe577fc5bef31683bd39bea520eb5"
+    },
+    "ratios_only": {
+      "annual_quota_total": {
+        "hit": 57,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.33339136381343737,
+          "hit": 37,
+          "known_negative_reviewed": 118,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.23870967741935484,
+          "recall_on_known_positives": 0.5692307692307692,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.15290164422295371,
+          "hit": 20,
+          "known_negative_reviewed": 133,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.13071895424836602,
+          "recall_on_known_positives": 0.29850746268656714,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.2282057132851207,
+        "hit": 57,
+        "known_negative_reviewed": 252,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.18446601941747573,
+        "recall_on_known_positives": 0.4318181818181818,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "prediction_sha256": "79a65b382725271ca9d0dc8ac605d926db72ea2b750d4d8f21c788550eeca789"
+    }
+  },
+  "dev_narratives": 1490,
+  "fit_narratives": 3752,
+  "fit_records": 7684,
+  "inputs": {
+    "configs/risk_benchmarks/audit_robustness_protocol.json": "79bc3eb8e89987bc9efe29c61491573c5621e201d3c5bbeb416e6e331bbac20f",
+    "data/raw/audit_risk/fsfd_mda.zip": "1c8f187d3213c42167287cb57bfb7ed8142c29da3c87adeb0726f06718e5c9b7",
+    "docs/AUDIT_RISK_DEVELOPMENT.json": "81c27e5e63e86846a3847d68cc1db9ba0514d09a4c9faf7c9eed8feb072e7b9c",
+    "tools/validate_audit_robustness.py": "9b2b74ce66c80203af5ba0b30c5c254a85bb4325e4fe89203809182f01ca2e33"
+  },
+  "selected": "financial_narrative_0.25"
+}

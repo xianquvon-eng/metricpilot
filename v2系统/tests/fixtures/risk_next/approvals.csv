@@ -1,0 +1,4 @@
+company_id,ledger_id,journal_id,approval_id,approval_result,occurred_at,available_at
+C01,GL01,J017,A017-1,submitted,2026-11-02T16:50:00+08:00,2026-11-03T09:15:00+08:00
+C01,GL01,J017,A017-2,approved,2026-11-02T17:00:00+08:00,2026-11-03T09:20:00+08:00
+C01,GL01,J018,A018-1,approved,2026-10-31T18:10:00+08:00,2026-10-31T18:15:00+08:00

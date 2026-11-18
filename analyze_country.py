@@ -77,6 +77,15 @@ def main() -> int:
     # ---------- 3. 滚动基线 + 稳健打分 + 截面 FDR ----------
     scored = core.add_rolling_baseline(long, cfg)
     scored = core.assign_alerts(scored, cfg)
+    # 漂移检测（附加层，不改变既有分级；文献：BARO / 多实体 CPD 的 CUSUM 用法）
+    scored = core.add_cusum(scored, cfg)
+    drift = (scored.filter(pl.col("drift_flag"))
+                   .select("date_key", "entity", "metric",
+                           pl.col("z_robust").round(2).alias("z_robust"),
+                           pl.col("cusum_pos").round(2).alias("cusum_pos"),
+                           pl.col("cusum_neg").round(2).alias("cusum_neg"))
+                   .sort(["date_key", "entity", "metric"]))
+    drift.write_csv(REPORT_DIR / "02_drift_alerts.csv")
 
     scored_days = scored.filter(pl.col("z_robust").is_not_nan()).height
     eligible = scored.filter(pl.col("z_robust").is_not_nan())
@@ -95,6 +104,24 @@ def main() -> int:
                               .alias("metric_cn"))
               .sort(["date_key", "tier", "z_robust"], descending=[False, False, True])
     )
+
+    # 慢性告警标注（附加列；文献：Dynamic-X-Y 的告警抑制思路）
+    ch = cfg["monitoring"].get("chronic", {}) or {}
+    if ch.get("enabled", False):
+        win = int(ch.get("window_days", 30))
+        lim = int(ch.get("max_alerts", 6))
+        import datetime as _dt
+        flags, hist = [], {}
+        for row in alerts.iter_rows(named=True):
+            key = (row["entity"], row["metric"])
+            d = row["date_key"]
+            lst = hist.setdefault(key, [])
+            cnt = sum(1 for x in lst if d - _dt.timedelta(days=win) <= x <= d)
+            flags.append(cnt >= lim)
+            lst.append(d)
+        alerts = alerts.with_columns(pl.Series("chronic", flags))
+    else:
+        alerts = alerts.with_columns(pl.lit(False).alias("chronic"))
 
     counts = {t: alerts.filter(pl.col("tier") == t).height for t in ("P0", "P1", "P2")}
     n_days = alerts["date_key"].n_unique()
@@ -129,7 +156,11 @@ def main() -> int:
     n_incidents = incidents.height
     n_weeks = per_date.height / 7
 
+    chronic_n = alerts.filter(pl.col("chronic")).height
     print(f"\n告警分级：P0 {counts['P0']} 条 · P1 {counts['P1']} 条 · P2 观察 {counts['P2']} 条")
+    print(f"慢性告警（30 天内第 {ch.get('max_alerts', 6)} 次起）：{chronic_n} 条（附加标注，不改级别）")
+    print(f"漂移告警（CUSUM 界 {cfg['monitoring'].get('drift', {}).get('h', 5)}）：{drift.height} 条"
+          f"（附加检测 → reports/02_drift_alerts.csv）")
     print(f"事件聚合：{n_incidents} 个事件（平均每周 {n_incidents / n_weeks:.1f} 个待排查）")
     print(f"\n截面 FDR 效果（{per_date.height} 个监控日）：")
     print(f"  不校正原始显著：{raw_total} 条（平均 {avg_raw:.1f} 条/日）")

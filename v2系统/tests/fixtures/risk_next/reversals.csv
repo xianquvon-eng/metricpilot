@@ -1,0 +1,2 @@
+company_id,ledger_id,original_journal_id,reversal_journal_id,occurred_at,available_at
+C01,GL01,J017,J019,2026-11-04T11:30:00+08:00,2026-11-04T11:35:00+08:00

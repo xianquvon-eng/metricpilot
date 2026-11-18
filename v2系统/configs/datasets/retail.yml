@@ -1,0 +1,78 @@
+schema_version: 1
+dataset:
+  dataset_id: uci_online_retail
+  source: data/raw/reference_v1/data/raw/online_retail.csv
+  input_type: retail_transactions
+  timezone: Europe/London
+  frequency: 1D
+  availability: next_local_day
+  entities: [all_markets, United Kingdom, Germany, France, EIRE]
+  trading_weekdays: [0, 1, 2, 3, 4, 6]
+  field_mapping:
+    timestamp: InvoiceDate
+    country: Country
+    invoice_id: InvoiceNo
+    customer_id: CustomerID
+    quantity: Quantity
+    unit_price: UnitPrice
+retail:
+  currency: GBP
+  all_entity: all_markets
+  partial_dates: [2011-12-09]
+metrics:
+  - metric_id: positive_quantity_revenue_gbp
+    unit: GBP
+    kind: additive
+    aggregation: sum
+    monitor_direction: both
+    business_impact: higher_is_better
+  - metric_id: units_sold
+    unit: unit
+    kind: additive
+    aggregation: sum
+    monitor_direction: both
+    business_impact: higher_is_better
+    minimum: 0
+  - metric_id: units_returned
+    unit: unit
+    kind: additive
+    aggregation: sum
+    monitor_direction: both
+    business_impact: higher_is_worse
+    minimum: 0
+  - metric_id: orders_distinct_invoice
+    unit: invoice
+    kind: distinct_count
+    aggregation: distinct_count
+    monitor_direction: both
+    business_impact: higher_is_better
+    minimum: 0
+  - metric_id: unique_known_customers
+    unit: customer
+    kind: distinct_count
+    aggregation: distinct_count
+    monitor_direction: both
+    business_impact: higher_is_better
+    minimum: 0
+  - metric_id: avg_ticket_ratio
+    unit: GBP/invoice
+    kind: ratio
+    aggregation: ratio_of_components
+    numerator: positive_quantity_revenue_gbp
+    denominator: orders_distinct_invoice
+    monitor_direction: both
+    business_impact: neutral
+  - metric_id: return_rate_ratio
+    unit: ratio
+    kind: ratio
+    aggregation: ratio_of_sums
+    numerator: units_returned
+    denominator: total_units
+    monitor_direction: both
+    business_impact: higher_is_worse
+    minimum: 0
+    maximum: 1
+baseline:
+  window_days: 56
+  min_history: 8
+output_directory: reports/retail

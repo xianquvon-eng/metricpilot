@@ -1,0 +1,58 @@
+{
+  "candidates": {
+    "amount_only": {
+      "average_precision": 0.003125587402291707,
+      "false_positive": 1,
+      "frauds": 80,
+      "hit": 0,
+      "missed": 80,
+      "precision": 0.0,
+      "recall": 0.0,
+      "review_rate": 3.247174957786725e-05,
+      "reviews": 1,
+      "rows": 30796,
+      "threshold": 9.847499042327273
+    },
+    "gradient_boosting": {
+      "average_precision": 0.8404650311289994,
+      "false_positive": 26,
+      "frauds": 80,
+      "hit": 66,
+      "missed": 14,
+      "precision": 0.717391304347826,
+      "recall": 0.825,
+      "review_rate": 0.0029874009611637873,
+      "reviews": 92,
+      "rows": 30796,
+      "threshold": 0.12278533496571196
+    },
+    "logistic": {
+      "average_precision": 0.7373827569064387,
+      "false_positive": 14,
+      "frauds": 80,
+      "hit": 57,
+      "missed": 23,
+      "precision": 0.8028169014084507,
+      "recall": 0.7125,
+      "review_rate": 0.002305494220028575,
+      "reviews": 71,
+      "rows": 30796,
+      "threshold": 0.1498943865714597
+    }
+  },
+  "inputs": {
+    "archive_sha256": "a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a",
+    "dependencies": {
+      "joblib": "1.5.2",
+      "numpy": "2.3.5",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.6.0"
+    },
+    "script_sha256": "e3d1582aaa8cd3b5a6f29c89ab191bd434739b2953210794792e943e629487cb"
+  },
+  "model_sha256": "0633b2283fd8e72e2b000e33d38fd8891b7075c08bccaada53094814748edfd3",
+  "selected": "gradient_boosting",
+  "train_frauds": 281,
+  "train_rows": 144786
+}

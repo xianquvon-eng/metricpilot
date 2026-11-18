@@ -1,0 +1,53 @@
+{
+  "version": "business-risk-v1",
+  "min_daily_records": 30,
+  "outcome_reference_calendar_days": 60,
+  "risk_label_quantile": 0.90,
+  "alert_reference_quantiles": [0.9, 0.94, 0.97],
+  "development_max_alert_rate": 0.10,
+  "test_targets": {"precision": 0.70, "recall": 0.50, "min_positive_days": 20, "alert_rate": 0.10},
+  "datasets": {
+    "fraud_ecommerce": {
+      "source_page": "https://www.kaggle.com/datasets/vbinh002/fraud-ecommerce",
+      "download": "https://www.kaggle.com/api/v1/datasets/download/vbinh002/fraud-ecommerce",
+      "archive": "ecommerce.zip",
+      "timezone": "UTC",
+      "entities": ["Ads", "Direct", "SEO"],
+      "fit_start": "2015-01-01",
+      "calibration_start": "2015-03-01",
+      "development_start": "2015-05-01",
+      "test_start": "2015-08-01",
+      "test_end": "2015-10-31",
+      "outcome_delay_days": 30,
+      "rapid_purchase_seconds": 86400
+    },
+    "olist_fulfillment": {
+      "source_page": "https://www.kaggle.com/olistbr/brazilian-ecommerce/home/",
+      "download": "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce",
+      "archive": "olist.zip",
+      "timezone": "Etc/GMT+3",
+      "entities": ["SP", "other_states"],
+      "fit_start": "2017-03-01",
+      "calibration_start": "2017-09-01",
+      "development_start": "2017-12-01",
+      "test_start": "2018-04-01",
+      "test_end": "2018-07-31",
+      "outcome_delay_days": 31,
+      "maximum_promised_days": 30
+    },
+    "banksim_payments": {
+      "source_page": "https://www.kaggle.com/datasets/ealaxi/banksim1",
+      "download": "https://www.kaggle.com/api/v1/datasets/download/ealaxi/banksim1",
+      "archive": "banksim.zip",
+      "timezone": "UTC",
+      "entities": ["essentials", "other_merchant_categories"],
+      "fit_start": "2024-01-01",
+      "calibration_start": "2024-03-01",
+      "development_start": "2024-04-05",
+      "test_start": "2024-05-16",
+      "test_end": "2024-06-28",
+      "outcome_delay_days": 1,
+      "high_value_amount": 100
+    }
+  }
+}

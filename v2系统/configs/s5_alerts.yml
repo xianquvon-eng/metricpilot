@@ -1,0 +1,17 @@
+rule:
+  minimum_absolute_change: 0
+  instant:
+    minimum_score: 6
+    minimum_relative_change: 0.40
+confirmation:
+  mode: frequency
+  min_candidates: 2
+  window_observations: 3
+recovery_observations: 2
+cooldown_hours: 24
+pending_timeout_hours: 120
+gaps:
+  non_trading: pause
+  missing: pause
+  partial: pause
+  other_unscorable: reset_pending

@@ -1,0 +1,5 @@
+dataset_id,entity_id,metric_id,timestamp,available_at,value,quality,numerator,denominator
+demo,market_a,sales,2026-01-05T00:00:00+00:00,2026-01-06T00:00:00+00:00,120,observed,,
+demo,market_a,avg_ticket,2026-01-05T00:00:00+00:00,2026-01-06T00:00:00+00:00,12,observed,120,10
+demo,market_b,sales,2026-01-05T00:00:00+00:00,2026-01-06T00:00:00+00:00,60,observed,,
+demo,market_b,avg_ticket,2026-01-05T00:00:00+00:00,2026-01-06T00:00:00+00:00,15,observed,60,4

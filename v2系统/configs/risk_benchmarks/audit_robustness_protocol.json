@@ -1,0 +1,10 @@
+{
+  "version": "audit-robustness-v1",
+  "base_protocol": "configs/risk_benchmarks/audit_protocol.json",
+  "narratives_archive": "data/raw/audit_risk/fsfd_mda.zip",
+  "narratives_url": "https://huggingface.co/datasets/WaguyMZ/Financial_statements_fraud_dataset/resolve/b4c976c8662bc7f24568d71f30a41eeccb677f85/SEC_MDA_SUMMARIZED/quarterly.zip",
+  "review_fraction": 0.10,
+  "narrative_weights": [0.25, 0.5, 0.75],
+  "selection": "among adjusted candidates, maximise the worse of the two development-year recalls, then annual-quota development hits, then pooled average precision",
+  "holdout_evidence": "2018-2021 retrospective replay of the previously opened holdout; never used for this experiment's model selection"
+}

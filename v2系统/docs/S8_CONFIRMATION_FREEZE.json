@@ -1,0 +1,35 @@
+{
+  "candidate": {
+    "alert_policy": "configs/experiments/s8_eight_history_alerts.yml",
+    "min_history": 8,
+    "window_days": 98
+  },
+  "files": {
+    "configs/confirmation/cta_daily_boardings.yml": "da40f2f8d7ec06289a7cda2ae7fb2e54576022316c318ef26bcc76e67aa9e0b6",
+    "configs/confirmation/mta_daily_ridership.yml": "b6f38413cb3bc5913d0a6442c3b972715d1d6ed233df7cc0a74ceec0c8398b49",
+    "configs/confirmation/s8_protocol.json": "f77c44397cb61a6f9d30643c3023d59cfe877340f938d3ca9c7512b93ef78423",
+    "configs/confirmation/walmart_m5_california.yml": "1a0bbb24ee6b64f92f454c0f3ca3eeff91b75f94a15644822b3ef582c4350fbf",
+    "configs/datasets/registry.json": "f44bceae23d25825dd5f23606ffc33a5586c5e13c6c06d6e09e719815a978afd",
+    "configs/demo.yml": "8b2da20553f9298fe08afae734859576a96490d16989b68afecec6a4b9c97462",
+    "configs/experiments/s8_eight_history_alerts.yml": "580ca77053b59e222699a2737da6247f10ec82bb75c5f3e1266fb7126e846bb9",
+    "configs/experiments/s8_eight_history_candidate/retail.yml": "a7c7fa32bc6560070a305f1c7b4747f694f72b67558302d7e0d1a873b87b3318",
+    "configs/s0_protocol.json": "8f6e531440d217ff9f564500fd2f0018a99e307068ac43af0d2e436a11dd7a0a",
+    "data/processed/s8_confirmation/cta.csv": "ad0bc7deec8412d853cbc79078085c13062567e00f6c9a5ff1569219a932fa67",
+    "data/processed/s8_confirmation/mta.csv": "5b4437c7e29760581a5ec6e8f8cdcde34323f5b2331158833ff7d6d98403e240",
+    "data/processed/s8_confirmation/walmart.csv": "de719cd206c75c6203d72ce1e0c4acbbe6da2723e8d51c709053a0a756eaaa4b",
+    "data/raw/reference_v1/data/raw/online_retail.csv": "c35975c40d0e1e105090fbb11188a409393055f873841bd012915475fc84e69f",
+    "data/raw/s8_confirmation/cta.csv": "9dbc8478245e8de2594f1fe4dc2b7b50688a4aa9f78328aee853e8b05edcdd3b",
+    "data/raw/s8_confirmation/mta.csv": "9a128d62faab88dd64dda468d46bfbff0c8cc3bb7be9b13259351cf3f3775d55",
+    "data/raw/s8_confirmation/walmart.zip": "0349ba38a2efd30d0f5acc6394c1110e140e1a990c650d7b5ca44c5b25dd12f5",
+    "pyproject.toml": "e1bced52f3d720ee8b1ea21d74e2c21cd4332b6973eadd363006244ecc6340b0",
+    "tools/check_s6.py": "06eb1d1d2c903c58011c60670c83c9b0f505473a9bab2ad17b8c36bcdd49fa10",
+    "tools/check_s8_coverage.py": "87c46187a7eccb595f372e40dab1b0bfac504605418c94d7a08a5e9d7d49084f",
+    "tools/prepare_s8_confirmation.py": "3e0d17f2d996d61f88d537567b00938782bca0ccb03cbc8b40c5e5114d149ebd",
+    "tools/summarize_s7_gates.py": "318f3a5d671cd325222afd5898beef96aacdff9d9ddf710c1f1431ad4bb6841a",
+    "tools/validate_s7.py": "56b2d9d8e41a82f0494ee689c7f3b5da64c3194493b4369c8642420502365f15",
+    "tools/validate_s8_confirmation.py": "13e57347ff8c2eb2514d4680048008cff0ba93d0776a5607499017601d8c5a9d",
+    "uv.lock": "61fea749cfa79081fe53c1f2208559a2e4014aa986087a7ea625a814dc9aae96"
+  },
+  "package_source_sha256": "4cf5c51bc415d711ed38a82729fbd8e0b7ca189dcf9d6ca03166e06479263780",
+  "version": "s8-eight-history-confirmation-v1"
+}

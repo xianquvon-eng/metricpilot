@@ -1,0 +1,18 @@
+{
+  "version": "audit-risk-v1",
+  "financial_dataset": "https://huggingface.co/datasets/WaguyMZ/Financial_statements_fraud_dataset",
+  "financial_revision": "b4c976c8662bc7f24568d71f30a41eeccb677f85",
+  "files": {
+    "fsfd_train.csv": "FINAL_DATASETS/time_splitting/fold_1/train.csv",
+    "fsfd_test.csv": "FINAL_DATASETS/time_splitting/fold_1/test.csv",
+    "fsfd_financials.csv": "FINANCIALS_PREPROCESSED/sec_financials_quarterly.csv"
+  },
+  "auditor_source": "https://pcaobus.org/resources/auditorsearch",
+  "auditor_archive": "https://assets.pcaobus.org/firm-filings/FirmFilings.zip",
+  "firms": {"34": "Deloitte", "42": "EY", "185": "KPMG", "238": "PwC"},
+  "fit_end_year": 2015,
+  "development_end_year": 2017,
+  "holdout_start_year": 2018,
+  "review_fraction": 0.10,
+  "feature_prefixes": ["agg_", "diff_", "ratio_", "Beneish_"]
+}

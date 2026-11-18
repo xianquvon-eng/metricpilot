@@ -1,0 +1,27 @@
+schema_version: 1
+dataset:
+  dataset_id: walmart_m5_california
+  source: data/processed/s8_confirmation/walmart.csv
+  input_type: aggregated_csv
+  timezone: America/Los_Angeles
+  frequency: 1D
+  availability: next_local_day
+  entities: [CA_1, CA_2, CA_3, CA_4]
+  field_mapping:
+    timestamp: date
+    entity_id: store
+    sales_units: units
+csv_format:
+  layout: wide
+metrics:
+- metric_id: sales_units
+  kind: additive
+  unit: item
+  aggregation: sum
+  monitor_direction: both
+  business_impact: higher_is_better
+  minimum: 0
+baseline:
+  window_days: 98
+  min_history: 8
+output_directory: reports/s8_confirmation/walmart

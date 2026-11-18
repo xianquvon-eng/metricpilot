@@ -1,0 +1,54 @@
+{
+  "version": "s8-eight-history-confirmation-v1",
+  "base_protocol": "configs/s0_protocol.json",
+  "synthetic_config": "configs/demo.yml",
+  "candidate": {
+    "window_days": 98,
+    "min_history": 8,
+    "alert_policy": "configs/experiments/s8_eight_history_alerts.yml"
+  },
+  "confirmation_seeds": [3001, 3002, 3003, 3004, 3005, 3006, 3007, 3008, 3009, 3010],
+  "synthetic_missing_day_offsets": [84, 98, 112, 154, 168, 182, 350, 364, 378],
+  "synthetic_conditions": ["complete", "missing"],
+  "retrospective": {
+    "dataset_id": "uci_online_retail",
+    "config": "configs/experiments/s8_eight_history_candidate/retail.yml"
+  },
+  "confirmation_sources": {
+    "cta_daily_boardings": {
+      "config": "configs/confirmation/cta_daily_boardings.yml",
+      "source_file": "data/raw/s8_confirmation/cta.csv",
+      "provider": "Chicago Transit Authority",
+      "source_page": "https://data.cityofchicago.org/Transportation/CTA-Ridership-Daily-Boarding-Totals/6iiy-9s97",
+      "fit_start": "2023-01-01",
+      "calibration_start": "2023-05-01",
+      "confirmation_start": "2023-09-01",
+      "confirmation_end": "2024-08-31",
+      "scope": "Systemwide daily bus and rail boarding counts; derived rail share uses total rides."
+    },
+    "mta_daily_ridership": {
+      "config": "configs/confirmation/mta_daily_ridership.yml",
+      "source_file": "data/raw/s8_confirmation/mta.csv",
+      "provider": "Metropolitan Transportation Authority",
+      "source_page": "https://data.ny.gov/Transportation/MTA-Daily-Ridership-Data-2020-2025/vxuj-8kew/about_data",
+      "fit_start": "2023-01-01",
+      "calibration_start": "2023-05-01",
+      "confirmation_start": "2023-09-01",
+      "confirmation_end": "2024-08-31",
+      "scope": "Official daily estimates for buses and subway systems; modes are separate measures."
+    },
+    "walmart_m5_california": {
+      "config": "configs/confirmation/walmart_m5_california.yml",
+      "source_file": "data/raw/s8_confirmation/walmart.zip",
+      "provider": "Walmart via M5 Forecasting Competition",
+      "source_page": "https://github.com/Mcompetitions/M5-methods",
+      "download_record": "https://zenodo.org/records/12636070",
+      "source_md5": "86f57416a314197f40a17cc6fc60cbb4",
+      "fit_start": "2014-09-01",
+      "calibration_start": "2015-01-01",
+      "confirmation_start": "2015-05-01",
+      "confirmation_end": "2016-04-30",
+      "scope": "Daily sales units of all included M5 products for stores CA_1 through CA_4, summed per store; no transaction or revenue data."
+    }
+  }
+}

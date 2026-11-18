@@ -1,0 +1,102 @@
+{
+  "version": "dfki-ledger-4203-v1",
+  "data_kind": "synthetic",
+  "review_budget": 50,
+  "high_impact_thresholds": {},
+  "rule": {
+    "version": "illustrative-close-rule-v1",
+    "source": "task05_illustrative_rule",
+    "weights": {
+      "period_end_manual": 2,
+      "rare_account_combination": 1,
+      "large_amount_deviation": 2,
+      "approval_exception": 3
+    },
+    "large_amount_deviation": "1.0",
+    "approval_exception_results": [
+      "rejected"
+    ]
+  },
+  "training_labels_as_of": "2024-01-25T09:00:00+01:00",
+  "development_labels_as_of": "2024-07-25T09:00:00+02:00",
+  "holdout_starts_at": "2024-08-05T09:00:00+02:00",
+  "training": [
+    {
+      "batch_id": "dfki-close-2023-04",
+      "period": "2023-04",
+      "as_of": "2023-05-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2023-05",
+      "period": "2023-05",
+      "as_of": "2023-06-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2023-06",
+      "period": "2023-06",
+      "as_of": "2023-07-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2023-07",
+      "period": "2023-07",
+      "as_of": "2023-08-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2023-08",
+      "period": "2023-08",
+      "as_of": "2023-09-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2023-09",
+      "period": "2023-09",
+      "as_of": "2023-10-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2023-10",
+      "period": "2023-10",
+      "as_of": "2023-11-05T09:00:00+01:00"
+    },
+    {
+      "batch_id": "dfki-close-2023-11",
+      "period": "2023-11",
+      "as_of": "2023-12-05T09:00:00+01:00"
+    },
+    {
+      "batch_id": "dfki-close-2023-12",
+      "period": "2023-12",
+      "as_of": "2024-01-05T09:00:00+01:00"
+    }
+  ],
+  "development": [
+    {
+      "batch_id": "dfki-close-2024-01",
+      "period": "2024-01",
+      "as_of": "2024-02-05T09:00:00+01:00"
+    },
+    {
+      "batch_id": "dfki-close-2024-02",
+      "period": "2024-02",
+      "as_of": "2024-03-05T09:00:00+01:00"
+    },
+    {
+      "batch_id": "dfki-close-2024-03",
+      "period": "2024-03",
+      "as_of": "2024-04-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2024-04",
+      "period": "2024-04",
+      "as_of": "2024-05-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2024-05",
+      "period": "2024-05",
+      "as_of": "2024-06-05T09:00:00+02:00"
+    },
+    {
+      "batch_id": "dfki-close-2024-06",
+      "period": "2024-06",
+      "as_of": "2024-07-05T09:00:00+02:00"
+    }
+  ]
+}

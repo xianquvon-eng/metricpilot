@@ -1,0 +1,10 @@
+{
+  "study_version": "s8-coverage-v1",
+  "source_split": "development",
+  "synthetic_seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "synthetic_missing_day_offsets": [84, 98, 112, 154, 168, 182, 238, 252, 266],
+  "same_weekday_days": 56,
+  "minimum_history_candidates": [8, 7, 6, 5, 4],
+  "acceptance_protocol": "configs/s0_protocol.json",
+  "selection": "Among configurations passing all development gates, choose the largest minimum history. Keep confirmation results out of selection."
+}

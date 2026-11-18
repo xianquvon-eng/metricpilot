@@ -133,6 +133,7 @@ def main() -> int:
             qty = max(1, int(round(delta / price)))
             rows.append((f"INJ{ev['id']:02d}_{k}", ev["id"], INJECT_SKU, qty,
                          day, price))
+    inj_dates = {r[4] for r in rows}   # 评估用真值：全部注入日（归因份额窗口须排除）
     if rows:
         con.executemany(
             """INSERT INTO fact_order_item
@@ -155,8 +156,14 @@ def main() -> int:
     edaily = core.build_entity_daily(emart, eassign, cfg)
     scored = core.add_rolling_baseline(core.to_long(edaily), cfg)
     scored = core.assign_alerts(scored, cfg)
+    scored = core.add_cusum(scored, cfg)   # 文献增强：漂移通道
     alerts = scored.filter(
         (pl.col("tier").is_in(["P0", "P1"]))
+        & (pl.col("entity") == "英国站")
+        & (pl.col("metric") == "revenue")
+    )
+    drift_alerts = scored.filter(
+        pl.col("drift_flag")
         & (pl.col("entity") == "英国站")
         & (pl.col("metric") == "revenue")
     )
@@ -180,18 +187,28 @@ def main() -> int:
     results = []
     for ev in events:
         lo, hi = event_window(ev)
-        hit = alerts.filter((pl.col("date_key") >= lo) & (pl.col("date_key") <= hi))
+        win = (pl.col("date_key") >= lo) & (pl.col("date_key") <= hi)
+        hit = alerts.filter(win)
+        dh = drift_alerts.filter(win)
         rec = {
             "id": ev["id"], "type": ev["type"], "mag": ev["mag"],
-            "start": ev["start"], "hit": hit.height > 0,
+            "start": ev["start"], "hit": hit.height > 0, "drift": dh.height > 0,
             "cust_ok": None, "prod_ok": None,
         }
-        if rec["hit"]:
-            first = hit.sort("date_key")["date_key"][0]
-            dec_c = attribution.decompose(edaily, dims_eval["cust_type"], "英国站",
-                                          first, countries=[INJECT_COUNTRY], cfg=cfg)
-            dec_p = attribution.decompose(edaily, dims_eval["product"], "英国站",
-                                          first, countries=[INJECT_COUNTRY], cfg=cfg)
+        if rec["hit"] or rec["drift"]:
+            dates = hit["date_key"].to_list() + dh["date_key"].to_list()
+            first = min(dates)
+            # 文献增强（PatternRCA）：持续性异动 → 按事件窗口累计归因，锚定 onset 前份额
+            onset = attribution.find_onset(edaily, "英国站", "revenue", first, cfg)
+            w_end = ev["start"] + dt.timedelta(days=6) if ev["type"] != "pulse" else ev["start"]
+            dec_c = attribution.decompose_window(
+                edaily, dims_eval["cust_type"], "英国站", onset, w_end,
+                countries=[INJECT_COUNTRY], cfg=cfg,
+                share_end=onset, exclude_dates=inj_dates)
+            dec_p = attribution.decompose_window(
+                edaily, dims_eval["product"], "英国站", onset, w_end,
+                countries=[INJECT_COUNTRY], cfg=cfg,
+                share_end=onset, exclude_dates=inj_dates)
             rec["cust_ok"] = dec_c["dim_value"][0] == "游客"
             rec["prod_ok"] = dec_p["dim_value"][0] == INJECT_SKU
         results.append(rec)
@@ -199,11 +216,13 @@ def main() -> int:
 
     # ---------- 5. 报告 ----------
     n_hit = sum(r["hit"] for r in results)
+    n_drift = sum(r["hit"] or r["drift"] for r in results)
     rows_md = []
     for r in results:
         rows_md.append(
             f"| {r['id']} | {r['type']} | {r['mag']:.2f} | {r['start']} | "
-            f"{'✅ 检出' if r['hit'] else '— 未检出'} | "
+            f"{'✅' if r['hit'] else '—'} | "
+            f"{('✅' if r['drift'] else '—') if not r['hit'] else '·'} | "
             f"{('✅' if r['cust_ok'] else ('—' if r['cust_ok'] is None else '❌'))} | "
             f"{('✅' if r['prod_ok'] else ('—' if r['prod_ok'] is None else '❌'))} |"
         )
@@ -216,18 +235,20 @@ def main() -> int:
         "- 检测：与生产同一套 core.py（滚动基线 + 截面 FDR + 分级），P0/P1 记为检出",
         "- 归因：pulse 看当天、step/trend 看 7 天窗口；取首条告警日做维度分解",
         "", "## 逐事件结果", "",
-        "| # | 类型 | 幅度 | 起始日 | 检测 | 归因·客户类型 | 归因·商品 |",
-        "|---|---|---|---|---|---|---|",
+        "| # | 类型 | 幅度 | 起始日 | 检测(P0/P1) | 漂移(CUSUM) | 归因·客户 | 归因·商品 |",
+        "|---|---|---|---|---|---|---|---|",
         *rows_md,
         "",
         "## 汇总", "",
-        f"- 检测召回率：**{n_hit}/{len(results)} = {n_hit / len(results):.0%}**",
+        f"- 检测召回率（P0/P1）：**{n_hit}/{len(results)} = {n_hit / len(results):.0%}**",
+        f"- 含漂移通道（CUSUM）：**{n_drift}/{len(results)} = {n_drift / len(results):.0%}**",
     ]
     cust_n = sum(1 for r in results if r["cust_ok"])
     prod_n = sum(1 for r in results if r["prod_ok"])
+    n_eval = sum(1 for r in results if r["cust_ok"] is not None)
     lines += [
-        f"- 归因 top-1（客户类型=游客）：**{cust_n}/{n_hit}**",
-        f"- 归因 top-1（商品=注入 SKU）：**{prod_n}/{n_hit}**",
+        f"- 归因 top-1（客户类型=游客）：**{cust_n}/{n_eval}**（分母=检出事件数，含漂移通道）",
+        f"- 归因 top-1（商品=注入 SKU）：**{prod_n}/{n_eval}**",
         f"- 对照组：未注入时英国站营收的 P0+P1 告警 {alerts_main.height} 条，"
         f"注入库运行后 {alerts.height} 条（含命中注入事件的告警）",
         "",
@@ -238,8 +259,8 @@ def main() -> int:
     ]
     (REPORT_DIR / "03_injection_eval.md").write_text("\n".join(lines), encoding="utf-8")
 
-    print(f"\n检测召回率 {n_hit}/{len(results)}；归因 top-1：客户 {cust_n}/{n_hit}、"
-          f"商品 {prod_n}/{n_hit}")
+    print(f"\n检测召回率（P0/P1） {n_hit}/{len(results)}；含漂移通道 {n_drift}/{len(results)}；"
+          f"归因 top-1：客户 {cust_n}/{n_eval}、商品 {prod_n}/{n_eval}")
     print(f"✅ 产出：{REPORT_DIR / '03_injection_eval.md'}")
     return 0
 

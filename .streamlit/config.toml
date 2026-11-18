@@ -1,11 +1,28 @@
-# MetricPilot 看板主题（本地运行）
+# MetricPilotX · 原生主题；使用系统字体，离线运行无需下载字体。
 [theme]
 base = "light"
-primaryColor = "#26456E"
-backgroundColor = "#F7F6F2"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1C2430"
-font = "sans serif"
+primaryColor = "#315B96"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6FA"
+textColor = "#202D40"
+borderColor = "#DFE5EE"
+font = "sans-serif"
+baseFontSize = 15
+headingFontSizes = ["2rem", "1.5rem", "1.15rem", "1rem", "0.9rem", "0.85rem"]
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#315B96", "#6986B1", "#B77720", "#B43B46", "#3C8177", "#8794AA"]
+dataframeHeaderBackgroundColor = "#F4F6FA"
+dataframeBorderColor = "#DFE5EE"
+
+[theme.sidebar]
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#E9EEF5"
+textColor = "#202D40"
+borderColor = "#DFE5EE"
 
 [server]
 headless = false

@@ -1,0 +1,43 @@
+schema_version: 1
+dataset:
+  dataset_id: wide_demo
+  source: tests/fixtures/s3_daily_wide.csv
+  input_type: aggregated_csv
+  timezone: Europe/London
+  frequency: 1D
+  availability: next_local_day
+  entities: [shop_east, shop_west]
+  trading_weekdays: [0, 1, 2, 3, 4]
+  field_mapping:
+    timestamp: 日期
+    entity_id: 门店
+    sales: 销售金额
+    sales_amount: 销售金额
+    order_count: 订单数
+csv_format:
+  layout: wide
+  delimiter: ";"
+  date_format: "%d/%m/%Y"
+  decimal_separator: ","
+  thousands_separator: "."
+metrics:
+  - metric_id: sales
+    unit: GBP
+    kind: additive
+    aggregation: sum
+    monitor_direction: both
+    business_impact: higher_is_better
+    minimum: 0
+  - metric_id: avg_ticket
+    unit: GBP/order
+    kind: ratio
+    aggregation: ratio_of_sums
+    numerator: sales_amount
+    denominator: order_count
+    monitor_direction: both
+    business_impact: neutral
+    minimum: 0
+baseline:
+  window_days: 56
+  min_history: 8
+output_directory: reports/wide_demo

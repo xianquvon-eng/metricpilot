@@ -1,0 +1,29 @@
+{
+  "version": "dhs-production-dry-run-v1",
+  "workbook_sha256": "02e4829ac3839d5d04f5adfca7edabab68158adaefca7b931cecbd6f3e1fd0ec",
+  "workbook_source": "https://cvrecords.org/records/55c21d67eb8ffa31.html",
+  "audit_source": "https://cvrecords.org/records/5c1bda0dbe0ff2ea.html",
+  "worksheet": "Sheet0",
+  "header_row": 7,
+  "company_id": "DHS",
+  "ledger_id": "GL",
+  "currency": "USD",
+  "source_timezone": "America/Los_Angeles",
+  "expected_source_journals": 507,
+  "expected_source_lines": 7734,
+  "batch_id": "dhs-first-load-2026-11",
+  "period": "2026-11",
+  "snapshot_as_of": "2026-11-18T16:39:01+08:00",
+  "primary_source_assumption": "system",
+  "sensitivity_source_assumption": "manual",
+  "review_budget": 50,
+  "audit_sample_size": 10,
+  "audit_seed": 7,
+  "model_version": "journal-v1-6933aabc951355656520b2d97caf553182918030c82073a3edcf0bbba87aedb9",
+  "correction_probes": [
+    {"original": "1142", "correction": "1156", "reference_text": "CORRECT 2024-1142"},
+    {"original": "390", "correction": "2209", "reference_text": "CORRECT JE 2024 385 & 390"},
+    {"original": "1546", "correction": "1747", "reference_text": "PRINTING CHARGES reverse 1546"}
+  ],
+  "audit_original_references": ["2192", "2229", "2263", "2265", "2266"]
+}

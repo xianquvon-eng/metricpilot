@@ -1,0 +1,9 @@
+day,territory,measure,reading,received,state,change,sales_part,invoice_part
+2026-01-05,north,sales,120,2026-01-06T00:00:00Z,observed,r1,,
+2026-01-05,north,sales,120,2026-01-06T00:00:00Z,observed,r1,,
+2026-01-05,north,sales,125,2026-01-08T09:00:00Z,observed,r2,,
+2026-01-05,south,sales,60,2026-01-06T00:00:00Z,observed,,,
+2026-01-05,north,avg_ticket,12,2026-01-06T00:00:00Z,observed,,120,10
+2026-01-05,south,avg_ticket,15,2026-01-06T00:00:00Z,observed,,60,4
+2026-01-07,north,sales,5,2026-01-07T09:00:00Z,partial,p1,,
+2026-01-07,north,sales,20,2026-01-08T01:00:00Z,observed,p2,,

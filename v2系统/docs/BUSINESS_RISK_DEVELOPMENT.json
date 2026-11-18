@@ -1,0 +1,634 @@
+{
+  "datasets": {
+    "banksim_payments": {
+      "label_cutoffs": {
+        "essentials": 0.0,
+        "other_merchant_categories": 0.12232415902140673
+      },
+      "selected": {
+        "alert_rate_on_labeled_days": 0.0975609756097561,
+        "days": 82,
+        "development_input_alert_rate": 0.0975609756097561,
+        "f0_5": 0.1388888888888889,
+        "fn": 3,
+        "fp": 7,
+        "mode": "behavior_level",
+        "positive_days": 4,
+        "precision": 0.125,
+        "recall": 0.25,
+        "reference_quantile": 0.9,
+        "score_cutoffs": {
+          "essentials": 0.001876172607879925,
+          "other_merchant_categories": 0.3569230769230769
+        },
+        "tp": 1,
+        "unlabeled_alert_days": 0
+      },
+      "trials": [
+        {
+          "alert_rate_on_labeled_days": 0.0975609756097561,
+          "days": 82,
+          "development_input_alert_rate": 0.0975609756097561,
+          "f0_5": 0.0,
+          "fn": 4,
+          "fp": 8,
+          "mode": "volume_change",
+          "positive_days": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "essentials": 1.3669201029818232,
+            "other_merchant_categories": 1.4689265536723164
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.04878048780487805,
+          "days": 82,
+          "development_input_alert_rate": 0.04878048780487805,
+          "f0_5": 0.0,
+          "fn": 4,
+          "fp": 4,
+          "mode": "volume_change",
+          "positive_days": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "essentials": 1.3875818937425137,
+            "other_merchant_categories": 2.028169014084507
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.024390243902439025,
+          "days": 82,
+          "development_input_alert_rate": 0.024390243902439025,
+          "f0_5": 0.0,
+          "fn": 4,
+          "fp": 2,
+          "mode": "volume_change",
+          "positive_days": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "essentials": 1.3994281962547641,
+            "other_merchant_categories": 2.208955223880597
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.0975609756097561,
+          "days": 82,
+          "development_input_alert_rate": 0.0975609756097561,
+          "f0_5": 0.0,
+          "fn": 4,
+          "fp": 8,
+          "mode": "behavior_change",
+          "positive_days": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "essentials": 0.11683332874056727,
+            "other_merchant_categories": 1.954110869622278
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.04878048780487805,
+          "days": 82,
+          "development_input_alert_rate": 0.04878048780487805,
+          "f0_5": 0.0,
+          "fn": 4,
+          "fp": 4,
+          "mode": "behavior_change",
+          "positive_days": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "essentials": 0.13120173269068158,
+            "other_merchant_categories": 2.051743316300374
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.024390243902439025,
+          "days": 82,
+          "development_input_alert_rate": 0.024390243902439025,
+          "f0_5": 0.0,
+          "fn": 4,
+          "fp": 2,
+          "mode": "behavior_change",
+          "positive_days": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "essentials": 0.16875794155019055,
+            "other_merchant_categories": 3.424021907730097
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.0975609756097561,
+          "days": 82,
+          "development_input_alert_rate": 0.0975609756097561,
+          "f0_5": 0.1388888888888889,
+          "fn": 3,
+          "fp": 7,
+          "mode": "behavior_level",
+          "positive_days": 4,
+          "precision": 0.125,
+          "recall": 0.25,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "essentials": 0.001876172607879925,
+            "other_merchant_categories": 0.3569230769230769
+          },
+          "tp": 1,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.04878048780487805,
+          "days": 82,
+          "development_input_alert_rate": 0.04878048780487805,
+          "f0_5": 0.0,
+          "fn": 4,
+          "fp": 4,
+          "mode": "behavior_level",
+          "positive_days": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "essentials": 0.002148557397176182,
+            "other_merchant_categories": 0.36023054755043227
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.024390243902439025,
+          "days": 82,
+          "development_input_alert_rate": 0.024390243902439025,
+          "f0_5": 0.0,
+          "fn": 4,
+          "fp": 2,
+          "mode": "behavior_level",
+          "positive_days": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "essentials": 0.002232142857142857,
+            "other_merchant_categories": 0.3841642228739003
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 0
+        }
+      ]
+    },
+    "fraud_ecommerce": {
+      "label_cutoffs": {
+        "Ads": 0.06796116504854369,
+        "Direct": 0.09259259259259259,
+        "SEO": 0.06201550387596899
+      },
+      "selected": {
+        "alert_rate_on_labeled_days": 0.05291005291005291,
+        "days": 189,
+        "development_input_alert_rate": 0.05434782608695652,
+        "f0_5": 0.09433962264150944,
+        "fn": 12,
+        "fp": 9,
+        "mode": "behavior_change",
+        "positive_days": 13,
+        "precision": 0.1,
+        "recall": 0.07692307692307693,
+        "reference_quantile": 0.94,
+        "score_cutoffs": {
+          "Ads": 0.9018641625215004,
+          "Direct": 1.1834877842427183,
+          "SEO": 0.8426680244399187
+        },
+        "tp": 1,
+        "unlabeled_alert_days": 5
+      },
+      "trials": [
+        {
+          "alert_rate_on_labeled_days": 0.10052910052910052,
+          "days": 189,
+          "development_input_alert_rate": 0.09782608695652174,
+          "f0_5": 0.056179775280898875,
+          "fn": 12,
+          "fp": 18,
+          "mode": "volume_change",
+          "positive_days": 13,
+          "precision": 0.05263157894736842,
+          "recall": 0.07692307692307693,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "Ads": 1.4913740126204715,
+            "Direct": 1.5498936600738784,
+            "SEO": 1.3831329498127647
+          },
+          "tp": 1,
+          "unlabeled_alert_days": 8
+        },
+        {
+          "alert_rate_on_labeled_days": 0.047619047619047616,
+          "days": 189,
+          "development_input_alert_rate": 0.05434782608695652,
+          "f0_5": 0.0,
+          "fn": 13,
+          "fp": 9,
+          "mode": "volume_change",
+          "positive_days": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "Ads": 1.73021542648344,
+            "Direct": 1.9524732511164598,
+            "SEO": 1.4786912803909973
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 6
+        },
+        {
+          "alert_rate_on_labeled_days": 0.021164021164021163,
+          "days": 189,
+          "development_input_alert_rate": 0.021739130434782608,
+          "f0_5": 0.0,
+          "fn": 13,
+          "fp": 4,
+          "mode": "volume_change",
+          "positive_days": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "Ads": 2.3866596104556446,
+            "Direct": 2.0656279508970727,
+            "SEO": 1.6343429941163654
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 2
+        },
+        {
+          "alert_rate_on_labeled_days": 0.08994708994708994,
+          "days": 189,
+          "development_input_alert_rate": 0.09782608695652174,
+          "f0_5": 0.06172839506172839,
+          "fn": 12,
+          "fp": 16,
+          "mode": "behavior_change",
+          "positive_days": 13,
+          "precision": 0.058823529411764705,
+          "recall": 0.07692307692307693,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "Ads": 0.7379793061472915,
+            "Direct": 0.7575757575757576,
+            "SEO": 0.5023241865347129
+          },
+          "tp": 1,
+          "unlabeled_alert_days": 10
+        },
+        {
+          "alert_rate_on_labeled_days": 0.05291005291005291,
+          "days": 189,
+          "development_input_alert_rate": 0.05434782608695652,
+          "f0_5": 0.09433962264150944,
+          "fn": 12,
+          "fp": 9,
+          "mode": "behavior_change",
+          "positive_days": 13,
+          "precision": 0.1,
+          "recall": 0.07692307692307693,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "Ads": 0.9018641625215004,
+            "Direct": 1.1834877842427183,
+            "SEO": 0.8426680244399187
+          },
+          "tp": 1,
+          "unlabeled_alert_days": 5
+        },
+        {
+          "alert_rate_on_labeled_days": 0.015873015873015872,
+          "days": 189,
+          "development_input_alert_rate": 0.021739130434782608,
+          "f0_5": 0.0,
+          "fn": 13,
+          "fp": 3,
+          "mode": "behavior_change",
+          "positive_days": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "Ads": 1.4955066200178362,
+            "Direct": 1.3989579270365808,
+            "SEO": 0.9917852133840913
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 3
+        },
+        {
+          "alert_rate_on_labeled_days": 0.10052910052910052,
+          "days": 189,
+          "development_input_alert_rate": 0.09420289855072464,
+          "f0_5": 0.056179775280898875,
+          "fn": 12,
+          "fp": 18,
+          "mode": "behavior_level",
+          "positive_days": 13,
+          "precision": 0.05263157894736842,
+          "recall": 0.07692307692307693,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "Ads": 0.015810276679841896,
+            "Direct": 0.01680672268907563,
+            "SEO": 0.014705882352941176
+          },
+          "tp": 1,
+          "unlabeled_alert_days": 7
+        },
+        {
+          "alert_rate_on_labeled_days": 0.06349206349206349,
+          "days": 189,
+          "development_input_alert_rate": 0.05434782608695652,
+          "f0_5": 0.08196721311475409,
+          "fn": 12,
+          "fp": 11,
+          "mode": "behavior_level",
+          "positive_days": 13,
+          "precision": 0.08333333333333333,
+          "recall": 0.07692307692307693,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "Ads": 0.01702127659574468,
+            "Direct": 0.021739130434782608,
+            "SEO": 0.01568627450980392
+          },
+          "tp": 1,
+          "unlabeled_alert_days": 3
+        },
+        {
+          "alert_rate_on_labeled_days": 0.021164021164021163,
+          "days": 189,
+          "development_input_alert_rate": 0.021739130434782608,
+          "f0_5": 0.0,
+          "fn": 13,
+          "fp": 4,
+          "mode": "behavior_level",
+          "positive_days": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "Ads": 0.02040816326530612,
+            "Direct": 0.02459016393442623,
+            "SEO": 0.02066115702479339
+          },
+          "tp": 0,
+          "unlabeled_alert_days": 2
+        }
+      ]
+    },
+    "olist_fulfillment": {
+      "label_cutoffs": {
+        "SP": 0.11764705882352941,
+        "other_states": 0.12
+      },
+      "selected": {
+        "alert_rate_on_labeled_days": 0.10059171597633136,
+        "days": 169,
+        "development_input_alert_rate": 0.09606986899563319,
+        "f0_5": 0.31746031746031744,
+        "fn": 50,
+        "fp": 9,
+        "mode": "behavior_change",
+        "positive_days": 58,
+        "precision": 0.47058823529411764,
+        "recall": 0.13793103448275862,
+        "reference_quantile": 0.9,
+        "score_cutoffs": {
+          "SP": 1.7483399134860924,
+          "other_states": 1.35800696624592
+        },
+        "tp": 8,
+        "unlabeled_alert_days": 5
+      },
+      "trials": [
+        {
+          "alert_rate_on_labeled_days": 0.10650887573964497,
+          "days": 169,
+          "development_input_alert_rate": 0.09606986899563319,
+          "f0_5": 0.3076923076923077,
+          "fn": 50,
+          "fp": 10,
+          "mode": "volume_change",
+          "positive_days": 58,
+          "precision": 0.4444444444444444,
+          "recall": 0.13793103448275862,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "SP": 2.2483025315886507,
+            "other_states": 1.9247663136283326
+          },
+          "tp": 8,
+          "unlabeled_alert_days": 4
+        },
+        {
+          "alert_rate_on_labeled_days": 0.0650887573964497,
+          "days": 169,
+          "development_input_alert_rate": 0.056768558951965066,
+          "f0_5": 0.19607843137254902,
+          "fn": 54,
+          "fp": 7,
+          "mode": "volume_change",
+          "positive_days": 58,
+          "precision": 0.36363636363636365,
+          "recall": 0.06896551724137931,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "SP": 2.5480762024671373,
+            "other_states": 2.1175872681241943
+          },
+          "tp": 4,
+          "unlabeled_alert_days": 2
+        },
+        {
+          "alert_rate_on_labeled_days": 0.03550295857988166,
+          "days": 169,
+          "development_input_alert_rate": 0.026200873362445413,
+          "f0_5": 0.18292682926829268,
+          "fn": 55,
+          "fp": 3,
+          "mode": "volume_change",
+          "positive_days": 58,
+          "precision": 0.5,
+          "recall": 0.05172413793103448,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "SP": 3.0529581744730097,
+            "other_states": 2.5351549235499613
+          },
+          "tp": 3,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.10059171597633136,
+          "days": 169,
+          "development_input_alert_rate": 0.09606986899563319,
+          "f0_5": 0.31746031746031744,
+          "fn": 50,
+          "fp": 9,
+          "mode": "behavior_change",
+          "positive_days": 58,
+          "precision": 0.47058823529411764,
+          "recall": 0.13793103448275862,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "SP": 1.7483399134860924,
+            "other_states": 1.35800696624592
+          },
+          "tp": 8,
+          "unlabeled_alert_days": 5
+        },
+        {
+          "alert_rate_on_labeled_days": 0.0650887573964497,
+          "days": 169,
+          "development_input_alert_rate": 0.056768558951965066,
+          "f0_5": 0.19607843137254902,
+          "fn": 54,
+          "fp": 7,
+          "mode": "behavior_change",
+          "positive_days": 58,
+          "precision": 0.36363636363636365,
+          "recall": 0.06896551724137931,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "SP": 2.271935940773194,
+            "other_states": 1.838285766812429
+          },
+          "tp": 4,
+          "unlabeled_alert_days": 2
+        },
+        {
+          "alert_rate_on_labeled_days": 0.03550295857988166,
+          "days": 169,
+          "development_input_alert_rate": 0.026200873362445413,
+          "f0_5": 0.12195121951219512,
+          "fn": 56,
+          "fp": 4,
+          "mode": "behavior_change",
+          "positive_days": 58,
+          "precision": 0.3333333333333333,
+          "recall": 0.034482758620689655,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "SP": 2.8628070680585718,
+            "other_states": 3.163007823521396
+          },
+          "tp": 2,
+          "unlabeled_alert_days": 0
+        },
+        {
+          "alert_rate_on_labeled_days": 0.11242603550295859,
+          "days": 169,
+          "development_input_alert_rate": 0.09606986899563319,
+          "f0_5": 0.29850746268656714,
+          "fn": 50,
+          "fp": 11,
+          "mode": "behavior_level",
+          "positive_days": 58,
+          "precision": 0.42105263157894735,
+          "recall": 0.13793103448275862,
+          "reference_quantile": 0.9,
+          "score_cutoffs": {
+            "SP": 0.3645833333333333,
+            "other_states": 0.35443037974683544
+          },
+          "tp": 8,
+          "unlabeled_alert_days": 3
+        },
+        {
+          "alert_rate_on_labeled_days": 0.0650887573964497,
+          "days": 169,
+          "development_input_alert_rate": 0.056768558951965066,
+          "f0_5": 0.19607843137254902,
+          "fn": 54,
+          "fp": 7,
+          "mode": "behavior_level",
+          "positive_days": 58,
+          "precision": 0.36363636363636365,
+          "recall": 0.06896551724137931,
+          "reference_quantile": 0.94,
+          "score_cutoffs": {
+            "SP": 0.38181818181818183,
+            "other_states": 0.3888888888888889
+          },
+          "tp": 4,
+          "unlabeled_alert_days": 2
+        },
+        {
+          "alert_rate_on_labeled_days": 0.03550295857988166,
+          "days": 169,
+          "development_input_alert_rate": 0.026200873362445413,
+          "f0_5": 0.12195121951219512,
+          "fn": 56,
+          "fp": 4,
+          "mode": "behavior_level",
+          "positive_days": 58,
+          "precision": 0.3333333333333333,
+          "recall": 0.034482758620689655,
+          "reference_quantile": 0.97,
+          "score_cutoffs": {
+            "SP": 0.4594594594594595,
+            "other_states": 0.48717948717948717
+          },
+          "tp": 2,
+          "unlabeled_alert_days": 0
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "files": {
+      "configs/business_risk/protocol.json": "db55266d7f6e531b3686db9536abaa66c3cbcc4961d53dec9e3eda761e3039e4",
+      "configs/confirmation/cta_daily_boardings.yml": "da40f2f8d7ec06289a7cda2ae7fb2e54576022316c318ef26bcc76e67aa9e0b6",
+      "configs/confirmation/s8_protocol.json": "f77c44397cb61a6f9d30643c3023d59cfe877340f938d3ca9c7512b93ef78423",
+      "configs/experiments/s8_eight_history_alerts.yml": "580ca77053b59e222699a2737da6247f10ec82bb75c5f3e1266fb7126e846bb9",
+      "data/processed/business_risk/banksim_payments_features.csv": "262cef5ee934d8946b3686b9a48d706a552024ef5f811570bfc988e555b8e566",
+      "data/processed/business_risk/banksim_payments_outcomes.csv": "625653d71fa658ce20e2e3dc87b0218f984bc2e5a94b64d9a6864bb2243259b4",
+      "data/processed/business_risk/fraud_ecommerce_features.csv": "9e3b5479aa78692ba85e513131c294bc0483c08f00b8902f663bc756f45b2d30",
+      "data/processed/business_risk/fraud_ecommerce_outcomes.csv": "5a71de9212a1ba3b2674dd8199505b7a24f74b9eaeb92c13c284fc6657187410",
+      "data/processed/business_risk/olist_fulfillment_features.csv": "07f71ad01eb1f5f40b431c6020fe10fe5713ce16cb6e31dba52879703ca47b61",
+      "data/processed/business_risk/olist_fulfillment_outcomes.csv": "146a436885f59b7629186ff2fd78347b0af58200312ed871033c0cb553bbb830",
+      "data/raw/business_risk/banksim.zip": "3bfd0c2bfbdec83ad36eed499eaf38c6951c36be864ecbe30f3bcb7d84895f66",
+      "data/raw/business_risk/ecommerce.zip": "eb00e6c41cd830dbeff3acd77056aa1beb0861fc3f47109c49ccc5704ff749e2",
+      "data/raw/business_risk/olist.zip": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+      "docs/S8_CONFIRMATION_FREEZE.json": "9066df5d7fd6df1dfd96895148111437bf590324559853181a70f50caed79c21",
+      "pyproject.toml": "e1bced52f3d720ee8b1ea21d74e2c21cd4332b6973eadd363006244ecc6340b0",
+      "tools/prepare_business_risk.py": "800e9173a8fef3ec60f7bad3fecf3931483647dd566ce99ed4b8296ddfc536ee",
+      "tools/prepare_cross_dataset.py": "0fed66247784cfc96a95c13414e01b3e9f6c622d2fd73ad469247747ff2a5d94",
+      "tools/validate_business_risk.py": "e5f48ca4ea0d0d843917413fc8764202bc067c5111e372cc2cbce0ff45aa067c",
+      "uv.lock": "61fea749cfa79081fe53c1f2208559a2e4014aa986087a7ea625a814dc9aae96"
+    },
+    "package_source_sha256": "4cf5c51bc415d711ed38a82729fbd8e0b7ca189dcf9d6ca03166e06479263780",
+    "version": "business-risk-v1"
+  }
+}

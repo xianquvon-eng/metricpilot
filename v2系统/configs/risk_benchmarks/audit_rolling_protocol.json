@@ -1,0 +1,10 @@
+{
+  "version": "audit-rolling-v1",
+  "base_protocol": "configs/risk_benchmarks/audit_protocol.json",
+  "review_fraction": 0.10,
+  "history_age_days": 730,
+  "recency_half_life_days": 1095,
+  "rolling_weights": [0.25, 0.5, 0.75, 1.0],
+  "selection": "among rolling candidates maximise the lower 2016/2017 recall, then yearly-quota hits, then average precision",
+  "evidence": "Previously inspected 2018–2021 retrospective replay. Model fitting advances one year at a time and uses only already published confirmations."
+}

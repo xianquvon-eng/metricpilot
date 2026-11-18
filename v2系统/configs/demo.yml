@@ -1,0 +1,45 @@
+schema_version: 1
+dataset:
+  dataset_id: demo
+  source: tests/fixtures/minimal_observations.csv
+  input_type: aggregated_csv
+  timezone: Europe/London
+  frequency: 1D
+  availability: recorded
+  entities: [market_a, market_b]
+  # Python weekday convention: Monday=0, Sunday=6. No inherited v1 calendar.
+  trading_weekdays: [0, 1, 2, 3, 4, 5, 6]
+  holidays: []
+  field_mapping:
+    dataset_id: dataset_id
+    entity_id: entity_id
+    metric_id: metric_id
+    timestamp: timestamp
+    available_at: available_at
+    value: value
+    quality: quality
+    sales_amount: numerator
+    order_count: denominator
+metrics:
+  - metric_id: sales
+    unit: GBP
+    kind: additive
+    aggregation: sum
+    monitor_direction: both
+    business_impact: higher_is_better
+    minimum: 0
+  - metric_id: avg_ticket
+    unit: GBP/order
+    kind: ratio
+    aggregation: ratio_of_sums
+    numerator: sales_amount
+    denominator: order_count
+    monitor_direction: both
+    business_impact: neutral
+    minimum: 0
+baseline:
+  window_days: 56
+  min_history: 8
+  absolute_scale_floor: 0.01
+  relative_scale_floor: 0.05
+output_directory: reports/demo

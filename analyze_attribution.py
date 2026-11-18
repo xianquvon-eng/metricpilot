@@ -70,12 +70,19 @@ def run_case(entity_daily, dims, cfg, entity: str, countries, date,
                  f"偏差 **{money(actual - b)}（{actual / b - 1:+.0%}）**")
     lines.append("")
 
+    # 文献增强（PatternRCA）：先判模式——持续型异动的份额窗口截断到 onset 之前
+    onset = attribution.find_onset(entity_daily, entity, metric, date, cfg)
+    if onset != date:
+        lines.append(f"（持续性检测：偏离起始于 **{onset}**，份额窗口已截断至此前）")
+        lines.append("")
+
     for dim_name, label in (("country", "国家维度"), ("cust_type", "客户类型维度"),
                             ("product", "商品层维度")):
         if dim_name == "country" and countries is not None:
             continue  # 单市场实体没有国家维度
         dec = attribution.decompose(entity_daily, dims[dim_name], entity, date,
-                                    metric=metric, countries=countries, cfg=cfg)
+                                    metric=metric, countries=countries, cfg=cfg,
+                                    share_end=onset)
         s, d = attribution.check_additivity(dec, entity_daily, entity, date, metric, cfg)
         summary[f"additive_{dim_name}"] = abs(s - d)
         lines.append(f"**{label}**（Σ贡献 {money(s)} vs 总偏差 {money(d)}，"

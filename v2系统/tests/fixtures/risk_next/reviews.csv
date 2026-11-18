@@ -1,0 +1,4 @@
+company_id,ledger_id,journal_id,review_id,review_status,reviewer_id,reviewed_at,confirmed_at,label_available_at,finding_code,evidence_ref
+C01,GL01,J017,R017-1,pending,AUD-01,2026-11-03T14:00:00+08:00,,2026-11-03T14:05:00+08:00,duplicate_posting,CASE/J017
+C01,GL01,J017,R017-2,confirmed_issue,AUD-02,2026-11-03T14:00:00+08:00,2026-11-04T11:00:00+08:00,2026-11-04T11:05:00+08:00,duplicate_posting,CASE/J017
+C01,GL01,J018,R018-1,reviewed_normal,AUD-03,2026-11-03T15:00:00+08:00,2026-11-04T10:00:00+08:00,2026-11-04T10:05:00+08:00,,CASE/J018

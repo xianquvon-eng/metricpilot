@@ -1,0 +1,268 @@
+{
+  "inputs": {
+    "configs/risk_benchmarks/audit_rolling_protocol.json": "f4c19037b5628760e89af32ad9601d63a837ecf6490eeff3c4c721a834389d0c",
+    "docs/AUDIT_RISK_DEVELOPMENT.json": "81c27e5e63e86846a3847d68cc1db9ba0514d09a4c9faf7c9eed8feb072e7b9c",
+    "tools/validate_audit_robustness.py": "9b2b74ce66c80203af5ba0b30c5c254a85bb4325e4fe89203809182f01ca2e33",
+    "tools/validate_audit_rolling.py": "fed2322cb7cc8334e194a9baa26dd32255eaeb645c6ebee919e55c1a4a7748f9"
+  },
+  "modes": {
+    "frozen_financial": {
+      "annual_quota_total": {
+        "hit": 78,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.5510275986128587,
+          "hit": 48,
+          "known_negative_reviewed": 107,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.3096774193548387,
+          "recall_on_known_positives": 0.7384615384615385,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.27799836698923586,
+          "hit": 30,
+          "known_negative_reviewed": 123,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.19607843137254902,
+          "recall_on_known_positives": 0.44776119402985076,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.4117002600218418,
+        "hit": 78,
+        "known_negative_reviewed": 231,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.2524271844660194,
+        "recall_on_known_positives": 0.5909090909090909,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "scores_sha256": "62be974d0d6c98c1aff83e9c5c0eeb06b50ecfa28d9c0f7fd31f5435c0983870"
+    },
+    "rolling_0.25": {
+      "annual_quota_total": {
+        "hit": 68,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.2726969060075467,
+          "hit": 43,
+          "known_negative_reviewed": 112,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.27741935483870966,
+          "recall_on_known_positives": 0.6615384615384615,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.1981120441145208,
+          "hit": 25,
+          "known_negative_reviewed": 128,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.16339869281045752,
+          "recall_on_known_positives": 0.373134328358209,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.21932522502005414,
+        "hit": 67,
+        "known_negative_reviewed": 242,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.2168284789644013,
+        "recall_on_known_positives": 0.5075757575757576,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "scores_sha256": "3fafb748fb9670dc0b4bc46ac027b51eb7211edcd3150c016ebc81732a9a7c02"
+    },
+    "rolling_0.5": {
+      "annual_quota_total": {
+        "hit": 50,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.17245092718976468,
+          "hit": 28,
+          "known_negative_reviewed": 127,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.18064516129032257,
+          "recall_on_known_positives": 0.4307692307692308,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.15283329830889664,
+          "hit": 22,
+          "known_negative_reviewed": 131,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.1437908496732026,
+          "recall_on_known_positives": 0.3283582089552239,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.15474307799551312,
+        "hit": 50,
+        "known_negative_reviewed": 259,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.16181229773462782,
+        "recall_on_known_positives": 0.3787878787878788,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "scores_sha256": "833061a624439105f0ea89dbde0deca2eeacdd995c869a3168dfdbcaf61a7d92"
+    },
+    "rolling_0.75": {
+      "annual_quota_total": {
+        "hit": 37,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.10693524662975645,
+          "hit": 18,
+          "known_negative_reviewed": 137,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.11612903225806452,
+          "recall_on_known_positives": 0.27692307692307694,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.11870576298485874,
+          "hit": 19,
+          "known_negative_reviewed": 134,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.12418300653594772,
+          "recall_on_known_positives": 0.2835820895522388,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.1101221297928126,
+        "hit": 36,
+        "known_negative_reviewed": 273,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.11650485436893204,
+        "recall_on_known_positives": 0.2727272727272727,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "scores_sha256": "35345e26af957c109846f782d86d8b0fa9f9bcf9a5db3d52abf64352482655fa"
+    },
+    "rolling_1": {
+      "annual_quota_total": {
+        "hit": 21,
+        "known_positive": 132,
+        "reviewed": 308
+      },
+      "by_year": {
+        "2016": {
+          "average_precision_labeled": 0.06515079452937234,
+          "hit": 9,
+          "known_negative_reviewed": 146,
+          "known_positive": 65,
+          "labeled": 1558,
+          "precision_on_labeled_reviews": 0.05806451612903226,
+          "recall_on_known_positives": 0.13846153846153847,
+          "records": 1558,
+          "review_fraction": 0.09948652118100128,
+          "reviewed": 155,
+          "unknown_reviewed": 0
+        },
+        "2017": {
+          "average_precision_labeled": 0.083933490826124,
+          "hit": 12,
+          "known_negative_reviewed": 141,
+          "known_positive": 67,
+          "labeled": 1535,
+          "precision_on_labeled_reviews": 0.0784313725490196,
+          "recall_on_known_positives": 0.1791044776119403,
+          "records": 1535,
+          "review_fraction": 0.0996742671009772,
+          "reviewed": 153,
+          "unknown_reviewed": 0
+        }
+      },
+      "pooled": {
+        "average_precision_labeled": 0.07138422678817656,
+        "hit": 21,
+        "known_negative_reviewed": 288,
+        "known_positive": 132,
+        "labeled": 3093,
+        "precision_on_labeled_reviews": 0.06796116504854369,
+        "recall_on_known_positives": 0.1590909090909091,
+        "records": 3093,
+        "review_fraction": 0.09990300678952474,
+        "reviewed": 309,
+        "unknown_reviewed": 0
+      },
+      "scores_sha256": "8bcc0c9b66c536d3f13e79f3afb31e659236da174b58ec40736dea52469b8b40"
+    }
+  },
+  "selected": "rolling_0.25",
+  "updates": {
+    "2016": {
+      "history_records": 4411,
+      "public_positive_labels": 38,
+      "training_as_of": "2016-01-01"
+    },
+    "2017": {
+      "history_records": 6111,
+      "public_positive_labels": 86,
+      "training_as_of": "2017-01-01"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+schema_version: 1
+dataset:
+  dataset_id: usgs_daily_discharge
+  source: data/processed/cross_dataset/usgs_daily_discharge.csv
+  input_type: aggregated_csv
+  timezone: America/New_York
+  frequency: 1D
+  availability: next_local_day
+  entities: ['01463500', '01646500', '02037500']
+  field_mapping:
+    timestamp: date
+    entity_id: entity
+    mean_discharge: value
+csv_format:
+  layout: wide
+metrics:
+- metric_id: mean_discharge
+  kind: additive
+  unit: ft^3/s
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+baseline:
+  window_days: 98
+  min_history: 8
+output_directory: reports/cross_dataset/usgs_daily_discharge

@@ -1,0 +1,9 @@
+InvoiceNo,Quantity,InvoiceDate,UnitPrice,CustomerID,Country,Currency
+A,2,2026-01-05 09:00:00,10,001.0,United Kingdom,GBP
+A,3,2026-01-05 09:00:00,10,1,United Kingdom,GBP
+A,1,2026-01-05 11:00:00,20,1,France,GBP
+B,1,2026-01-05 12:00:00,15,,France,GBP
+C,1,2026-01-05 13:00:00,-3,,Iceland,GBP
+CR,-2,2026-01-05 14:00:00,10,2,United Kingdom,GBP
+D,1,2026-01-06 10:00:00,20,3,United Kingdom,GBP
+E,1,2026-01-08 10:00:00,30,4,United Kingdom,EUR

@@ -156,6 +156,46 @@ def weekday_baseline(series: pl.DataFrame, value_col: str, target_date, cfg: dic
 # ----------------------------------------------------------------------
 # 贡献度分解（可加指标）
 # ----------------------------------------------------------------------
+def find_onset(entity_daily: pl.DataFrame, entity: str, metric: str,
+               alert_date, cfg: dict, max_lookback: int = 10,
+               rel_thr: float = 0.10):
+    """回看连续同向偏离的起始日（PatternRCA 的"先判模式、再选参照系"）。
+
+    从告警日往回走，只要相对偏离保持同向且超过 rel_thr，就继续回退；
+    最长回看 max_lookback 个交易日。返回 onset 日期。
+    用途：持续性异动（阶跃/渐变）的份额窗口应截断到 onset 之前，
+    否则事件自身会进入历史窗口、抬高期望、稀释贡献。
+    """
+    ent = entity_daily.filter(pl.col("entity") == entity).sort("date_key")
+    dates = ent["date_key"].to_list()
+    vals = ent[metric].to_list()
+    if alert_date not in dates:
+        return alert_date
+    idx = dates.index(alert_date)
+
+    def rel_dev(i: int):
+        try:
+            b = weekday_baseline(ent, metric, dates[i], cfg)
+        except ValueError:
+            return None
+        return (vals[i] - b) / b if b else None
+
+    r0 = rel_dev(idx)
+    if r0 is None or abs(r0) < rel_thr:
+        return alert_date
+    sign = 1 if r0 > 0 else -1
+    onset = alert_date
+    i, steps = idx - 1, 0
+    while i >= 0 and steps < max_lookback:
+        r = rel_dev(i)
+        if r is None or r * sign < rel_thr:
+            break
+        onset = dates[i]
+        i -= 1
+        steps += 1
+    return onset
+
+
 def decompose(
     entity_daily: pl.DataFrame,
     dim_long: pl.DataFrame,
@@ -164,6 +204,8 @@ def decompose(
     metric: str = "revenue",
     countries: list[str] | None = None,
     cfg: dict | None = None,
+    share_end=None,
+    exclude_dates: set | None = None,
 ) -> pl.DataFrame:
     """把实体在 date 当天的 metric 偏差分解到维度上。
 
@@ -190,12 +232,15 @@ def decompose(
         dim = dim.filter(pl.col("country").is_in(countries))
 
     dow = dim.filter(pl.col("date_key") == date)["day_of_week"][0]
-    lo = date - _dt.timedelta(days=window_days)
+    end_date = share_end if share_end is not None else date
+    lo = end_date - _dt.timedelta(days=window_days)
     hist = dim.filter(
         (pl.col("day_of_week") == dow)
         & (pl.col("date_key") > lo)
-        & (pl.col("date_key") < date)
+        & (pl.col("date_key") < end_date)
     )
+    if exclude_dates:
+        hist = hist.filter(~pl.col("date_key").is_in(list(exclude_dates)))
     today = dim.filter(pl.col("date_key") == date)
 
     # 份额 s_d：历史窗口内用加总求商（Σ s_d = 1，保证可加性）
@@ -226,6 +271,49 @@ def decompose(
     pct_expr = (pl.col("contribution") / delta) if delta != 0 else pl.lit(0.0)
     out = out.with_columns(pct_expr.alias("pct_of_delta"))
     return out.sort(pl.col("contribution").abs(), descending=True)
+
+
+def decompose_window(
+    entity_daily: pl.DataFrame,
+    dim_long: pl.DataFrame,
+    entity: str,
+    start,
+    end,
+    metric: str = "revenue",
+    countries: list[str] | None = None,
+    cfg: dict | None = None,
+    share_end=None,
+    exclude_dates: set | None = None,
+) -> pl.DataFrame:
+    """窗口累计的份额分解（PatternRCA 的"模式感知"：持续型异动按窗口归因）。
+
+    对 [start, end] 内每个交易日分别做单日分解（份额统一锚定到 share_end 之前），
+    然后把各日的 actual / expected / contribution 按维度求和。
+    性质：Σ维度贡献 = Σ日(实际 − 基线) = 窗口总偏差，加性依然精确。
+    目的：把多日的注入信号累加起来，让单日噪声相消——step/trend 这类
+    "单日幅度低于噪声、多日累积才显著"的异动，只有窗口口径才能归因干净。
+    """
+    ent = entity_daily.filter(pl.col("entity") == entity).sort("date_key")
+    dates = [d for d in ent["date_key"].to_list() if start <= d <= end]
+    if not dates:
+        raise ValueError(f"窗口内无交易日：{start} ~ {end}")
+
+    parts = []
+    for d in dates:
+        parts.append(decompose(entity_daily, dim_long, entity, d, metric=metric,
+                               countries=countries, cfg=cfg,
+                               share_end=share_end, exclude_dates=exclude_dates))
+    out = (pl.concat(parts)
+             .group_by("dim_value")
+             .agg([
+                 pl.col("actual").sum(),
+                 pl.col("expected").sum(),
+                 pl.col("contribution").sum(),
+             ]))
+    total = float(out["contribution"].sum())
+    pct_expr = (pl.col("contribution") / total) if total != 0 else pl.lit(0.0)
+    return out.with_columns(pct_expr.alias("pct_of_delta")) \
+              .sort(pl.col("contribution").abs(), descending=True)
 
 
 def check_additivity(decomp: pl.DataFrame, entity_daily: pl.DataFrame,

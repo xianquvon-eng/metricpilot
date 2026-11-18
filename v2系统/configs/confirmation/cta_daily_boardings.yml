@@ -1,0 +1,54 @@
+schema_version: 1
+dataset:
+  dataset_id: cta_daily_boardings
+  source: data/processed/s8_confirmation/cta.csv
+  input_type: aggregated_csv
+  timezone: America/Chicago
+  frequency: 1D
+  availability: next_local_day
+  entities: [chicago]
+  field_mapping:
+    timestamp: date
+    bus_boardings: bus
+    rail_boardings: rail
+    total_boardings: total
+    rail_count: rail
+    total_count: total
+csv_format:
+  layout: wide
+metrics:
+- metric_id: bus_boardings
+  kind: additive
+  unit: boarding
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+- metric_id: rail_boardings
+  kind: additive
+  unit: boarding
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+- metric_id: total_boardings
+  kind: additive
+  unit: boarding
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+- metric_id: rail_share
+  kind: ratio
+  unit: ratio
+  aggregation: ratio_of_sums
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+  maximum: 1
+  numerator: rail_count
+  denominator: total_count
+baseline:
+  window_days: 98
+  min_history: 8
+output_directory: reports/s8_confirmation/cta

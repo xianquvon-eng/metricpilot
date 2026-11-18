@@ -1,0 +1,27 @@
+{
+  "version": "dfki-holdout-2024h2-v1",
+  "registered_at": "2026-11-18T15:49:56+08:00",
+  "data_kind": "synthetic",
+  "source_doi": "10.5281/zenodo.22014653",
+  "source_md5": "d7659d06a9bde1c4133ba7caeffe2a4c",
+  "model_version": "journal-v1-6933aabc951355656520b2d97caf553182918030c82073a3edcf0bbba87aedb9",
+  "frozen_manifest_sha256": "f45bb902ecdc9033481d072249c40f9212512ac3b65b30d2cd987b2617d7e087",
+  "candidate": "gradient_boosting",
+  "baseline": "rules",
+  "additional_comparator": "logistic_regression",
+  "primary_budget": 50,
+  "secondary_budget": 20,
+  "primary_criterion": "candidate_total_confirmed_hits_strictly_greater_than_baseline",
+  "worst_batch_definition": "lowest_hits_per_100_reviews_then_earliest_as_of",
+  "subgroups": ["carryover", "period_end_manual", "finding_code"],
+  "previous_as_of": "2024-07-05T09:00:00+02:00",
+  "labels_as_of": "2025-01-25T09:00:00+01:00",
+  "batches": [
+    {"batch_id": "dfki-close-2024-07", "period": "2024-07", "as_of": "2024-08-05T09:00:00+02:00"},
+    {"batch_id": "dfki-close-2024-08", "period": "2024-08", "as_of": "2024-09-05T09:00:00+02:00"},
+    {"batch_id": "dfki-close-2024-09", "period": "2024-09", "as_of": "2024-10-05T09:00:00+02:00"},
+    {"batch_id": "dfki-close-2024-10", "period": "2024-10", "as_of": "2024-11-05T09:00:00+01:00"},
+    {"batch_id": "dfki-close-2024-11", "period": "2024-11", "as_of": "2024-12-05T09:00:00+01:00"},
+    {"batch_id": "dfki-close-2024-12", "period": "2024-12", "as_of": "2025-01-05T09:00:00+01:00"}
+  ]
+}

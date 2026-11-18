@@ -1,0 +1,40 @@
+{
+  "version": "cross-dataset-v1",
+  "fit_start": "2023-01-01",
+  "calibration_start": "2023-05-01",
+  "evaluation_start": "2023-09-01",
+  "evaluation_end": "2024-08-31",
+  "s8_protocol": "configs/confirmation/s8_protocol.json",
+  "s8_freeze": "docs/S8_CONFIRMATION_FREEZE.json",
+  "injection": {
+    "first_offset_days": 10,
+    "stride_days": 19,
+    "events_from": "synthetic.gated_events of the S0 protocol",
+    "quality": "Skip and count planned windows unless every affected day is eligible and positive. Apply no score-based filter.",
+    "control": "Unmodified replay on the same scope and window. Compare in-window same-direction first notifications."
+  },
+  "datasets": {
+    "eia930_daily_demand": {
+      "config": "configs/cross_dataset/eia930_daily_demand.yml",
+      "provider": "U.S. Energy Information Administration",
+      "source_page": "https://www.eia.gov/electricity/930-content/about.html",
+      "downloads": {
+        "2023_Jan_Jun.csv": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jan_Jun.csv",
+        "2023_Jul_Dec.csv": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jul_Dec.csv",
+        "2024_Jan_Jun.csv": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jan_Jun.csv",
+        "2024_Jul_Dec.csv": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jul_Dec.csv"
+      },
+      "availability_utc_hour_next_day": 12
+    },
+    "usgs_daily_discharge": {
+      "config": "configs/cross_dataset/usgs_daily_discharge.yml",
+      "provider": "U.S. Geological Survey",
+      "source_page": "https://api.waterdata.usgs.gov/docs/ogcapi/",
+      "downloads": {
+        "01463500.csv": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01463500&parameter_code=00060&statistic_id=00003&time=2023-01-01%2F2024-08-31&limit=2000",
+        "01646500.csv": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=2023-01-01%2F2024-08-31&limit=2000",
+        "02037500.csv": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?f=csv&monitoring_location_id=USGS-02037500&parameter_code=00060&statistic_id=00003&time=2023-01-01%2F2024-08-31&limit=2000"
+      }
+    }
+  }
+}

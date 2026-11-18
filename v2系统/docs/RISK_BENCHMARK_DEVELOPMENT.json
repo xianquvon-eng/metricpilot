@@ -1,0 +1,184 @@
+{
+  "bundle_sha256": "e9d17effdf6e4f593b0a925cd97240715c7db19ea3a37df6f5179a3ed4b5abf5",
+  "inputs": {
+    "files": {
+      "configs/risk_benchmarks/protocol.json": "274ada49b686a1e97b056fbbd9d9ff4cfdcec20bfe59616c2172b6a71ee8d4d2",
+      "data/raw/payment_risk/creditcardfraud.zip": "a0360ce715992212e9ac72d8ccdca97f4be87dc1fdf2bed011358f7ab409a28a",
+      "data/raw/risk_benchmarks/elliptic.zip": "70ed052c52002392720615a03261039b62d1ad594f6081ad021cb174a8ad5717",
+      "data/raw/risk_benchmarks/uci_credit.csv": "45bcf4df62ff2e237a74eb155cabfb4bbbc171219a0637daef44fdad07503dd0",
+      "tools/validate_payment_risk.py": "e3d1582aaa8cd3b5a6f29c89ab191bd434739b2953210794792e943e629487cb",
+      "tools/validate_risk_benchmarks.py": "fbe89761d81e5916f20cd9f355dda2e23b693e313d9ede982f1956945589225d"
+    },
+    "versions": {
+      "joblib": "1.5.2",
+      "numpy": "2.3.5",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "tasks": {
+    "bitcoin_illicit": {
+      "candidates": {
+        "balanced_regularized_tree": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.980455071763397,
+            "hit": 496,
+            "known_negative_reviewed": 1,
+            "known_positive": 1005,
+            "labeled": 4971,
+            "precision_on_labeled_reviews": 0.9979879275653923,
+            "recall_on_known_positives": 0.4935323383084577,
+            "records": 4971,
+            "review_fraction": 0.099979883323275,
+            "reviewed": 497,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.891198931328857
+        },
+        "gradient_boosting": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.9823525310191621,
+            "hit": 495,
+            "known_negative_reviewed": 2,
+            "known_positive": 1005,
+            "labeled": 4971,
+            "precision_on_labeled_reviews": 0.9959758551307847,
+            "recall_on_known_positives": 0.4925373134328358,
+            "records": 4971,
+            "review_fraction": 0.099979883323275,
+            "reviewed": 497,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.6242527020270612
+        },
+        "logistic": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.5887249041329141,
+            "hit": 386,
+            "known_negative_reviewed": 111,
+            "known_positive": 1005,
+            "labeled": 4971,
+            "precision_on_labeled_reviews": 0.7766599597585513,
+            "recall_on_known_positives": 0.38407960199004976,
+            "records": 4971,
+            "review_fraction": 0.099979883323275,
+            "reviewed": 497,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.6358602292610127
+        }
+      },
+      "labeled_fit_records": 24923,
+      "selected": "balanced_regularized_tree"
+    },
+    "card_fraud": {
+      "candidates": {
+        "balanced_regularized_tree": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.8516240566458294,
+            "hit": 66,
+            "known_negative_reviewed": 26,
+            "known_positive": 80,
+            "labeled": 30796,
+            "precision_on_labeled_reviews": 0.717391304347826,
+            "recall_on_known_positives": 0.825,
+            "records": 30796,
+            "review_fraction": 0.0029874009611637873,
+            "reviewed": 92,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.9357438599379442
+        },
+        "gradient_boosting": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.8404650311289994,
+            "hit": 66,
+            "known_negative_reviewed": 26,
+            "known_positive": 80,
+            "labeled": 30796,
+            "precision_on_labeled_reviews": 0.717391304347826,
+            "recall_on_known_positives": 0.825,
+            "records": 30796,
+            "review_fraction": 0.0029874009611637873,
+            "reviewed": 92,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.12278533496571196
+        },
+        "logistic": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.7373827569064387,
+            "hit": 58,
+            "known_negative_reviewed": 34,
+            "known_positive": 80,
+            "labeled": 30796,
+            "precision_on_labeled_reviews": 0.6304347826086957,
+            "recall_on_known_positives": 0.725,
+            "records": 30796,
+            "review_fraction": 0.0029874009611637873,
+            "reviewed": 92,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.05432151456763773
+        }
+      },
+      "labeled_fit_records": 144786,
+      "selected": "balanced_regularized_tree"
+    },
+    "credit_default": {
+      "candidates": {
+        "balanced_regularized_tree": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.5320473321702643,
+            "hit": 661,
+            "known_negative_reviewed": 539,
+            "known_positive": 1327,
+            "labeled": 6000,
+            "precision_on_labeled_reviews": 0.5508333333333333,
+            "recall_on_known_positives": 0.4981160512434062,
+            "records": 6000,
+            "review_fraction": 0.2,
+            "reviewed": 1200,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.5990729819718857
+        },
+        "gradient_boosting": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.5352639609911714,
+            "hit": 657,
+            "known_negative_reviewed": 543,
+            "known_positive": 1327,
+            "labeled": 6000,
+            "precision_on_labeled_reviews": 0.5475,
+            "recall_on_known_positives": 0.49510173323285606,
+            "records": 6000,
+            "review_fraction": 0.2,
+            "reviewed": 1200,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.31778930910370506
+        },
+        "logistic": {
+          "labeled_quota": {
+            "average_precision_labeled": 0.48029034094113565,
+            "hit": 629,
+            "known_negative_reviewed": 571,
+            "known_positive": 1327,
+            "labeled": 6000,
+            "precision_on_labeled_reviews": 0.5241666666666667,
+            "recall_on_known_positives": 0.4740015071590053,
+            "records": 6000,
+            "review_fraction": 0.2,
+            "reviewed": 1200,
+            "unknown_reviewed": 0
+          },
+          "threshold": 0.2644741240926843
+        }
+      },
+      "labeled_fit_records": 18000,
+      "selected": "balanced_regularized_tree"
+    }
+  }
+}

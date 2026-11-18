@@ -8,7 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+.pytest_cache/
 data/
+!v2系统/data/
 .DS_Store
 
 # 实验备份
@@ -21,3 +23,11 @@ data/
 .~*
 # 个人文献
 文献/
+
+# LaTeX 编译中间文件
+docs/metricpilotx_report.aux
+docs/metricpilotx_report.fdb_latexmk
+docs/metricpilotx_report.fls
+docs/metricpilotx_report.log
+docs/metricpilotx_report.out
+docs/metricpilotx_report.synctex.gz

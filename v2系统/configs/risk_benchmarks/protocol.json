@@ -1,0 +1,35 @@
+{
+  "version": "risk-benchmarks-v1",
+  "routing": "One supervised scorer and score threshold per task. Choose by development hits at the fixed quota, then average precision, then candidate order.",
+  "tasks": {
+    "card_fraud": {
+      "archive": "data/raw/payment_risk/creditcardfraud.zip",
+      "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+      "download": "https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud",
+      "development_start_seconds": 86400,
+      "holdout_start_seconds": 122400,
+      "review_fraction": 0.003,
+      "evidence": "Revisited temporal holdout from the earlier payment pilot."
+    },
+    "credit_default": {
+      "archive": "data/raw/risk_benchmarks/uci_credit.csv",
+      "source": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+      "download": "https://archive.ics.uci.edu/static/public/350/data.csv",
+      "fit_fraction": 0.60,
+      "development_fraction": 0.20,
+      "seed": 42,
+      "review_fraction": 0.20,
+      "evidence": "New stratified client holdout from one historical cohort."
+    },
+    "bitcoin_illicit": {
+      "archive": "data/raw/risk_benchmarks/elliptic.zip",
+      "source": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+      "download": "https://www.kaggle.com/api/v1/datasets/download/ellipticco/elliptic-data-set",
+      "development_start_step": 28,
+      "holdout_start_step": 35,
+      "late_holdout_start_step": 43,
+      "review_fraction": 0.10,
+      "evidence": "New temporal holdout. Primary metrics condition on available labels."
+    }
+  }
+}

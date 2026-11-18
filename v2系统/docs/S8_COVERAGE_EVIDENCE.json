@@ -1,0 +1,884 @@
+{
+  "acceptance_protocol_sha256": "8f6e531440d217ff9f564500fd2f0018a99e307068ac43af0d2e436a11dd7a0a",
+  "confirmation_evaluated": false,
+  "dataset_registry_sha256": "f44bceae23d25825dd5f23606ffc33a5586c5e13c6c06d6e09e719815a978afd",
+  "decision": {
+    "checks": {
+      "4": {
+        "failures": [],
+        "noisy_normal_first_reports": 16,
+        "noisy_normal_first_reports_per_1000": 0.9174311926605505,
+        "noisy_normal_scorable": 17440,
+        "status": "pass"
+      },
+      "5": {
+        "failures": [],
+        "noisy_normal_first_reports": 16,
+        "noisy_normal_first_reports_per_1000": 0.9174311926605505,
+        "noisy_normal_scorable": 17440,
+        "status": "pass"
+      },
+      "6": {
+        "failures": [
+          {
+            "maximum": null,
+            "metric": "uci_online_retail.native_coverage",
+            "minimum": 0.8,
+            "observed": 0.6762589928057554
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/down.recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/down.timely_recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/up.recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/up.timely_recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": 1.0,
+            "metric": "synthetic.noisy_first_reports_per_1000",
+            "minimum": null,
+            "observed": 1.1904761904761905
+          }
+        ],
+        "noisy_normal_first_reports": 20,
+        "noisy_normal_first_reports_per_1000": 1.1904761904761905,
+        "noisy_normal_scorable": 16800,
+        "status": "fail"
+      },
+      "7": {
+        "failures": [
+          {
+            "maximum": null,
+            "metric": "uci_online_retail.native_coverage",
+            "minimum": 0.8,
+            "observed": 0.5251798561151079
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/down.recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/down.timely_recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/up.recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/up.timely_recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "synthetic.coverage",
+            "minimum": 0.95,
+            "observed": 0.926605504587156
+          }
+        ],
+        "noisy_normal_first_reports": 8,
+        "noisy_normal_first_reports_per_1000": 0.49504950495049505,
+        "noisy_normal_scorable": 16160,
+        "status": "fail"
+      },
+      "8": {
+        "failures": [
+          {
+            "maximum": null,
+            "metric": "uci_online_retail.native_coverage",
+            "minimum": 0.8,
+            "observed": 0.4052757793764988
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/down.recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/down.timely_recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/up.recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "pulse/up.timely_recall",
+            "minimum": 0.9,
+            "observed": 0.0
+          },
+          {
+            "maximum": null,
+            "metric": "synthetic.coverage",
+            "minimum": 0.95,
+            "observed": 0.8899082568807339
+          }
+        ],
+        "noisy_normal_first_reports": 8,
+        "noisy_normal_first_reports_per_1000": 0.5154639175257731,
+        "noisy_normal_scorable": 15520,
+        "status": "fail"
+      }
+    },
+    "selected_min_history": 5
+  },
+  "package_source_sha256": "4cf5c51bc415d711ed38a82729fbd8e0b7ca189dcf9d6ca03166e06479263780",
+  "policy_version": "alert-policy-v1:1306e6eb083852a9ddc3a2b1e37b079ecedb3d1b053a97827bbcc580ce5c0067",
+  "real": {
+    "uci_bike_sharing": {
+      "by_min_history": {
+        "4": {
+          "counts": {
+            "classified": 1464,
+            "eligible": 1464,
+            "first_notifications": 12,
+            "points": 1464,
+            "quality:observed": 1464,
+            "scored": 1464
+          },
+          "first_notifications_per_100_scorable_series_days": 0.819672131147541,
+          "scorable_coverage_all_days": 1.0,
+          "scorable_coverage_on_quality_eligible": 1.0
+        },
+        "5": {
+          "counts": {
+            "classified": 1464,
+            "eligible": 1464,
+            "first_notifications": 12,
+            "points": 1464,
+            "quality:observed": 1464,
+            "scored": 1464
+          },
+          "first_notifications_per_100_scorable_series_days": 0.819672131147541,
+          "scorable_coverage_all_days": 1.0,
+          "scorable_coverage_on_quality_eligible": 1.0
+        },
+        "6": {
+          "counts": {
+            "classified": 1464,
+            "eligible": 1464,
+            "first_notifications": 12,
+            "points": 1464,
+            "quality:observed": 1464,
+            "scored": 1464
+          },
+          "first_notifications_per_100_scorable_series_days": 0.819672131147541,
+          "scorable_coverage_all_days": 1.0,
+          "scorable_coverage_on_quality_eligible": 1.0
+        },
+        "7": {
+          "counts": {
+            "classified": 1464,
+            "eligible": 1464,
+            "first_notifications": 12,
+            "points": 1464,
+            "quality:observed": 1464,
+            "scored": 1464
+          },
+          "first_notifications_per_100_scorable_series_days": 0.819672131147541,
+          "scorable_coverage_all_days": 1.0,
+          "scorable_coverage_on_quality_eligible": 1.0
+        },
+        "8": {
+          "counts": {
+            "classified": 1464,
+            "eligible": 1464,
+            "first_notifications": 12,
+            "points": 1464,
+            "quality:observed": 1464,
+            "scored": 1464
+          },
+          "first_notifications_per_100_scorable_series_days": 0.819672131147541,
+          "scorable_coverage_all_days": 1.0,
+          "scorable_coverage_on_quality_eligible": 1.0
+        }
+      },
+      "cli_run_path": "reports/uci_bike_sharing/ca52c8799dcb439bb29364ab0b265981",
+      "plan": {
+        "as_of": "2012-07-01T04:00:00+00:00",
+        "calibration_end": "2011-07-01",
+        "calibration_start": "2011-04-01",
+        "evaluation_end": "2012-06-30",
+        "evaluation_start": "2011-07-01",
+        "fit_start": "2011-01-01",
+        "split": "development"
+      },
+      "selected_config": "configs/experiments/s8_candidate/uci_bike_sharing.yml",
+      "selected_config_sha256": "3e8e481295f10d3cf3cd6a7183ddb09c8b28e4f98c0a70550afc8d48ed11c92e",
+      "source_sha256": "ceb04540cc60e2061a46bf2000cf4310e66718d5ff4f221f80592ed154f18133"
+    },
+    "uci_online_retail": {
+      "by_min_history": {
+        "4": {
+          "counts": {
+            "calibration:INSUFFICIENT_CALIBRATION": 1722,
+            "classified": 1932,
+            "eligible": 2919,
+            "first_notifications": 27,
+            "points": 4305,
+            "quality:missing": 791,
+            "quality:non_trading": 595,
+            "quality:observed": 2566,
+            "quality:true_zero": 353,
+            "scored": 2709,
+            "unscored:INSUFFICIENT_HISTORY": 210,
+            "unscored:INVALID_QUALITY": 1386
+          },
+          "first_notifications_per_100_scorable_series_days": 0.9966777408637874,
+          "scorable_coverage_all_days": 0.6292682926829268,
+          "scorable_coverage_on_quality_eligible": 0.9280575539568345
+        },
+        "5": {
+          "counts": {
+            "calibration:INSUFFICIENT_CALIBRATION": 2583,
+            "classified": 1442,
+            "eligible": 2919,
+            "first_notifications": 20,
+            "points": 4305,
+            "quality:missing": 791,
+            "quality:non_trading": 595,
+            "quality:observed": 2566,
+            "quality:true_zero": 353,
+            "scored": 2429,
+            "unscored:INSUFFICIENT_HISTORY": 490,
+            "unscored:INVALID_QUALITY": 1386
+          },
+          "first_notifications_per_100_scorable_series_days": 0.8233841086867023,
+          "scorable_coverage_all_days": 0.5642276422764227,
+          "scorable_coverage_on_quality_eligible": 0.8321342925659473
+        },
+        "6": {
+          "counts": {
+            "calibration:INSUFFICIENT_CALIBRATION": 2583,
+            "classified": 1400,
+            "eligible": 2919,
+            "first_notifications": 20,
+            "points": 4305,
+            "quality:missing": 791,
+            "quality:non_trading": 595,
+            "quality:observed": 2566,
+            "quality:true_zero": 353,
+            "scored": 1974,
+            "unscored:INSUFFICIENT_HISTORY": 945,
+            "unscored:INVALID_QUALITY": 1386
+          },
+          "first_notifications_per_100_scorable_series_days": 1.0131712259371835,
+          "scorable_coverage_all_days": 0.4585365853658537,
+          "scorable_coverage_on_quality_eligible": 0.6762589928057554
+        },
+        "7": {
+          "counts": {
+            "calibration:INSUFFICIENT_CALIBRATION": 2583,
+            "classified": 1246,
+            "eligible": 2919,
+            "first_notifications": 16,
+            "points": 4305,
+            "quality:missing": 791,
+            "quality:non_trading": 595,
+            "quality:observed": 2566,
+            "quality:true_zero": 353,
+            "scored": 1533,
+            "unscored:INSUFFICIENT_HISTORY": 1386,
+            "unscored:INVALID_QUALITY": 1386
+          },
+          "first_notifications_per_100_scorable_series_days": 1.0437051532941943,
+          "scorable_coverage_all_days": 0.35609756097560974,
+          "scorable_coverage_on_quality_eligible": 0.5251798561151079
+        },
+        "8": {
+          "counts": {
+            "calibration:INSUFFICIENT_CALIBRATION": 2583,
+            "classified": 1064,
+            "eligible": 2919,
+            "first_notifications": 16,
+            "points": 4305,
+            "quality:missing": 791,
+            "quality:non_trading": 595,
+            "quality:observed": 2566,
+            "quality:true_zero": 353,
+            "scored": 1183,
+            "unscored:INSUFFICIENT_HISTORY": 1736,
+            "unscored:INVALID_QUALITY": 1386
+          },
+          "first_notifications_per_100_scorable_series_days": 1.3524936601859678,
+          "scorable_coverage_all_days": 0.27479674796747966,
+          "scorable_coverage_on_quality_eligible": 0.4052757793764988
+        }
+      },
+      "cli_run_path": "reports/retail/870bdcf3bd1640828fe71fbfe9d18df5",
+      "plan": {
+        "as_of": "2011-08-31T23:00:00+00:00",
+        "calibration_end": "2011-05-01",
+        "calibration_start": "2011-03-01",
+        "evaluation_end": "2011-08-31",
+        "evaluation_start": "2011-05-01",
+        "fit_start": "2010-12-01",
+        "split": "development"
+      },
+      "selected_config": "configs/experiments/s8_candidate/retail.yml",
+      "selected_config_sha256": "a16e99dc7971e00f887ed94967d590f91e5561bb6a22c0cb6cf8addc419c5b1f",
+      "source_sha256": "c35975c40d0e1e105090fbb11188a409393055f873841bd012915475fc84e69f"
+    },
+    "uci_seoul_bike": {
+      "by_min_history": {
+        "4": {
+          "counts": {
+            "classified": 122,
+            "eligible": 122,
+            "first_notifications": 3,
+            "points": 123,
+            "quality:non_trading": 1,
+            "quality:observed": 122,
+            "scored": 122,
+            "unscored:INVALID_QUALITY": 1
+          },
+          "first_notifications_per_100_scorable_series_days": 2.459016393442623,
+          "scorable_coverage_all_days": 0.991869918699187,
+          "scorable_coverage_on_quality_eligible": 1.0
+        },
+        "5": {
+          "counts": {
+            "classified": 122,
+            "eligible": 122,
+            "first_notifications": 3,
+            "points": 123,
+            "quality:non_trading": 1,
+            "quality:observed": 122,
+            "scored": 122,
+            "unscored:INVALID_QUALITY": 1
+          },
+          "first_notifications_per_100_scorable_series_days": 2.459016393442623,
+          "scorable_coverage_all_days": 0.991869918699187,
+          "scorable_coverage_on_quality_eligible": 1.0
+        },
+        "6": {
+          "counts": {
+            "classified": 122,
+            "eligible": 122,
+            "first_notifications": 3,
+            "points": 123,
+            "quality:non_trading": 1,
+            "quality:observed": 122,
+            "scored": 122,
+            "unscored:INVALID_QUALITY": 1
+          },
+          "first_notifications_per_100_scorable_series_days": 2.459016393442623,
+          "scorable_coverage_all_days": 0.991869918699187,
+          "scorable_coverage_on_quality_eligible": 1.0
+        },
+        "7": {
+          "counts": {
+            "classified": 122,
+            "eligible": 122,
+            "first_notifications": 3,
+            "points": 123,
+            "quality:non_trading": 1,
+            "quality:observed": 122,
+            "scored": 122,
+            "unscored:INVALID_QUALITY": 1
+          },
+          "first_notifications_per_100_scorable_series_days": 2.459016393442623,
+          "scorable_coverage_all_days": 0.991869918699187,
+          "scorable_coverage_on_quality_eligible": 1.0
+        },
+        "8": {
+          "counts": {
+            "classified": 108,
+            "eligible": 122,
+            "first_notifications": 3,
+            "points": 123,
+            "quality:non_trading": 1,
+            "quality:observed": 122,
+            "scored": 108,
+            "unscored:INSUFFICIENT_HISTORY": 14,
+            "unscored:INVALID_QUALITY": 1
+          },
+          "first_notifications_per_100_scorable_series_days": 2.7777777777777777,
+          "scorable_coverage_all_days": 0.8780487804878049,
+          "scorable_coverage_on_quality_eligible": 0.8852459016393442
+        }
+      },
+      "cli_run_path": "reports/uci_seoul_bike/e03357168c26425ea81f199807559ea8",
+      "plan": {
+        "as_of": "2018-08-31T15:00:00+00:00",
+        "calibration_end": "2018-05-01",
+        "calibration_start": "2018-03-01",
+        "evaluation_end": "2018-08-31",
+        "evaluation_start": "2018-05-01",
+        "fit_start": "2017-12-01",
+        "split": "development"
+      },
+      "selected_config": "configs/experiments/s8_candidate/uci_seoul_bike.yml",
+      "selected_config_sha256": "a4b39dfa29a2e4a41b2075833a7e373398b9faefa405eb7201437404baad82cd",
+      "source_sha256": "a878d10b53fb0ea00da60542f30f3419f8ec99a62d35f762a3547af65f4ecac5"
+    }
+  },
+  "status": "development_candidate",
+  "study": {
+    "acceptance_protocol": "configs/s0_protocol.json",
+    "minimum_history_candidates": [
+      8,
+      7,
+      6,
+      5,
+      4
+    ],
+    "same_weekday_days": 56,
+    "selection": "Among configurations passing all development gates, choose the largest minimum history. Keep confirmation results out of selection.",
+    "source_split": "development",
+    "study_version": "s8-coverage-v1",
+    "synthetic_missing_day_offsets": [
+      84,
+      98,
+      112,
+      154,
+      168,
+      182,
+      238,
+      252,
+      266
+    ],
+    "synthetic_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ]
+  },
+  "study_sha256": "674d58513d90e7af8a90f662fb8b02fb1fff294b4c06ef1e8e52c86f8578fb7a",
+  "synthetic": {
+    "by_min_history": {
+      "4": {
+        "controls": {
+          "0.0": {
+            "notifications": 0,
+            "scorable": 8720
+          },
+          "0.02": {
+            "notifications": 8,
+            "scorable": 8720
+          },
+          "0.05": {
+            "notifications": 8,
+            "scorable": 8720
+          }
+        },
+        "groups": {
+          "pulse/down": {
+            "events": 240,
+            "matched": 238,
+            "missed": 2,
+            "recall": 0.9916666666666667,
+            "timely": 238,
+            "timely_recall": 0.9916666666666667
+          },
+          "pulse/up": {
+            "events": 480,
+            "matched": 464,
+            "missed": 16,
+            "recall": 0.9666666666666667,
+            "timely": 464,
+            "timely_recall": 0.9666666666666667
+          },
+          "step/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "step/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "trend/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          },
+          "trend/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          }
+        },
+        "median_additional_delay_hours": {
+          "pulse/down": 0.0,
+          "pulse/up": 0.0,
+          "step/down": 0.0,
+          "step/up": 24.0,
+          "trend/down": 24.0,
+          "trend/up": 24.0
+        },
+        "totals": {
+          "classified": 313920,
+          "duplicate_reports": 0,
+          "eligible": 313920,
+          "events": 2640,
+          "false_notifications": 134,
+          "matched": 2622,
+          "missed": 18,
+          "notifications": 2756,
+          "scorable": 313920
+        }
+      },
+      "5": {
+        "controls": {
+          "0.0": {
+            "notifications": 0,
+            "scorable": 8720
+          },
+          "0.02": {
+            "notifications": 8,
+            "scorable": 8720
+          },
+          "0.05": {
+            "notifications": 8,
+            "scorable": 8720
+          }
+        },
+        "groups": {
+          "pulse/down": {
+            "events": 240,
+            "matched": 238,
+            "missed": 2,
+            "recall": 0.9916666666666667,
+            "timely": 238,
+            "timely_recall": 0.9916666666666667
+          },
+          "pulse/up": {
+            "events": 480,
+            "matched": 464,
+            "missed": 16,
+            "recall": 0.9666666666666667,
+            "timely": 464,
+            "timely_recall": 0.9666666666666667
+          },
+          "step/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "step/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "trend/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          },
+          "trend/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          }
+        },
+        "median_additional_delay_hours": {
+          "pulse/down": 0.0,
+          "pulse/up": 0.0,
+          "step/down": 0.0,
+          "step/up": 24.0,
+          "trend/down": 24.0,
+          "trend/up": 24.0
+        },
+        "totals": {
+          "classified": 313920,
+          "duplicate_reports": 0,
+          "eligible": 313920,
+          "events": 2640,
+          "false_notifications": 134,
+          "matched": 2622,
+          "missed": 18,
+          "notifications": 2756,
+          "scorable": 313920
+        }
+      },
+      "6": {
+        "controls": {
+          "0.0": {
+            "notifications": 0,
+            "scorable": 8400
+          },
+          "0.02": {
+            "notifications": 10,
+            "scorable": 8400
+          },
+          "0.05": {
+            "notifications": 10,
+            "scorable": 8400
+          }
+        },
+        "groups": {
+          "pulse/down": {
+            "events": 240,
+            "matched": 0,
+            "missed": 240,
+            "recall": 0.0,
+            "timely_recall": 0.0
+          },
+          "pulse/up": {
+            "events": 480,
+            "matched": 0,
+            "missed": 480,
+            "recall": 0.0,
+            "timely_recall": 0.0
+          },
+          "step/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "step/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "trend/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          },
+          "trend/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          }
+        },
+        "median_additional_delay_hours": {
+          "step/down": 36.0,
+          "step/up": 24.0,
+          "trend/down": 48.0,
+          "trend/up": 48.0
+        },
+        "totals": {
+          "classified": 302400,
+          "duplicate_reports": 0,
+          "eligible": 313920,
+          "events": 2640,
+          "false_notifications": 236,
+          "matched": 1920,
+          "missed": 720,
+          "notifications": 2156,
+          "scorable": 302400
+        }
+      },
+      "7": {
+        "controls": {
+          "0.0": {
+            "notifications": 0,
+            "scorable": 8080
+          },
+          "0.02": {
+            "notifications": 4,
+            "scorable": 8080
+          },
+          "0.05": {
+            "notifications": 4,
+            "scorable": 8080
+          }
+        },
+        "groups": {
+          "pulse/down": {
+            "events": 240,
+            "matched": 0,
+            "missed": 240,
+            "recall": 0.0,
+            "timely_recall": 0.0
+          },
+          "pulse/up": {
+            "events": 480,
+            "matched": 0,
+            "missed": 480,
+            "recall": 0.0,
+            "timely_recall": 0.0
+          },
+          "step/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "step/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "trend/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          },
+          "trend/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          }
+        },
+        "median_additional_delay_hours": {
+          "step/down": 36.0,
+          "step/up": 24.0,
+          "trend/down": 48.0,
+          "trend/up": 48.0
+        },
+        "totals": {
+          "classified": 290880,
+          "duplicate_reports": 0,
+          "eligible": 313920,
+          "events": 2640,
+          "false_notifications": 96,
+          "matched": 1920,
+          "missed": 720,
+          "notifications": 2016,
+          "scorable": 290880
+        }
+      },
+      "8": {
+        "controls": {
+          "0.0": {
+            "notifications": 0,
+            "scorable": 7760
+          },
+          "0.02": {
+            "notifications": 4,
+            "scorable": 7760
+          },
+          "0.05": {
+            "notifications": 4,
+            "scorable": 7760
+          }
+        },
+        "groups": {
+          "pulse/down": {
+            "events": 240,
+            "matched": 0,
+            "missed": 240,
+            "recall": 0.0,
+            "timely_recall": 0.0
+          },
+          "pulse/up": {
+            "events": 480,
+            "matched": 0,
+            "missed": 480,
+            "recall": 0.0,
+            "timely_recall": 0.0
+          },
+          "step/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "step/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0,
+            "timely": 480,
+            "timely_recall": 1.0
+          },
+          "trend/down": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          },
+          "trend/up": {
+            "events": 480,
+            "matched": 480,
+            "missed": 0,
+            "recall": 1.0
+          }
+        },
+        "median_additional_delay_hours": {
+          "step/down": 36.0,
+          "step/up": 24.0,
+          "trend/down": 48.0,
+          "trend/up": 48.0
+        },
+        "totals": {
+          "classified": 279360,
+          "duplicate_reports": 0,
+          "eligible": 313920,
+          "events": 2640,
+          "false_notifications": 96,
+          "matched": 1920,
+          "missed": 720,
+          "notifications": 2016,
+          "scorable": 279360
+        }
+      }
+    },
+    "cases": 2880
+  }
+}

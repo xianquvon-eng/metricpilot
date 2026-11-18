@@ -1,0 +1,55 @@
+schema_version: 1
+dataset:
+  dataset_id: uci_bike_sharing
+  source: data/processed/uci_bike_sharing_daily.csv
+  input_type: aggregated_csv
+  timezone: America/New_York
+  frequency: 1D
+  availability: next_local_day
+  entities:
+  - washington
+  field_mapping:
+    timestamp: date
+    total_rentals: total
+    casual_rentals: casual
+    registered_rentals: registered
+    registered_count: registered
+    total_count: total
+csv_format:
+  layout: wide
+metrics:
+- metric_id: total_rentals
+  kind: additive
+  unit: rental
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+- metric_id: casual_rentals
+  kind: additive
+  unit: rental
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+- metric_id: registered_rentals
+  kind: additive
+  unit: rental
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+- metric_id: registered_share_ratio
+  kind: ratio
+  unit: ratio
+  aggregation: ratio_of_sums
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+  numerator: registered_count
+  denominator: total_count
+  maximum: 1
+baseline:
+  window_days: 56
+  min_history: 5
+output_directory: reports/uci_bike_sharing

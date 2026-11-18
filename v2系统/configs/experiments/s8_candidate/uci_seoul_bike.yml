@@ -1,0 +1,28 @@
+schema_version: 1
+dataset:
+  dataset_id: uci_seoul_bike
+  source: data/processed/uci_seoul_bike_daily.csv
+  input_type: aggregated_csv
+  timezone: Asia/Seoul
+  frequency: 1D
+  availability: next_local_day
+  entities:
+  - seoul
+  field_mapping:
+    timestamp: date
+    daily_rentals: rentals
+    quality: quality
+csv_format:
+  layout: wide
+metrics:
+- metric_id: daily_rentals
+  kind: additive
+  unit: rental
+  aggregation: sum
+  monitor_direction: both
+  business_impact: neutral
+  minimum: 0
+baseline:
+  window_days: 56
+  min_history: 5
+output_directory: reports/uci_seoul_bike

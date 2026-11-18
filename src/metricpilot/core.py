@@ -391,5 +391,59 @@ def assign_alerts(scored: pl.DataFrame, cfg: dict) -> pl.DataFrame:
     return scored
 
 
+def add_cusum(long: pl.DataFrame, cfg: dict) -> pl.DataFrame:
+    """双侧 CUSUM 漂移检测（附加层，不改变既有分级）。
+
+    文献依据：BARO 用变点检测补"渐变盲区"；多实体 CPD 用 CUSUM 累计偏移。
+    定义（稳健 Z 上）：
+        S+_t = max(0, S+_{t-1} + z_t - k)
+        S-_t = max(0, S-_{t-1} - z_t - k)
+    当 S+ 或 S- 超过决策界 h 时标记 drift_flag。
+    设计要点：CUSUM 的灵敏度与"累计偏移"挂钩，而非单日幅度——这正是
+    5%/天渐变 7 天才 +34%、单日永远不够显著时的补法。
+    无打分日（z 为 NaN）不推进累计、也不清零。
+    """
+    dc = (cfg.get("monitoring", {}) or {}).get("drift", {}) or {}
+    if not dc.get("enabled", False):
+        return long.with_columns([
+            pl.lit(0.0).alias("cusum_pos"), pl.lit(0.0).alias("cusum_neg"),
+            pl.lit(False).alias("drift_flag")])
+    k = float(dc.get("k", 0.5))
+    h = float(dc.get("h", 5.0))
+
+    # 注意：数组按 _i（原始行号）写入，必须贴回未排序的原表；
+    # 若贴回排序后的帧，列会整体错位、不同序列互相串值（已踩坑，勿改）。
+    df = long.sort("date_key")
+    n = df.height
+    s_pos = np.zeros(n)
+    s_neg = np.zeros(n)
+    flag = np.zeros(n, dtype=bool)
+    for part in df.partition_by(["entity", "metric"], maintain_order=True):
+        idx = part["_i"].to_numpy()
+        z = part["z_robust"].to_numpy().astype(float)
+        sp = sn = 0.0
+        was_above = False
+        for j in range(part.height):
+            zj = z[j]
+            if np.isnan(zj):
+                s_pos[idx[j]] = sp
+                s_neg[idx[j]] = sn
+                continue
+            sp = max(0.0, sp + zj - k)
+            sn = max(0.0, sn - zj - k)
+            above = (sp > h) or (sn > h)
+            s_pos[idx[j]] = sp
+            s_neg[idx[j]] = sn
+            # 升沿触发、触发后不复位（每段长偏移只报一次；复位重武装会因
+            # 噪声反复触雷——本项目实测生产告警从 80 条涨到 424 条，已弃用）。
+            flag[idx[j]] = above and not was_above
+            was_above = above
+    return long.with_columns([
+        pl.Series("cusum_pos", s_pos),
+        pl.Series("cusum_neg", s_neg),
+        pl.Series("drift_flag", flag),
+    ])
+
+
 def cn(metric: str) -> str:
     return METRIC_BY_NAME[metric].cn_name if metric in METRIC_BY_NAME else metric

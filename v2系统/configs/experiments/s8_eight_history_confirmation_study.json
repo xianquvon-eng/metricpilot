@@ -1,0 +1,11 @@
+{
+  "study_version": "s8-eight-history-consecutive-v1",
+  "source_split": "development",
+  "synthetic_seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "synthetic_missing_day_offsets": [84, 98, 112, 154, 168, 182, 238, 252, 266],
+  "minimum_history": 8,
+  "window_days_candidates": [98, 112],
+  "acceptance_protocol": "configs/s0_protocol.json",
+  "alert_policy": "configs/experiments/s8_eight_history_alerts.yml",
+  "selection": "Keep the minimum at eight and choose the shortest window that passes all development gates. Keep confirmation results out of selection."
+}
