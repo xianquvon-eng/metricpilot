@@ -1,6 +1,6 @@
 # S0：首版范围协议（s0-v1.0）
 
-本协议于 2026-11-13 预登记。旧版参照冻结方式和比较条件见 [S0 比较协议](S0_COMPARISON.md)，三个来源及切分见 [数据登记册](../configs/datasets/registry.json)，数值验收目标见 [s0_protocol.json](../configs/s0_protocol.json)。所有相对路径以 `v2系统/` 为根；实际冻结与验证结果以 S0 验收记录为准。
+本协议于 2026-11-13 预登记。三个来源及切分见 [数据登记册](../configs/datasets/registry.json)，数值验收目标见 [S0 预登记协议](../configs/s0_protocol.json)。所有相对路径以 `v2系统/` 为根。[数据与验收登记](S0_ACCEPTANCE.md)
 
 ## 首版解决什么问题
 
@@ -41,8 +41,6 @@
 
 S2 另生成至少 112 个连续日、固定种子、两实体和两个指标的完整序列，含前缀历史与互不重叠的脉冲、阶跃、渐变事件。具体事件位置应留足历史、事件间隔和策略恢复期，生成参数随真值保存。
 
-## 参照与首版完成条件
+## 首版完成条件
 
-旧版参考：仓库根的 `src/metricpilot/core.py`、`src/metricpilot/attribution.py`、`inject_eval.py`、`metrics.yml` 及相关分析脚本。S0 将实际工作区代码与配置保存在 `docs/reference_v1/`；CSV、ZIP、主库与历史注入库导入 `data/raw/reference_v1/` 后记录摘要。快照同时记录 Git HEAD 和文件相对 HEAD 的差异，保留未提交内容。
-
-正确性验收、效果验收分别完成：前者覆盖口径、时间、实体隔离、评分可复现和分解恒等式；后者按 [评估协议](EVALUATION_PROTOCOL.md) 预先固定条件后执行。三个来源已登记为零售、华盛顿共享单车和首尔共享单车。后两者尚未下载或适配；已登记不等于接入或回放通过。零售全期已被旧版使用，尾段只作回顾比较，新的独立确认段来自另两来源。
+正确性验收覆盖口径、时间、实体隔离、评分可复现和分解恒等式。效果验收按预登记条件执行，零售尾段作为历史回顾，单车来源用于 S7 确认。最终工程发布证据使用 S8 的三项新来源和合成确认场景。[评估协议](EVALUATION_PROTOCOL.md) · [S7 验收](S7_ACCEPTANCE.md) · [S8 独立确认](S8_CONFIRMATION.md)

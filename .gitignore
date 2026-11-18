@@ -1,43 +1,37 @@
-# Python-generated files
+# 本地依赖、缓存和构建产物
+.venv/
 __pycache__/
 *.py[oc]
+.pytest_cache/
 build/
 dist/
 wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-.pytest_cache/
-data/
-!v2系统/data/
+*.egg-info/
 .DS_Store
-
-# 实验备份
 *.bak
-
-# 工具与会话产物
 .agents/
 .claude/
-# Word 锁文件
-.~*
-# 个人文献
-文献/
-/docs/文献1_MTAD_中文简缩.md
 
-# 求职与个人过程材料
+# 仓库根目录的历史工程和个人资料
+/.python-version
+/.streamlit/
+/analyze_attribution.py
+/analyze_country.py
+/analyze_daily.py
+/app.py
+/app_pages/
+/check_env.py
+/data/
+/docs/
+/init_warehouse.py
+/inject_eval.py
+/metrics.yml
+/prepare_data.py
+/pyproject.toml
+/reports/
+/src/
+/tests/
+/uv.lock
+/文献/
 /简历包装.md
-/未命名文件夹/W1.docx
-/docs/DEMO_SCRIPT.md
-/docs/PLAN_4W.md
-/docs/W3周记_归因与注入评估.docx
-/reports/week2_notes.md
-/reports/week3_notes.md
-
-# LaTeX 编译中间文件
-docs/metricpilotx_report.aux
-docs/metricpilotx_report.fdb_latexmk
-docs/metricpilotx_report.fls
-docs/metricpilotx_report.log
-docs/metricpilotx_report.out
-docs/metricpilotx_report.synctex.gz
+/未命名文件夹/

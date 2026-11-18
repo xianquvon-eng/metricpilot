@@ -1,52 +1,37 @@
-# S0 验收记录：旧版参照冻结与开发协议
+# S0 数据与验收登记
 
-**结论：S0 已完成。** 完成范围是参照冻结、数据审计、来源登记和工程目标预登记；v2 业务内核尚未实现，S1 为下一步。记录日期：2026-11-13。
+日级监测在回放前登记来源、时间切分、可用时间假设、异常标签范围及工程门槛。S7 使用 Online Retail 历史回顾与两个共享单车来源。S8 使用三个独立来源及合成场景确认发布候选。[数据登记册](../configs/datasets/registry.json) · [预登记门槛](../configs/s0_protocol.json) · [S8 确认](S8_CONFIRMATION.md)
 
-## 本步交付
+## 零售回放输入
 
-| 交付 | 内容与结果 |
-|---|---|
-| [冻结清单](reference_v1/manifest.json) | 35 个对象：旧版源码/配置 13、旧报告 10、S0 协议与工具 8、数据 4；总计 99,946,658 字节 |
-| Git 参照 | HEAD=`7c09110f720c0301af7dace4e12c9ba18e2fad25`；13 个源文件中 6 个当前内容与 HEAD 不同，已保存工作区实际字节 |
-| 冻结时刻 | 2026-11-13 17:04:11（Asia/Shanghai），UTC 时间及执行环境保存在 manifest |
-| [范围协议](V2_SCOPE.md) | 日级可加数值与有分子分母的比率；能力、质量、时间及首个样例已约定 |
-| [比较协议](S0_COMPARISON.md) | 记录渐变轨迹、实体选择、窗口、比率基线、真值泄漏、单位和历史留出的比较边界 |
-| [数值验收目标](../configs/s0_protocol.json) | `s0-v1.0`，在 v2 结果出现前登记；是待验证工程目标，不是实测成绩 |
-| [数据登记册](../configs/datasets/registry.json) | 三个独立采集来源已登记，字段、时区、可用时间假设、切分和标签边界明确 |
-| [只读数据审计](S0_DATA_AUDIT.json) | 原始 CSV 独立扫描与旧事实表的行数、客户缺失、退货及非正价格计数一致 |
+Online Retail 用于历史回放及交易指标聚合验证。原表含 541,909 行，覆盖 2010-12-01 至 2011-12-09。数据缺少完整异常标签，回放报告可评分覆盖率和首报负担。[公开数据与署名](https://doi.org/10.24432/C5BW33) · [输入审计记录](S0_DATA_AUDIT.json)
 
-数据文件在 `data/raw/reference_v1/`，保留来源相对目录。原始 CSV、原始 ZIP、主库、历史注入库各有 SHA-256 和字节数。数据目录不提交版本库；清单及代码/协议快照可提交。复制项目到别处时，应同时迁移所需数据并重新运行校验。
-
-## 验证证据
-
-从 `v2系统/` 执行：
+从 `v2系统/` 运行以下命令，从公开档案恢复验收所用的 CSV。目标路径和 SHA-256 与 [S8 冻结清单](S8_CONFIRMATION_FREEZE.json) 一致。
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_freeze_reference.py' -v
-python3 tools/freeze_reference.py --verify --compare-source
+mkdir -p .cache/retail
+curl --fail --location \
+  https://archive.ics.uci.edu/static/public/352/online+retail.zip \
+  --output .cache/retail/online_retail.zip
+uv run --frozen --with pandas==3.0.6 --with openpyxl==3.1.5 python - <<'PY'
+from hashlib import file_digest
+from io import BytesIO
+import json
+from pathlib import Path
+from zipfile import ZipFile
+import pandas as pd
+
+target = Path("data/raw/reference_v1/data/raw/online_retail.csv")
+freeze = json.loads(Path("docs/S8_CONFIRMATION_FREEZE.json").read_text())
+expected = freeze["files"][target.as_posix()]
+with ZipFile(".cache/retail/online_retail.zip") as archive:
+    data = pd.read_excel(BytesIO(archive.read("Online Retail.xlsx")))
+temporary = Path(".cache/retail/online_retail.csv")
+data.to_csv(temporary, index=False)
+with temporary.open("rb") as stream:
+    if file_digest(stream, "sha256").hexdigest() != expected:
+        raise ValueError("CSV digest differs from the confirmation input")
+target.parent.mkdir(parents=True, exist_ok=True)
+temporary.replace(target)
+PY
 ```
-
-本次结果：
-
-- 13 项标准库 unittest 全部通过，覆盖实际未提交内容、快照防覆盖、快照与后续源文件独立、文件及清单篡改检测、缺失输入、并发修改、失败回滚、路径越界、重名数据以及未落盘 DuckDB WAL。
-- 35 个冻结对象的字节数和 SHA-256 全部通过；生成时与现有源文件比较，差异列表为空。
-- 原始 CSV 共 541,909 行；旧事实表同为 541,909 行，日期覆盖 2010-12-01 至 2011-12-09，共 305 个有交易日期、38 个国家；日×国家指标表 1,716 行。
-- 缺失客户 ID 135,080 行，负数量 10,624 行，非正价格 2,517 行；原始 CSV 与事实表计数一致。
-
-测试明细在 `.cache/s0/freeze_tests.log`，首次快照校验输出在 `.cache/s0/freeze_verification.json`。这两个日志为本地工具产物，不提交版本库。
-
-S0 工具只用系统 Python 标准库。旧数据库审计使用旧项目环境的 DuckDB 只读连接，不代表 v2 已建立独立运行环境；包配置、依赖锁和虚拟环境仍在 S1 建立。
-
-## 来源与当前接入状态
-
-- [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail)：现有 CSV、ZIP 和两个旧数据库已独立复制。零售全区间被旧版用过，尾段只作回顾比较。
-- [UCI Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset)：华盛顿共享单车来源已登记，尚未下载、映射或评分；保留独立确认段。
-- [UCI Seoul Bike Sharing Demand](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand)：首尔共享单车来源已登记，尚未下载、聚合或评分；拟在 S3 检查小时完整性后聚合为日级。
-
-三个页面当前均标注 CC BY 4.0；访问日期与署名保存在登记册。两个共享单车数据来自独立采集，但领域接近；三来源验证不能推广为所有业务通用。新来源的日期切分先登记为计划，下载后只做覆盖核验，任何调整都须在评分前记录协议版本。
-
-## 已知限制与下一步
-
-旧报告只冻结当前磁盘文件，未重跑算法，其历史生成版本尚未证明与当前代码一致。注入库不计为独立数据源；旧数据库中的原始视图保留旧路径，v2 未来从导入 CSV 读取。真实异常标签不完整，真实 precision/recall 当前不可评价。
-
-S0 已具备进入 S1 所需的参照和规则。下一步只建立独立工程、数据/结果对象、配置校验、最小样例及其测试；检测器在 S4 实现，不提前跳过真值与评价器。

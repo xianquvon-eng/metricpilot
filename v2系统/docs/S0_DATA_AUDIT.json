@@ -20,7 +20,7 @@
   ],
   "raw_view": [
     {
-      "sql": "CREATE VIEW raw_transactions AS SELECT InvoiceNo AS invoice_no, StockCode AS product_key, Description AS product_desc, CAST(Quantity AS BIGINT) AS quantity, InvoiceDate AS invoice_ts, CAST(InvoiceDate AS DATE) AS invoice_date, CAST(UnitPrice AS DOUBLE) AS unit_price, CAST(CustomerID AS BIGINT) AS customer_key, main.\"trim\"(Country) AS country FROM read_csv_auto('/Users/xianquvon/Desktop/求职/华建电力实习/metricpilot/data/raw/online_retail.csv');"
+      "sql": "CREATE VIEW raw_transactions AS SELECT InvoiceNo AS invoice_no, StockCode AS product_key, Description AS product_desc, CAST(Quantity AS BIGINT) AS quantity, InvoiceDate AS invoice_ts, CAST(InvoiceDate AS DATE) AS invoice_date, CAST(UnitPrice AS DOUBLE) AS unit_price, CAST(CustomerID AS BIGINT) AS customer_key, main.\"trim\"(Country) AS country FROM read_csv_auto('data/raw/reference_v1/data/raw/online_retail.csv');"
     }
   ],
   "fact_columns": [

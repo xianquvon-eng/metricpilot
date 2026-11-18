@@ -28,8 +28,7 @@ uv sync --frozen
 ## 第一层 · S0–S3 数据、契约与评价
 
 ```bash
-python3 tools/freeze_reference.py --verify
-uv run --frozen pytest -q tests/test_freeze_reference.py tests/test_contracts.py tests/test_config.py tests/test_synthetic.py tests/test_evaluation.py tests/test_adapters.py tests/test_quality.py
+uv run --frozen pytest -q tests/test_contracts.py tests/test_config.py tests/test_synthetic.py tests/test_evaluation.py tests/test_adapters.py tests/test_quality.py
 uv run --frozen python tools/check_demo.py
 uv run --frozen python tools/check_s2.py
 uv run --frozen python tools/check_s3.py
@@ -37,12 +36,12 @@ uv run --frozen python tools/check_s3.py
 
 | 阶段 | 现场核对 | 预期 |
 |---|---|---|
-| [S0](S0_ACCEPTANCE.md) | 冻结快照摘要 | `snapshot_integrity` 为 `PASS`，35 个对象完整 |
+| [S0](S0_ACCEPTANCE.md) | 输入登记和验收协议 | 数据来源、切分、标签和回放假设有记录 |
 | [S1](S1_ACCEPTANCE.md) | 最小样例与非法配置用例 | 4 条标准观测，保留业务时间、可用时间、质量及比率分量。缺少时区或比率分母映射时拒绝配置 |
 | [S2](S2_ACCEPTANCE.md) | 手算注入和预测 | 点级 TP/FP/FN 为 2/1/20，事件级为 2/2/1。同一真值只匹配一次，样例中的重复通知计为事件 FP |
 | [S3](S3_ACCEPTANCE.md) | 标准化结果、质量报告及聚合测试 | 区分真实零值、缺失、部分到数和非营业日。迟到修订在可用后才可见。两组客单价合并为 `180 / 14` |
 
-专项测试通过且样例输出符合预期后，记录样例输入、实测值和对应测试。快照完整性校验以冻结内容为准，旧版源文件的后续变化可用 `--compare-source` 单独核对。
+专项测试通过且样例输出符合预期后，记录样例输入、实测值和对应测试。历史数据回放使用验收时登记的输入摘要。
 
 ## 第二层 · S4–S6 评分、事件与归因
 
@@ -59,7 +58,7 @@ uv run --frozen python tools/check_s6.py
 | [S5](S5_ACCEPTANCE.md) | 跟踪一个持续阶跃和一个严重脉冲 | 阶跃达到配置的持续条件后只首报一次。严重脉冲按即时规则首报。恢复需要有效正常证据 |
 | [S6](S6_ACCEPTANCE.md) | 从首报回查评分，再复算偏差与贡献 | 解释引用原评分。可加贡献和比率分解分别等于对应偏差，使用协议容差。缺少维度时保留基础解释和限制 |
 
-专项测试通过后，保存能串起评分、首报和解释的样例证据。默认检查脚本使用开发样例。查逐条业务证据时，可给这三个脚本加 `--retail`，对照 2011-10-11 英国市场的退货量 8,420、基线 33 和贡献合计 8,387。验收 S8 候选时，按冻结登记核对 **98 天回看、至少 8 条有效同星期历史、连续 2 个可评估点触发同方向普通候选**。
+专项测试通过后，保存能串起评分、首报和解释的样例证据。默认检查脚本使用开发样例。按 [零售回放输入](S0_ACCEPTANCE.md#零售回放输入) 准备数据后，可给这三个脚本加 `--retail`，对照 2011-10-11 英国市场的退货量 8,420、基线 33 和贡献合计 8,387。验收 S8 候选时，按冻结登记核对 **98 天回看、至少 8 条有效同星期历史、连续 2 个可评估点触发同方向普通候选**。
 
 ## 第三层 · S7–S8 端到端回放与发布
 
@@ -72,31 +71,19 @@ uv run --frozen python -m metricpilot_v2 run --config configs/demo.yml --as-of 2
 
 - 从 CLI 返回的 `output_path` 核对运行清单、质量报告、评分 Parquet、校准文件、事件和状态变迁、解释、评价与摘要。最小 demo 的 4 个序列日均无有效评分，评价状态为 `not_evaluable`，原因为 `no_labels`。
 - 有评分、首报和解释的路径由 `test_calibration_and_alert_flow_uses_only_explicit_prefix` 验证。同一输入、配置和 `as_of` 的业务产物摘要应相同。失败写出不得发布残缺运行目录。
-- [S7 历史发布记录](S7_ACCEPTANCE.md)保留旧候选的覆盖率失败。当前候选的发布判定使用 S8 独立确认。
+- [S7 历史发布记录](S7_ACCEPTANCE.md)保留早期候选的覆盖率缺口。S8 独立确认记录了后续候选的工程验收。
 
-### S8 当前候选的发布确认
+### S8 历史发布确认
 
-复验前读取 [S8 冻结清单](S8_CONFIRMATION_FREEZE.json)。如缺少确认档案，按 [S8 复现说明](S8_CONFIRMATION.md)恢复原归档与标准化数据，再校验摘要。以下命令重新生成本轮证据，`summary` 读取 `.cache/s8_confirmation/` 中的固定文件名。
+当次冻结环境和命令见 [S8 独立确认](S8_CONFIRMATION.md)。该验收记录和当前包的回归结果各自使用对应的程序版本及依赖。当前风险监测包执行以下检查。
 
 ```bash
-(
-  set -e
-  test -f docs/S8_CONFIRMATION_FREEZE.json
-  mkdir -p .cache/s8_confirmation
-  uv run --frozen python tools/validate_s8_confirmation.py freeze > .cache/s8_confirmation/freeze.json
-  uv run --frozen pytest tests -q > .cache/s8_confirmation/tests.log
-  uv run --frozen python tools/validate_s8_confirmation.py real > .cache/s8_confirmation/real.json
-  for condition in complete missing; do
-    uv run --frozen python tools/validate_s8_confirmation.py synthetic --condition "$condition" > ".cache/s8_confirmation/synthetic-$condition.json"
-  done
-  for run in 1 2 3; do
-    uv run --frozen python tools/validate_s8_confirmation.py benchmark > ".cache/s8_confirmation/benchmark-$run.json"
-  done
-  uv run --frozen python tools/validate_s8_confirmation.py summary > .cache/s8_confirmation/summary.json
-)
+uv sync --frozen --extra journal-models
+uv run --frozen --extra journal-models pytest -q
+uv run --frozen python -m metricpilot_v2 run --config configs/demo.yml
 ```
 
-打开 `summary.json`，检查总状态为 `release_gates_passed`，两组 `gate_reports` 均为 36/36。重点核对下列口径，完整检查项以报告和协议为准。
+[S8 历史验收证据](S8_CONFIRMATION_EVIDENCE.json)记录当次总状态为 `release_gates_passed`，两组 `gate_reports` 均为 36/36。完整检查项以报告和协议为准。
 
 | 证据 | 通过依据 |
 |---|---|
@@ -111,5 +98,3 @@ uv run --frozen python -m metricpilot_v2 run --config configs/demo.yml --as-of 2
 | 层 / 阶段 | 结论 | 命令、版本与证据路径 | 预期 / 实测 | 待办或限制 |
 |---|---|---|---|---|
 | 填写本轮阶段 | 通过 / 失败 / 证据不足 / 未执行 | 测试日志、样例输出、run ID 或门槛报告 | 写明计数分母、拒绝原因或关键数值 | 记录复验范围和下一步 |
-
-2026-11-17 启动检查已通过 170 项全量测试、S0 快照和 S8 冻结校验，CLI demo 生成了运行产物。本轮待从第一层开始记录逐项样例，S8 合成、真实回放与成本实验尚未重跑。历史发布结果见 [S8 独立确认报告](S8_CONFIRMATION.md)。

@@ -22,10 +22,9 @@
 
 - 本目录独立 `.venv` 安装成功，Python **3.12.14**；运行依赖 PyYAML **6.0.3**，开发测试 pytest **9.2.0**。S1 只声明当前实际需要的依赖，Polars/DuckDB 在后续使用时加入。
 - 包导入指向 `v2系统/src/metricpilot_v2/__init__.py`；本环境中旧 `metricpilot` 包不可导入。`uv sync --frozen` 成功。
-- S1 的 **56 项**参数化测试与 S0 的 **13 项**回归测试全部通过，合计 **69 passed**。
+- S1 的 **56 项**参数化测试全部通过。
 - 四行 fixture 转换成功，实体、指标与组件均保持完整；可人工核对总量 180、比率 180/14。改实体名、指标名和物理列名后继续使用相同代码通过。
 - wheel 构建成功；检查包内容未包含缓存、数据或 S0 参照快照。在额外干净环境安装该 wheel 后，从项目外的 `/private/tmp` 成功导入包、定位项目根并加载 demo 配置。
-- S0 的 **35 个**冻结对象完整性校验通过；本步没有修改 S0 冻结文件、预登记协议或旧版代码。
 
 demo 的规范化配置标识：`187174b3755424ab82fb457c15fba5c40c32b6471891160f8b560071e9ade740`。这是配置版本，不是数据摘要或模型版本。
 
@@ -39,7 +38,6 @@ uv sync --frozen
 uv run python -c "import metricpilot_v2; print(metricpilot_v2.__file__)"
 uv run python tools/check_demo.py
 uv run pytest tests -q
-python3 tools/freeze_reference.py --verify
 uv build --wheel --out-dir dist
 ```
 

@@ -33,11 +33,11 @@
 
 两组合格点可评分覆盖率均为 100%，无噪声正常对照无首报，事件无重复首报。未形成告警的可归因注入分别为 8 和 10 个。带缺口组的前一周同星期逐点基线共 41,486 条通知，98 天稳健基线逐点共 27,764 条，候选的持续策略共 2,820 条。三种方式使用同一数据、事件真值和匹配逻辑。
 
-## 输入与复现
+## 历史验收的输入与复现
 
-原始档案放在 `data/raw/s8_confirmation/`，文件名见确认登记，原 Online Retail 继续使用冻结的本地快照。两个交通档案为官网 CSV 查询结果，限定在 2023-01-01 至 2024-08-31，按业务日排序。CTA 数据集 ID 为 `6iiy-9s97`、字段为 `service_date,bus,rail_boardings,total_rides`。MTA 数据集 ID 为 `vxuj-8kew`、字段为 `date,subways_total_estimated_ridership,buses_total_estimated_ridersip`。Walmart 使用 DOI 记录中的原 ZIP，核对公开的 MD5 后读取 `calendar.csv` 和 `sales_train_evaluation.csv`。
+原始档案放在 `data/raw/s8_confirmation/`，文件名见确认登记。Online Retail 回顾按 [零售回放输入](S0_ACCEPTANCE.md#零售回放输入) 准备与验收摘要一致的 CSV。两个交通档案为官网 CSV 查询结果，限定在 2023-01-01 至 2024-08-31，按业务日排序。CTA 数据集 ID 为 `6iiy-9s97`、字段为 `service_date,bus,rail_boardings,total_rides`。MTA 数据集 ID 为 `vxuj-8kew`、字段为 `date,subways_total_estimated_ridership,buses_total_estimated_ridersip`。Walmart 使用 DOI 记录中的原 ZIP，核对公开的 MD5 后读取 `calendar.csv` 和 `sales_train_evaluation.csv`。
 
-在 `v2系统/` 运行。冻结检查保留原始归档、转换产物和代码的摘要，数据接口返回更新档案时需使用原缓存复现。
+下列命令记录当次验收流程。严格复现需要冻结清单中相同的数据、包源码、`pyproject.toml` 和 `uv.lock`。当前风险监测发布包纳入了后续审计分录模块及依赖，整包指纹已与当次验收不同。当前包的安装、评分与回归检查以 [使用指南](../README.md) 为准。
 
 ```bash
 mkdir -p .cache/s8_confirmation

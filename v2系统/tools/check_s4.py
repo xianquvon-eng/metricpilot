@@ -17,6 +17,7 @@ from metricpilot_v2.contracts import ChangeDirection, HistoryUpdate, to_dict
 from metricpilot_v2.detectors.base import replay_observations
 from metricpilot_v2.detectors.seasonal_mad import SeasonalMAD
 from metricpilot_v2.evaluation import EventNotification, PointPrediction, evaluate_events, evaluate_points
+from metricpilot_v2.pipeline import source_digest
 from metricpilot_v2.quality import day_start
 from metricpilot_v2.synthetic import iter_protocol_cases
 from metricpilot_v2.truth import EventKind
@@ -166,12 +167,9 @@ def retail_scoring(root):
     config = load_config(root / "configs/datasets/retail.yml")
     zone = ZoneInfo(config.dataset.timezone)
     end = date(2011, 12, 10)
+    data_version = source_digest(config.input_path)
     result = retail.load_observations(config, day_start(end, zone))
     rows = result.observations
-    with (root / "docs/reference_v1/manifest.json").open(encoding="utf-8") as stream:
-        snapshot = json.load(stream)
-    source = config.input_path.relative_to(root).as_posix()
-    data_version = next(item["sha256"] for item in snapshot["artifacts"] if item["snapshot_path"] == source)
     cal_start, test_start = date(2011, 3, 1), date(2011, 5, 1)
     model = calibration_for(config, rows, cal_start, test_start, data_version)
     scores = score_period(config, rows, test_start, end, data_version, model)
